@@ -307,7 +307,7 @@
       <div class="splash-loader-track" aria-hidden="true">
         <div class="splash-loader-bar"></div>
       </div>
-      <div class="splash-skip-hint">Нажмите, чтобы пропустить</div>
+      <div class="splash-skip-hint">Нажмите на экран, чтобы продолжить</div>
     </div>
   </div>
 
@@ -2240,13 +2240,11 @@
     
     // ==================== ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) ====================
     let _splashDismissed = false;
-    let _splashHideTimer = null;
     let _splashRemoveTimer = null;
 
     function dismissSplashScreen() {
       if (_splashDismissed) return;
       _splashDismissed = true;
-      if (_splashHideTimer) clearTimeout(_splashHideTimer);
       const el = document.getElementById('appSplashScreen');
       if (!el) return;
       el.classList.add('splash-hide');
@@ -2255,25 +2253,17 @@
       }, 550);
     }
 
-    (function scheduleSplashAutoHide() {
-      const startHide = () => {
-        if (_splashDismissed || _splashHideTimer) return;
-        _splashHideTimer = setTimeout(() => {
-          dismissSplashScreen();
-        }, 1600);
-      };
-      if (document.readyState === 'complete') {
-        startHide();
-      } else {
-        window.addEventListener('load', startHide, { once: true });
-        setTimeout(startHide, 2600);
-      }
-    })();
-
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
     window.addEventListener('DOMContentLoaded', () => {
+      const isFirstLaunch = !localStorage.getItem('metro_initial_synced') && !localStorage.getItem('metro_db');
       loadLocalData();
       switchTab('pte');
+      if (isFirstLaunch) {
+        localStorage.setItem('metro_initial_synced', '1');
+        if (navigator.onLine !== false) {
+          syncFromGoogleSheets({ silent: true });
+        }
+      }
     });
 
     function showToast(message, type = 'info') {
@@ -4682,11 +4672,13 @@
     }
 
     // ==================== СИНХРОНИЗАЦИЯ С GOOGLE ТАБЛИЦЕЙ ====================
-    async function syncFromGoogleSheets() {
+    async function syncFromGoogleSheets({ silent = false } = {}) {
       const syncBtn = document.getElementById('syncBtn');
-      const originalHTML = syncBtn.innerHTML;
-      syncBtn.innerHTML = '<span>Загрузка листов...</span>';
-      syncBtn.disabled = true;
+      const originalHTML = syncBtn ? syncBtn.innerHTML : '';
+      if (syncBtn) {
+        syncBtn.innerHTML = '<span>Загрузка листов...</span>';
+        syncBtn.disabled = true;
+      }
 
       const sheetId = document.getElementById('sheetsIdInput').value.trim();
       localStorage.setItem('metro_sheet_id', sheetId);
@@ -4969,10 +4961,14 @@
         showToast(`База обновлена: ПТЭ ${db.pte.length}, авариек ${Object.keys(db.scenarios).length}`, 'success');
       } catch (err) {
         console.error('Ошибка синхронизации:', err);
-        showToast('Не удалось загрузить таблицу. Проверьте ID и доступ.', 'error');
+        if (!silent) {
+          showToast('Не удалось загрузить таблицу. Проверьте ID и доступ.', 'error');
+        }
       } finally {
-        syncBtn.innerHTML = originalHTML;
-        syncBtn.disabled = false;
+        if (syncBtn) {
+          syncBtn.innerHTML = originalHTML;
+          syncBtn.disabled = false;
+        }
       }
     }
 
