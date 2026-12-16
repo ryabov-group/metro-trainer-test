@@ -326,6 +326,116 @@
 
       </div>
 
+
+      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА ОБОРУДОВАНИЯ (ДИЗАЙН КАК ПТЭ) -->
+      <div id="equipmentSectionSelectView" class="hidden space-y-3 animate-fade-up">
+        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Оборудование 81-775/776/777</h2>
+            <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
+          </div>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            Выберите дисциплину для тренировки по всем вопросам с иллюстрациями и справкой по узлам, экзамена (билет 20 вопросов) или работы над ошибками.
+          </p>
+        </div>
+
+        <!-- Карточка 1: Все узлы и системы -->
+        <button type="button" onclick="openEquipmentSection('eq-all')" class="w-full text-left surface-card border hover:border-green-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-green-500/15 border border-green-500/30 text-green-600 dark:text-green-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
+                775
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Все узлы и системы</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  Полная база тестов по электрическому, пневматическому и механическому оборудованию «Москва-2020».
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="eqCardAllCount">150</span> вопр.
+              </span>
+              <span id="eqCardAllProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
+              <span id="eqCardAllMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Карточка 2: Электрика -->
+        <button type="button" onclick="openEquipmentSection('eq-elec')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
+                ЭЛ
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Электрическое оборудование</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  ПМО, ПМВ, ПВЗ, БРУ, БР-80, АКБ, ПСН, КТИ-4, БВ, СКИФ-М20, АРС, токоприёмники ТРА-03 и АСОТП «Игла».
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="eqCardElecCount">55</span> вопр.
+              </span>
+              <span id="eqCardElecProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
+              <span id="eqCardElecMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Карточка 3: Пневматика -->
+        <button type="button" onclick="openEquipmentSection('eq-pneu')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
+                ПН
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Пневматическое оборудование</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  КМ-023, БТО-073, БУСТ, краны К-9, К-29, К-31, К-35, К-40/41, К-53, КАЭТ, компрессор VV 120-Т и манометры.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="eqCardPneuCount">60</span> вопр.
+              </span>
+              <span id="eqCardPneuProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
+              <span id="eqCardPneuMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Карточка 4: Механика -->
+        <button type="button" onclick="openEquipmentSection('eq-mech')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
+                МЕХ
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Механическое оборудование</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  Колёсные пары, буксы, редуктор, тормозные блоки PC7U/PC7UF, пневморессоры, двери BODE, трап и автосцепка Dellner.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="eqCardMechCount">35</span> вопр.
+              </span>
+              <span id="eqCardMechProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
+              <span id="eqCardMechMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
+            </div>
+          </div>
+        </button>
+      </div>
+
       <!-- ЭКРАН ПРОХОЖДЕНИЯ ТЕСТОВ ВЫБРАННОГО РАЗДЕЛА -->
       <div id="pteTestRunnerView" class="hidden space-y-3.5">
 
@@ -386,6 +496,9 @@
                 <span class="text-red-600 dark:text-red-400" id="pteSessionWrong">✕ 0</span>
               </div>
             </div>
+
+            <!-- Кнопка справки по узлу (для раздела Оборудование) -->
+            <div id="pteEquipmentRefWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
 
             <!-- Текст вопроса -->
             <h2 id="pteQuestion" class="text-[15px] sm:text-base font-semibold text-neutral-900 dark:text-neutral-100 leading-relaxed mb-3.5">
@@ -2062,12 +2175,7 @@
       document.getElementById(sectionId).classList.remove('hidden');
 
       if (tabId === 'equipment') {
-        pteSection = 'equipment';
-        document.getElementById('pteSectionSelectView').classList.add('hidden');
-        document.getElementById('pteTestRunnerView').classList.remove('hidden');
-        document.getElementById('pteSectionHeaderBar').classList.add('hidden');
-        document.getElementById('pteSubmodeBar').classList.add('hidden');
-        if (pteMode !== 'equipment') setPteMode('equipment');
+        showEquipmentSectionSelector();
       } else if (tabId === 'pte') {
         showPteSectionSelector();
       } else if (tabId === 'procedures') {
@@ -2269,14 +2377,28 @@
       return (db.maneuversTests && db.maneuversTests.length > 0) ? db.maneuversTests : DEFAULT_MANEUVERS_TESTS;
     }
 
+    function isEquipmentSection(sec) {
+      return sec === 'equipment' || (typeof sec === 'string' && sec.startsWith('eq-'));
+    }
+
     function getEquipmentTestsList() {
-      return (db.equipmentTests && db.equipmentTests.length > 0) ? db.equipmentTests : DEFAULT_EQUIPMENT_TESTS;
+      const raw = (db.equipmentTests && db.equipmentTests.length > 0) ? db.equipmentTests : DEFAULT_EQUIPMENT_TESTS;
+      const cleaned = raw.filter(q => {
+        const id = (q.id || '').toUpperCase();
+        const cat = (q.category || '').toUpperCase();
+        return !id.startsWith('ISI-') && !id.startsWith('IDP-') && !id.startsWith('PTE-') &&
+               !cat.startsWith('ИСИ') && !cat.startsWith('ИДП') && !cat.startsWith('ПТЭ');
+      });
+      return cleaned.length > 0 ? cleaned : DEFAULT_EQUIPMENT_TESTS;
     }
 
     function getQuestionsForSection(sec) {
       if (sec === 'isi') return getIsiTestsList();
       if (sec === 'maneuvers') return getManeuversTestsList();
-      if (sec === 'equipment') return getEquipmentTestsList();
+      if (sec === 'eq-all' || sec === 'equipment') return getEquipmentTestsList();
+      if (sec === 'eq-elec') return getEquipmentTestsList().filter(q => (q.category || '').toLowerCase().includes('электр'));
+      if (sec === 'eq-pneu') return getEquipmentTestsList().filter(q => (q.category || '').toLowerCase().includes('пневм'));
+      if (sec === 'eq-mech') return getEquipmentTestsList().filter(q => (q.category || '').toLowerCase().includes('механ'));
       return db.pte || [];
     }
 
@@ -2295,7 +2417,28 @@
           barClass: 'h-full bg-orange-500 transition-all duration-300'
         };
       }
-      if (sec === 'equipment') {
+      if (sec === 'eq-elec') {
+        return {
+          title: 'Электрика 81-775',
+          badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25',
+          barClass: 'h-full bg-amber-500 transition-all duration-300'
+        };
+      }
+      if (sec === 'eq-pneu') {
+        return {
+          title: 'Пневматика 81-775',
+          badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/25',
+          barClass: 'h-full bg-sky-500 transition-all duration-300'
+        };
+      }
+      if (sec === 'eq-mech') {
+        return {
+          title: 'Механика 81-775',
+          badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25',
+          barClass: 'h-full bg-orange-500 transition-all duration-300'
+        };
+      }
+      if (sec === 'equipment' || sec === 'eq-all') {
         return {
           title: 'Оборудование 81-775',
           badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25',
@@ -2357,7 +2500,11 @@
       const cardProgMap = [
         { sec: 'pte', id: 'cardPteProgress' },
         { sec: 'isi', id: 'cardIsiProgress' },
-        { sec: 'maneuvers', id: 'cardManeuversProgress' }
+        { sec: 'maneuvers', id: 'cardManeuversProgress' },
+        { sec: 'eq-all', id: 'eqCardAllProgress' },
+        { sec: 'eq-elec', id: 'eqCardElecProgress' },
+        { sec: 'eq-pneu', id: 'eqCardPneuProgress' },
+        { sec: 'eq-mech', id: 'eqCardMechProgress' }
       ];
       cardProgMap.forEach(({ sec, id }) => {
         const el = document.getElementById(id);
@@ -2395,7 +2542,11 @@
       const cardBadges = [
         { sec: 'pte', id: 'cardPteMistakes' },
         { sec: 'isi', id: 'cardIsiMistakes' },
-        { sec: 'maneuvers', id: 'cardManeuversMistakes' }
+        { sec: 'maneuvers', id: 'cardManeuversMistakes' },
+        { sec: 'eq-all', id: 'eqCardAllMistakes' },
+        { sec: 'eq-elec', id: 'eqCardElecMistakes' },
+        { sec: 'eq-pneu', id: 'eqCardPneuMistakes' },
+        { sec: 'eq-mech', id: 'eqCardMechMistakes' }
       ];
       cardBadges.forEach(({ sec, id }) => {
         const el = document.getElementById(id);
@@ -2412,8 +2563,38 @@
       updateSectionProgressBadges();
     }
 
+    function updateEquipmentCardCounts() {
+      const pairs = [
+        ['eq-all', 'eqCardAllCount'],
+        ['eq-elec', 'eqCardElecCount'],
+        ['eq-pneu', 'eqCardPneuCount'],
+        ['eq-mech', 'eqCardMechCount']
+      ];
+      pairs.forEach(([sec, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = getQuestionsForSection(sec).length;
+      });
+    }
+
+    function showEquipmentSectionSelector() {
+      updateEquipmentCardCounts();
+      document.getElementById('pteSectionSelectView').classList.add('hidden');
+      document.getElementById('equipmentSectionSelectView').classList.remove('hidden');
+      document.getElementById('pteTestRunnerView').classList.add('hidden');
+      updateSectionMistakeBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEquipmentSection(sec) {
+      openPteSection(sec || 'eq-all');
+    }
+
     function showPteSectionSelector() {
-      if (pteSection === 'equipment') pteSection = 'pte';
+      if (isEquipmentSection(pteSection)) {
+        showEquipmentSectionSelector();
+        return;
+      }
+      document.getElementById('equipmentSectionSelectView').classList.add('hidden');
       document.getElementById('pteSectionSelectView').classList.remove('hidden');
       document.getElementById('pteTestRunnerView').classList.add('hidden');
       updateSectionMistakeBadges();
@@ -2426,6 +2607,7 @@
       const total = getQuestionsForSection(pteSection).length;
 
       document.getElementById('pteSectionSelectView').classList.add('hidden');
+      document.getElementById('equipmentSectionSelectView').classList.add('hidden');
       document.getElementById('pteTestRunnerView').classList.remove('hidden');
       document.getElementById('pteSectionHeaderBar').classList.remove('hidden');
       document.getElementById('pteSubmodeBar').classList.remove('hidden');
@@ -2620,6 +2802,28 @@
       document.getElementById('pteSessionWrong').textContent = `✕ ${pteSessionWrong}`;
       document.getElementById('pteQuestion').textContent = q.question;
       renderQuestionImage(q.image || '');
+
+      const refWrap = document.getElementById('pteEquipmentRefWrap');
+      if (refWrap) {
+        if (isEquipmentSection(pteSection)) {
+          const matchedEq = findEquipmentForStep({ title: q.question, explanation: q.explanation }).slice(0, 2);
+          if (matchedEq.length > 0) {
+            refWrap.innerHTML = matchedEq.map(eq => `
+              <button type="button" onclick="openEquipmentModal('${String(eq.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-green-500/12 hover:bg-green-500/20 border border-green-500/30 text-green-700 dark:text-green-300 text-[11px] font-semibold pressable">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>Справка: ${escapeHtml(eq.id)}</span>
+              </button>
+            `).join('');
+            refWrap.classList.remove('hidden');
+          } else {
+            refWrap.innerHTML = '';
+            refWrap.classList.add('hidden');
+          }
+        } else {
+          refWrap.innerHTML = '';
+          refWrap.classList.add('hidden');
+        }
+      }
 
       const ansBox = document.getElementById('pteAnswers');
       ansBox.innerHTML = '';
