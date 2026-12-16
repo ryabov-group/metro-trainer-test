@@ -2177,6 +2177,7 @@
       if (tabId === 'equipment') {
         showEquipmentSectionSelector();
       } else if (tabId === 'pte') {
+        pteSection = 'pte';
         showPteSectionSelector();
       } else if (tabId === 'procedures') {
         showProcedureList();
@@ -2591,8 +2592,7 @@
 
     function showPteSectionSelector() {
       if (isEquipmentSection(pteSection)) {
-        showEquipmentSectionSelector();
-        return;
+        pteSection = 'pte';
       }
       document.getElementById('equipmentSectionSelectView').classList.add('hidden');
       document.getElementById('pteSectionSelectView').classList.remove('hidden');
