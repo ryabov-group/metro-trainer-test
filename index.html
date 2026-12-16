@@ -441,7 +441,7 @@
 
         <!-- Шапка активного раздела с возвратом к выбору -->
         <div id="pteSectionHeaderBar" class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
-          <button type="button" onclick="showPteSectionSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 py-1 px-1.5 rounded-lg pressable">
+          <button type="button" onclick="isEquipmentSection(pteSection) ? showEquipmentSectionSelector() : showPteSectionSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 py-1 px-1.5 rounded-lg pressable">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             <span>К выбору раздела</span>
           </button>
@@ -2591,9 +2591,7 @@
     }
 
     function showPteSectionSelector() {
-      if (isEquipmentSection(pteSection)) {
-        pteSection = 'pte';
-      }
+      pteSection = 'pte';
       document.getElementById('equipmentSectionSelectView').classList.add('hidden');
       document.getElementById('pteSectionSelectView').classList.remove('hidden');
       document.getElementById('pteTestRunnerView').classList.add('hidden');
