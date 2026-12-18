@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- build: 2026-12-18-v5-tabs9-sidebar -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -293,6 +294,100 @@
       margin-top: 0.15rem;
     }
 
+
+    /* ==================== ПЛАНШЕТ В АЛЬБОМНОЙ ОРИЕНТАЦИИ (БОКОВОЕ МЕНЮ СЛЕВА) ==================== */
+    .sidebar-only {
+      display: none;
+    }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      :root {
+        --sidebar-w: 228px;
+      }
+
+      body {
+        padding-left: calc(var(--sidebar-w) + env(safe-area-inset-left));
+      }
+
+      .main-pad-bottom {
+        padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+      }
+
+      #toast {
+        left: calc(50% + var(--sidebar-w) / 2);
+      }
+
+      #appNav {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        width: calc(var(--sidebar-w) + env(safe-area-inset-left));
+        border-top-width: 0;
+        border-right-width: 1px;
+        padding-top: calc(0.85rem + env(safe-area-inset-top));
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+        padding-left: calc(0.75rem + env(safe-area-inset-left));
+        padding-right: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        overflow-y: auto;
+      }
+
+      .sidebar-only {
+        display: flex;
+      }
+
+      #appNav .app-nav-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        max-width: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      #appNav .nav-item {
+        flex-direction: row !important;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 0.85rem !important;
+        border-radius: 0.75rem;
+        width: 100%;
+        text-align: left;
+      }
+
+      #appNav .nav-item:hover {
+        background-color: var(--bg-elevated);
+      }
+
+      #appNav .nav-item.nav-item-active {
+        background-color: var(--bg-elevated);
+        box-shadow: inset 3px 0 0 currentColor;
+      }
+
+      #appNav .nav-item svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      #appNav .nav-item span {
+        font-size: 0.85rem !important;
+        line-height: 1.25rem;
+      }
+
+      #appNav .nav-label-short {
+        display: none;
+      }
+
+      #appNav .nav-label-full {
+        display: inline !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
@@ -317,7 +412,7 @@
 
   <!-- ВЕРХНЯЯ ШАПКА -->
   <header class="sticky top-0 z-30 surface-bar backdrop-blur-xl border-b safe-top" style="padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);">
-    <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center font-extrabold text-white text-sm shadow-md shadow-red-900/30">
           М
@@ -354,14 +449,14 @@
   </header>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
-  <main class="flex-1 w-full max-w-xl mx-auto px-4 pt-4 main-pad-bottom">
+  <main class="flex-1 w-full max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-6 main-pad-bottom">
 
     <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП ТЕСТЫ ==================== -->
     <section id="tab-pte" class="tab-content space-y-3.5">
 
       <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП И МАНЁВРЫ) -->
-      <div id="pteSectionSelectView" class="space-y-3 animate-fade-up">
-        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+      <div id="pteSectionSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Нормативные инструкции и тесты</h2>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">3 раздела</span>
@@ -529,7 +624,7 @@
             <div id="pteEquipmentRefWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
 
             <!-- Текст вопроса -->
-            <h2 id="pteQuestion" class="text-[15px] sm:text-base font-semibold text-neutral-900 dark:text-neutral-100 leading-relaxed mb-3.5">
+            <h2 id="pteQuestion" class="text-[15px] sm:text-base md:text-lg font-semibold text-neutral-900 dark:text-neutral-100 leading-relaxed mb-3.5 md:mb-4">
               Загрузка вопросов...
             </h2>
 
@@ -547,7 +642,7 @@
                   alt="Иллюстрация к вопросу"
                   loading="lazy"
                   onerror="handleQuestionImageError()"
-                  class="w-full max-h-60 object-contain mx-auto bg-white dark:bg-neutral-950 p-1.5"
+                  class="w-full max-h-60 md:max-h-80 object-contain mx-auto bg-white dark:bg-neutral-950 p-1.5"
                 />
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-semibold backdrop-blur-sm">
                   🔍 Увеличить
@@ -556,7 +651,7 @@
             </div>
 
             <!-- Варианты ответа -->
-            <div id="pteAnswers" class="space-y-2.5"></div>
+            <div id="pteAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
             <!-- Блок пояснения -->
             <div id="pteExplanationBox" class="hidden mt-4 p-3.5 rounded-xl surface-inset border text-xs leading-relaxed text-neutral-700 dark:text-neutral-300 animate-fade-up">
@@ -640,8 +735,8 @@
     <!-- ==================== ВКЛАДКА ОБОРУДОВАНИЯ ==================== -->
     <section id="tab-equipment" class="tab-content hidden space-y-3.5">
       <!-- ЭКРАН ВЫБОРА РАЗДЕЛА ОБОРУДОВАНИЯ (ДИЗАЙН КАК ПТЭ) -->
-      <div id="equipmentSectionSelectView" class="hidden space-y-3 animate-fade-up">
-        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+      <div id="equipmentSectionSelectView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Оборудование 81-775/776/777</h2>
             <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
@@ -830,7 +925,7 @@
 
           <!-- Заголовок вводной -->
           <div class="mb-3">
-            <h2 id="scenarioTitle" class="text-[15px] sm:text-base font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
+            <h2 id="scenarioTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
             <div id="scenarioConditionBanner" class="hidden mt-2 px-3 py-2 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300 animate-fade-up"></div>
             <p id="scenarioPrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">Выберите верное следующее действие:</p>
           </div>
@@ -844,11 +939,23 @@
             <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
           </button>
 
+          <!-- Раскрывающийся блок «Что происходит в схеме» -->
+          <div id="scenarioTechNoteWrap" class="hidden mb-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 overflow-hidden">
+            <button id="scenarioTechNoteToggle" type="button" onclick="toggleScenarioTechNote()" class="w-full py-2.5 px-3.5 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 hover:bg-amber-500/10 transition-colors pressable">
+              <span class="flex items-center gap-2 min-w-0">
+                <span>⚙️</span>
+                <span id="scenarioTechNoteLabel" class="truncate">Что происходит в схеме</span>
+              </span>
+              <span id="scenarioTechNoteChevron" class="text-[11px] opacity-80 shrink-0 transition-transform">▾</span>
+            </button>
+            <div id="scenarioTechNoteBody" class="hidden px-3.5 pb-3 pt-1 text-xs leading-relaxed text-neutral-800 dark:text-neutral-200 border-t border-amber-500/20"></div>
+          </div>
+
           <!-- Лента выполненных шагов -->
           <div id="scenarioCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
 
           <!-- Варианты шага -->
-          <div id="scenarioAnswers" class="space-y-2.5"></div>
+          <div id="scenarioAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
           <!-- Блок развилки (выбор вводной или случайная) -->
           <div id="scenarioBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
@@ -928,7 +1035,7 @@
           </div>
 
           <!-- Карточки всех регламентов -->
-          <div id="procedureCardsList" class="space-y-2"></div>
+          <div id="procedureCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
         </div>
       </div>
 
@@ -954,7 +1061,7 @@
           <!-- Тег и заголовок -->
           <div class="mb-3">
             <span id="procedureTag" class="inline-block text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 mb-2">ИНСТРУКЦИЯ</span>
-            <h2 id="procedureTitle" class="text-[15px] sm:text-base font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
+            <h2 id="procedureTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
             <p id="procedurePrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Нажимайте на пункты в правильной последовательности от 1-го к последнему:</p>
           </div>
 
@@ -993,7 +1100,7 @@
     </section>
 
     <!-- ==================== ВКЛАДКА 4: БАЗА И СТАТИСТИКА ==================== -->
-    <section id="tab-database" class="tab-content hidden space-y-3.5">
+    <section id="tab-database" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4 items-start">
 
       <!-- Блок статистики -->
       <div class="surface-card border rounded-2xl p-4 sm:p-5">
@@ -1073,9 +1180,9 @@
           </div>
         </div>
 
-        <div class="space-y-1.5 mb-3.5">
+        <div class="hidden space-y-1.5 mb-3.5" aria-hidden="true">
           <label class="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">ID Google Таблицы</label>
-          <input type="text" id="sheetsIdInput" value="1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ" class="w-full surface-inset text-neutral-900 dark:text-neutral-100 border rounded-xl py-2.5 px-3 text-xs font-mono focus:outline-none focus:border-amber-500 transition-colors" />
+          <input type="hidden" id="sheetsIdInput" value="1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ" readonly />
         </div>
 
         <button onclick="syncFromGoogleSheets()" id="syncBtn" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 text-neutral-950 font-bold text-sm flex items-center justify-center gap-2 pressable">
@@ -1090,8 +1197,8 @@
     <section id="tab-coupling" class="tab-content hidden space-y-3.5">
 
       <!-- ЭКРАН 1: ВЫБОР РОЛИ И РЕЖИМА СЦЕПА -->
-      <div id="couplingSelectView" class="space-y-3 animate-fade-up">
-        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+      <div id="couplingSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
+        <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Учебно-тренировочный сцеп</h2>
             <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/25">ТЧ-21 · 2026Э</span>
@@ -1260,7 +1367,7 @@
             </div>
 
             <div class="mb-3">
-              <h2 id="couplingTitle" class="text-[15px] sm:text-base font-bold text-neutral-900 dark:text-neutral-100 leading-snug"></h2>
+              <h2 id="couplingTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug"></h2>
               <div id="couplingConditionBanner" class="hidden mt-2 px-3 py-2 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300 animate-fade-up"></div>
               <p id="couplingPrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">Выберите верное следующее действие:</p>
             </div>
@@ -1274,7 +1381,7 @@
             </button>
 
             <div id="couplingCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
-            <div id="couplingAnswers" class="space-y-2.5"></div>
+            <div id="couplingAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
             <!-- Блок развилки (для маршрутов по парковым путям) -->
             <div id="couplingBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
@@ -1382,7 +1489,7 @@
 
   <!-- МОДАЛЬНАЯ КАРТОЧКА ОБОРУДОВАНИЯ (BOTTOM SHEET) -->
   <div id="equipmentModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeEquipmentModal()">
-    <div class="w-full max-w-lg surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl px-5 pt-5 shadow-2xl animate-fade-up safe-bottom-sheet safe-modal-sheet overflow-y-auto">
+    <div class="w-full max-w-lg md:max-w-2xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl px-5 md:px-6 pt-5 shadow-2xl animate-fade-up safe-bottom-sheet safe-modal-sheet overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-3">
         <div>
           <span id="eqModalSystem" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1.5"></span>
@@ -1406,13 +1513,18 @@
           <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">Назначение и работа</div>
           <div id="eqModalDesc" class="text-neutral-700 dark:text-neutral-300"></div>
         </div>
+
+        <div id="eqModalEffectWrap" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">⚙️ Что происходит при включении / отключении</div>
+          <div id="eqModalEffect" class="text-neutral-800 dark:text-neutral-200"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО ПОЛНОЙ ИНСТРУКЦИИ (№ ТЧ-21-01.775/2026Э) -->
   <div id="instructionModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeProcedureInstructionModal()">
-    <div class="w-full max-w-xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
+    <div class="w-full max-w-xl md:max-w-3xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
       <!-- Шапка модального окна -->
       <div class="p-4 sm:p-5 border-b border-[var(--border-main)] shrink-0 space-y-3">
         <div class="flex items-start justify-between gap-3">
@@ -1453,7 +1565,7 @@
 
   <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА АВАРИЙНОЙ СИТУАЦИИ -->
   <div id="scenarioPickerModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeScenarioPickerModal()">
-    <div class="w-full max-w-xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
+    <div class="w-full max-w-xl md:max-w-3xl lg:max-w-4xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
       <!-- Шапка окна выбора авариек -->
       <div class="p-4 sm:p-5 border-b border-[var(--border-main)] shrink-0 space-y-3">
         <div class="flex items-start justify-between gap-3">
@@ -1504,7 +1616,7 @@
       </div>
 
       <!-- Прокручиваемый список карточек авариек -->
-      <div id="scenarioPickerList" class="p-3.5 sm:p-4 overflow-y-auto space-y-2 flex-1 safe-bottom-sheet"></div>
+      <div id="scenarioPickerList" class="p-3.5 sm:p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 content-start flex-1 safe-bottom-sheet"></div>
     </div>
   </div>
 
@@ -1532,37 +1644,48 @@
     </div>
   </div>
 
-  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 surface-bar backdrop-blur-xl border-t safe-nav">
-    <div class="max-w-xl mx-auto grid grid-cols-6 px-0.5 pt-2">
-      <button onclick="switchTab('pte')" id="nav-pte" class="flex flex-col items-center gap-1 py-1 text-amber-600 dark:text-amber-400 pressable">
+  <!-- НАВИГАЦИЯ (НИЖНЯЯ ПАНЕЛЬ НА СМАРТФОНЕ/ПОРТРЕТЕ · БОКОВОЕ МЕНЮ СЛЕВА В АЛЬБОМНОЙ НА ПЛАНШЕТЕ) -->
+  <nav id="appNav" class="fixed bottom-0 left-0 right-0 z-40 surface-bar backdrop-blur-xl border-t safe-nav">
+    <div class="sidebar-only items-center gap-2.5 px-2.5 pb-3 border-b border-[var(--border-main)] shrink-0">
+      <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center font-extrabold text-white text-sm shadow-md shadow-red-900/30">
+        М
+      </div>
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-neutral-900 dark:text-neutral-100 truncate">Тренажёр БКЛ</div>
+        <div class="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 truncate">ТЧ-21 · 81-775</div>
+      </div>
+    </div>
+
+    <div class="app-nav-inner max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto grid grid-cols-6 px-0.5 md:px-4 pt-2 md:pt-2.5">
+      <button onclick="switchTab('pte')" id="nav-pte" class="nav-item nav-item-active flex flex-col items-center gap-1 py-1 text-amber-600 dark:text-amber-400 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">ПТЭ</span>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">ПТЭ</span>
       </button>
 
-      <button onclick="switchTab('equipment')" id="nav-equipment" class="flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('equipment')" id="nav-equipment" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">Оборуд.</span>
+        <span class="nav-label-short text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Оборуд.</span>
+        <span class="nav-label-full hidden text-xs font-semibold truncate max-w-full">Оборудование</span>
       </button>
 
-      <button onclick="switchTab('scenarios')" id="nav-scenarios" class="flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('scenarios')" id="nav-scenarios" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">Аварийки</span>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Аварийки</span>
       </button>
 
-      <button onclick="switchTab('procedures')" id="nav-procedures" class="flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('procedures')" id="nav-procedures" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">Приёмка</span>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Приёмка</span>
       </button>
 
-      <button onclick="switchTab('coupling')" id="nav-coupling" class="flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('coupling')" id="nav-coupling" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">Сцеп</span>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Сцеп</span>
       </button>
 
-      <button onclick="switchTab('database')" id="nav-database" class="flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('database')" id="nav-database" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
-        <span class="text-[9px] sm:text-[10px] font-semibold truncate max-w-full">База</span>
+        <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">База</span>
       </button>
     </div>
   </nav>
@@ -2413,8 +2536,8 @@
         const el = document.getElementById(`nav-${btn}`);
         if (!el) return;
         el.className = btn === tabId
-          ? `flex flex-col items-center gap-1 py-1 ${activeColors[btn]} pressable`
-          : 'flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable';
+          ? `nav-item nav-item-active flex flex-col items-center gap-1 py-1 ${activeColors[btn]} pressable`
+          : 'nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3483,6 +3606,15 @@
       }
 
       document.getElementById('eqModalDesc').textContent = eq.description || '—';
+
+      const effectWrap = document.getElementById('eqModalEffectWrap');
+      if (eq.effect) {
+        effectWrap.classList.remove('hidden');
+        document.getElementById('eqModalEffect').textContent = eq.effect;
+      } else {
+        effectWrap.classList.add('hidden');
+      }
+
       document.getElementById('equipmentModal').classList.remove('hidden');
     }
 
@@ -4064,6 +4196,30 @@
       if (scInstrBtn) {
         const hasScInstr = !!getInstructionForScenario(currentScenarioId, curStepObj.title);
         scInstrBtn.classList.toggle('hidden', !hasScInstr);
+      }
+
+      // Блок «Что происходит в схеме» (приоритет: заметка текущего шага -> общая заметка 1-го шага)
+      const techWrap = document.getElementById('scenarioTechNoteWrap');
+      const techBody = document.getElementById('scenarioTechNoteBody');
+      const techLabel = document.getElementById('scenarioTechNoteLabel');
+      const techChevron = document.getElementById('scenarioTechNoteChevron');
+      if (techWrap && techBody) {
+        const stepNote = (curStepObj.tech_note || '').trim();
+        const rootNote = (sortedSteps[0] && sortedSteps[0].tech_note ? sortedSteps[0].tech_note : '').trim();
+        const noteText = stepNote || rootNote;
+        if (noteText) {
+          techBody.textContent = noteText;
+          techBody.classList.add('hidden');
+          if (techChevron) techChevron.textContent = '▾';
+          if (techLabel) {
+            techLabel.textContent = stepNote && curStepObj !== sortedSteps[0]
+              ? 'Что происходит в схеме (на этом шаге)'
+              : 'Что происходит в схеме';
+          }
+          techWrap.classList.remove('hidden');
+        } else {
+          techWrap.classList.add('hidden');
+        }
       }
 
       // Баннер вводной/условия ветки
@@ -4697,6 +4853,14 @@
       openInstructionModalWithObj(instr, 'procedure');
     }
 
+    function toggleScenarioTechNote() {
+      const body = document.getElementById('scenarioTechNoteBody');
+      const chev = document.getElementById('scenarioTechNoteChevron');
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      if (chev) chev.textContent = isHidden ? '▾' : '▴';
+    }
+
     function openScenarioInstructionModal() {
       const steps = db.scenarios[currentScenarioId] || [];
       const title = steps[0] ? steps[0].title : '';
@@ -4847,7 +5011,8 @@
             equipment: row[7] || '',
             node: (row[8] || '').trim(),
             next: (row[9] || '').trim(),
-            condition: (row[10] || '').trim()
+            condition: (row[10] || '').trim(),
+            tech_note: (row[11] || '').trim()
           });
         });
 
@@ -4956,7 +5121,8 @@
               location: (row[3] || '').trim(),
               params: (row[4] || '').trim(),
               description: (row[5] || '').trim(),
-              aliases: (row[6] || '').split(/[,;]+/).map(s => s.trim()).filter(Boolean)
+              aliases: (row[6] || '').split(/[,;]+/).map(s => s.trim()).filter(Boolean),
+              effect: (row[7] || '').trim()
             })).filter(e => e.id && e.name);
             if (parsedEq.length > 0) db.equipment = parsedEq;
           }
