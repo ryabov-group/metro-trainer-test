@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-20-v6.2-autocache -->
+<!-- build: 2026-12-20-v6.3-lna-docs -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -584,14 +584,83 @@
 
       </div>
 
+      <!-- ЭКРАН ВЫБОРА ДОКУМЕНТА (РЕГЛАМЕНТЫ И ЛНА) -->
+      <div id="lnaDocsSelectView" class="hidden space-y-3.5 animate-fade-up">
+        <div class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
+          <button type="button" onclick="showPteSectionSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-purple-600 dark:hover:text-purple-400 py-1 px-1.5 rounded-lg pressable">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>К выбору раздела</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25">Регламенты и ЛНА</span>
+            <span id="lnaDocsHeaderCount" class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular">0 док.</span>
+          </div>
+        </div>
+
+        <!-- Общая карточка: Все регламенты и ЛНА -->
+        <button type="button" onclick="openLnaDocument('all')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
+                ВСЕ
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Все регламенты и ЛНА</h3>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  Полная база по всем приказам, распоряжениям и инструктажам — для общего экзамена (20 вопр.) и тренировки.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="lnaAllCount">0</span> вопр.
+              </span>
+              <span id="lnaAllProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
+              <span id="lnaAllMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Поиск и список отдельных документов -->
+        <div class="surface-card border rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Отдельные документы</h2>
+            <span id="lnaDocMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
+          </div>
+
+          <div class="relative mb-3.5">
+            <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="lnaSearchInput"
+              oninput="onLnaSearchInput(this.value)"
+              placeholder="Поиск по номеру или названию (напр. 1072, тормоз, САО, 825)..."
+              autocomplete="off"
+              class="w-full surface-inset text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 border rounded-xl py-2 pl-9 pr-8 text-xs focus:outline-none focus:border-purple-500 transition-colors"
+            />
+            <button
+              type="button"
+              id="lnaSearchClear"
+              onclick="clearLnaSearch()"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 flex items-center justify-center text-xs pressable"
+              aria-label="Очистить поиск"
+            >✕</button>
+          </div>
+
+          <div id="lnaDocsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+        </div>
+      </div>
+
       <!-- ЭКРАН ПРОХОЖДЕНИЯ ТЕСТОВ ВЫБРАННОГО РАЗДЕЛА -->
       <div id="pteTestRunnerView" class="hidden space-y-3.5">
 
         <!-- Шапка активного раздела с возвратом к выбору -->
         <div id="pteSectionHeaderBar" class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
-          <button type="button" onclick="isEquipmentSection(pteSection) ? showEquipmentSectionSelector() : showPteSectionSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 py-1 px-1.5 rounded-lg pressable">
+          <button type="button" onclick="handleRunnerBackClick()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 py-1 px-1.5 rounded-lg pressable shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            <span>К выбору раздела</span>
+            <span id="pteRunnerBackLabel">К выбору раздела</span>
           </button>
           <div class="flex items-center gap-1.5">
             <button id="pteRestartSectionBtn" type="button" onclick="confirmRestartSection()" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 pressable" title="Начать раздел с 1-го вопроса">
@@ -1738,6 +1807,8 @@
     let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'lna' | 'equipment'
     let pteMode = 'training';
     let equipmentTestFilter = 'all';
+    let lnaDocFilter = 'all';
+    let lnaSearchQuery = '';
     let pteList = [];
     let pteIndex = 0;
     let pteSelected = null;
@@ -2373,7 +2444,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-20-v6.2-autocache';
+    const APP_BUILD = '2026-12-20-v6.3-lna-docs';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -2649,6 +2720,31 @@
       return (db.lnaTests && db.lnaTests.length > 0) ? db.lnaTests : DEFAULT_LNA_TESTS;
     }
 
+    function normalizeLnaDocName(rawCat) {
+      const cat = String(rawCat || 'Регламенты и ЛНА').trim();
+      if (cat.toLowerCase().startsWith('инструкция по тормозам')) {
+        return 'Инструкция по тормозам (1470/22, 247/24, 2273/24)';
+      }
+      return cat;
+    }
+
+    function getLnaQuestionsForDoc(docKey = lnaDocFilter) {
+      const all = getLnaTestsList();
+      if (!docKey || docKey === 'all') return all;
+      return all.filter(q => normalizeLnaDocName(q.category) === docKey);
+    }
+
+    function getLnaDocumentGroups() {
+      const all = getLnaTestsList();
+      const map = new Map();
+      all.forEach((q) => {
+        const name = normalizeLnaDocName(q.category);
+        if (!map.has(name)) map.set(name, []);
+        map.get(name).push(q);
+      });
+      return Array.from(map.entries()).map(([name, items]) => ({ name, items }));
+    }
+
     function getSignalsTestsList() {
       return (db.signalsTests && db.signalsTests.length > 0) ? db.signalsTests : DEFAULT_SIGNALS_TESTS;
     }
@@ -2671,7 +2767,7 @@
     function getQuestionsForSection(sec) {
       if (sec === 'isi') return getIsiTestsList();
       if (sec === 'maneuvers') return getManeuversTestsList();
-      if (sec === 'lna') return getLnaTestsList();
+      if (sec === 'lna') return getLnaQuestionsForDoc(lnaDocFilter);
       if (sec === 'signals') return getSignalsTestsList();
       if (sec === 'eq-all' || sec === 'equipment') return getEquipmentTestsList();
       if (sec === 'eq-elec') return getEquipmentTestsList().filter(q => (q.category || '').toLowerCase().includes('электр'));
@@ -2744,17 +2840,21 @@
       };
     }
 
-    function countMistakesForSection(sec) {
-      const list = getQuestionsForSection(sec);
+    function countMistakesForList(list) {
       let cnt = 0;
-      list.forEach((q, idx) => {
+      (list || []).forEach((q, idx) => {
         if (mistakeIds.has(getQuestionKey(q, idx))) cnt++;
       });
       return cnt;
     }
 
-    function getProgressStorageKey(sec = pteSection, eqFilter = equipmentTestFilter) {
+    function countMistakesForSection(sec) {
+      return countMistakesForList(getQuestionsForSection(sec));
+    }
+
+    function getProgressStorageKey(sec = pteSection, eqFilter = equipmentTestFilter, lnaDoc = lnaDocFilter) {
       if (sec === 'equipment') return `equipment:${eqFilter || 'all'}`;
+      if (sec === 'lna') return (lnaDoc && lnaDoc !== 'all') ? `lna:${lnaDoc}` : 'lna';
       return sec || 'pte';
     }
 
@@ -2802,7 +2902,7 @@
       cardProgMap.forEach(({ sec, id }) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const list = getQuestionsForSection(sec);
+        const list = sec === 'lna' ? getLnaTestsList() : getQuestionsForSection(sec);
         const saved = sectionProgress[sec];
         if (saved && list.length > 0 && (saved.index > 0 || saved.answered)) {
           const displayIdx = Math.min(saved.index + 1, list.length);
@@ -2845,7 +2945,7 @@
       cardBadges.forEach(({ sec, id }) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const c = countMistakesForSection(sec);
+        const c = sec === 'lna' ? countMistakesForList(getLnaTestsList()) : countMistakesForSection(sec);
         if (c > 0) {
           el.textContent = `Ошибок: ${c}`;
           el.classList.remove('hidden');
@@ -2887,6 +2987,23 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function handleRunnerBackClick() {
+      if (isEquipmentSection(pteSection)) {
+        showEquipmentSectionSelector();
+      } else if (pteSection === 'lna') {
+        showLnaDocsSelector();
+      } else {
+        showPteSectionSelector();
+      }
+    }
+
+    function updateExamSubmodeLabel(totalCount) {
+      const examBtn = document.getElementById('submode-exam');
+      if (!examBtn) return;
+      const n = Math.min(20, Math.max(0, totalCount || 0));
+      examBtn.textContent = n > 0 ? `Экзамен (${n})` : 'Экзамен (20)';
+    }
+
     function openEquipmentSection(sec) {
       mountRunnerInTab('tab-equipment');
       pteSection = sec || 'eq-all';
@@ -2897,11 +3014,14 @@
       document.getElementById('pteTestRunnerView').classList.remove('hidden');
       document.getElementById('pteSectionHeaderBar').classList.remove('hidden');
       document.getElementById('pteSubmodeBar').classList.remove('hidden');
+      const backLabel = document.getElementById('pteRunnerBackLabel');
+      if (backLabel) backLabel.textContent = 'К выбору раздела';
 
       const secBadge = document.getElementById('pteActiveSectionBadge');
       secBadge.textContent = meta.title;
       secBadge.className = meta.badgeClass;
       document.getElementById('pteActiveSectionTotal').textContent = `${total} вопр.`;
+      updateExamSubmodeLabel(total);
 
       setPteMode('training');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2910,27 +3030,207 @@
     function showPteSectionSelector() {
       mountRunnerInTab('tab-pte');
       pteSection = 'pte';
+      lnaDocFilter = 'all';
       document.getElementById('pteSectionSelectView').classList.remove('hidden');
+      const lnaView = document.getElementById('lnaDocsSelectView');
+      if (lnaView) lnaView.classList.add('hidden');
       document.getElementById('pteTestRunnerView').classList.add('hidden');
       updateSectionMistakeBadges();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function showLnaDocsSelector() {
+      mountRunnerInTab('tab-pte');
+      pteSection = 'lna';
+      document.getElementById('pteSectionSelectView').classList.add('hidden');
+      document.getElementById('pteTestRunnerView').classList.add('hidden');
+      document.getElementById('lnaDocsSelectView').classList.remove('hidden');
+      renderLnaDocsList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onLnaSearchInput(val) {
+      lnaSearchQuery = val || '';
+      const clearBtn = document.getElementById('lnaSearchClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !lnaSearchQuery.trim());
+      renderLnaDocsList();
+    }
+
+    function clearLnaSearch() {
+      const inp = document.getElementById('lnaSearchInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      onLnaSearchInput('');
+    }
+
+    function renderLnaDocsList() {
+      const allLna = getLnaTestsList();
+      const groups = getLnaDocumentGroups();
+
+      const hdrCount = document.getElementById('lnaDocsHeaderCount');
+      if (hdrCount) hdrCount.textContent = `${groups.length} док.`;
+
+      const allCountEl = document.getElementById('lnaAllCount');
+      if (allCountEl) allCountEl.textContent = allLna.length;
+
+      const allProgEl = document.getElementById('lnaAllProgress');
+      if (allProgEl) {
+        const savedAll = sectionProgress['lna'];
+        if (savedAll && allLna.length > 0 && (savedAll.index > 0 || savedAll.answered)) {
+          allProgEl.textContent = `Вопрос ${Math.min(savedAll.index + 1, allLna.length)} / ${allLna.length}`;
+          allProgEl.classList.remove('hidden');
+        } else {
+          allProgEl.classList.add('hidden');
+        }
+      }
+
+      const allMistEl = document.getElementById('lnaAllMistakes');
+      if (allMistEl) {
+        const mAll = countMistakesForList(allLna);
+        if (mAll > 0) {
+          allMistEl.textContent = `Ошибок: ${mAll}`;
+          allMistEl.classList.remove('hidden');
+        } else {
+          allMistEl.classList.add('hidden');
+        }
+      }
+
+      const q = (lnaSearchQuery || '').trim().toLowerCase();
+      const filtered = q
+        ? groups.filter(g => g.name.toLowerCase().includes(q))
+        : groups;
+
+      const matchCountEl = document.getElementById('lnaDocMatchCount');
+      if (matchCountEl) {
+        matchCountEl.textContent = q
+          ? `Найдено: ${filtered.length} из ${groups.length}`
+          : `Всего: ${groups.length}`;
+      }
+
+      const listEl = document.getElementById('lnaDocsList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'md:col-span-2 p-6 text-center text-xs text-neutral-500 dark:text-neutral-400 surface-inset border rounded-xl';
+        empty.textContent = groups.length === 0
+          ? 'Регламенты не загружены. Обновите базу на вкладке «База».'
+          : 'По вашему запросу ничего не найдено.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((doc, idx) => {
+        const total = doc.items.length;
+        const progKey = `lna:${doc.name}`;
+        const saved = sectionProgress[progKey];
+        const hasProg = saved && total > 0 && (saved.index > 0 || saved.answered);
+        const mistakes = countMistakesForList(doc.items);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => openLnaDocument(doc.name);
+        btn.className = 'w-full text-left p-3.5 rounded-xl border surface-inset hover:border-purple-500/50 flex items-start justify-between gap-2.5 transition-all pressable';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-start gap-2.5 min-w-0 flex-1';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'min-w-[1.85rem] h-6 px-1.5 rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 tabular';
+        numBadge.textContent = String(idx + 1);
+
+        const body = document.createElement('div');
+        body.className = 'min-w-0 flex-1';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-[13px] font-semibold leading-snug text-neutral-900 dark:text-neutral-100';
+        titleEl.textContent = doc.name;
+        body.appendChild(titleEl);
+
+        if (hasProg || mistakes > 0) {
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center gap-1.5 flex-wrap mt-1.5';
+          if (hasProg) {
+            const pSpan = document.createElement('span');
+            pSpan.className = 'px-1.5 py-0.5 rounded surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular';
+            pSpan.textContent = `Вопрос ${Math.min(saved.index + 1, total)} / ${total}`;
+            meta.appendChild(pSpan);
+          }
+          if (mistakes > 0) {
+            const mSpan = document.createElement('span');
+            mSpan.className = 'px-1.5 py-0.5 rounded bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular';
+            mSpan.textContent = `Ошибок: ${mistakes}`;
+            meta.appendChild(mSpan);
+          }
+          body.appendChild(meta);
+        }
+
+        left.appendChild(numBadge);
+        left.appendChild(body);
+
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5 shrink-0 self-center';
+        right.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-purple-500/12 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-mono font-bold text-[10px] tabular">${total} вопр.</span><span class="text-neutral-400 dark:text-neutral-500 text-xs">→</span>`;
+
+        btn.appendChild(left);
+        btn.appendChild(right);
+        listEl.appendChild(btn);
+      });
+    }
+
+    function openLnaDocument(docKey) {
+      mountRunnerInTab('tab-pte');
+      pteSection = 'lna';
+      lnaDocFilter = docKey || 'all';
+      const meta = getSectionMeta('lna');
+      const total = getQuestionsForSection('lna').length;
+
+      document.getElementById('pteSectionSelectView').classList.add('hidden');
+      document.getElementById('lnaDocsSelectView').classList.add('hidden');
+      document.getElementById('pteTestRunnerView').classList.remove('hidden');
+      document.getElementById('pteSectionHeaderBar').classList.remove('hidden');
+      document.getElementById('pteSubmodeBar').classList.remove('hidden');
+
+      const backLabel = document.getElementById('pteRunnerBackLabel');
+      if (backLabel) backLabel.textContent = 'К списку регламентов';
+
+      const secBadge = document.getElementById('pteActiveSectionBadge');
+      secBadge.textContent = lnaDocFilter === 'all' ? 'Все регламенты и ЛНА' : lnaDocFilter;
+      secBadge.className = meta.badgeClass + ' truncate max-w-[165px] sm:max-w-[280px]';
+      document.getElementById('pteActiveSectionTotal').textContent = `${total} вопр.`;
+      updateExamSubmodeLabel(total);
+
+      setPteMode('training');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function openPteSection(sec) {
+      if (sec === 'lna') {
+        showLnaDocsSelector();
+        return;
+      }
       mountRunnerInTab('tab-pte');
       pteSection = sec || 'pte';
       const meta = getSectionMeta(pteSection);
       const total = getQuestionsForSection(pteSection).length;
 
       document.getElementById('pteSectionSelectView').classList.add('hidden');
+      const lnaView = document.getElementById('lnaDocsSelectView');
+      if (lnaView) lnaView.classList.add('hidden');
       document.getElementById('pteTestRunnerView').classList.remove('hidden');
       document.getElementById('pteSectionHeaderBar').classList.remove('hidden');
       document.getElementById('pteSubmodeBar').classList.remove('hidden');
+      const backLabel = document.getElementById('pteRunnerBackLabel');
+      if (backLabel) backLabel.textContent = 'К выбору раздела';
 
       const secBadge = document.getElementById('pteActiveSectionBadge');
       secBadge.textContent = meta.title;
       secBadge.className = meta.badgeClass;
       document.getElementById('pteActiveSectionTotal').textContent = `${total} вопр.`;
+      updateExamSubmodeLabel(total);
 
       setPteMode('training');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5145,6 +5445,7 @@
           if (pteMode === 'training' || pteMode === 'equipment') loadOrStartPteMode();
           refreshScenarioSelector();
           refreshProcedureSelector();
+          renderLnaDocsList();
           if (pteMode === 'mistakes') setPteMode('mistakes');
           showToast('Статистика сброшена', 'info');
         }
