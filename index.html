@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-18-v5-tabs9-sidebar -->
+<!-- build: 2026-12-20-v6.2-autocache -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -172,7 +172,7 @@
       background-position: right 0.85rem center;
       background-size: 1rem;
     }
-  
+
     /* ==================== SPLASH SCREEN ==================== */
     #appSplashScreen {
       position: fixed;
@@ -294,7 +294,6 @@
       margin-top: 0.15rem;
     }
 
-
     /* ==================== ПЛАНШЕТ В АЛЬБОМНОЙ ОРИЕНТАЦИИ (БОКОВОЕ МЕНЮ СЛЕВА) ==================== */
     .sidebar-only {
       display: none;
@@ -406,7 +405,6 @@
     </div>
   </div>
 
-
   <!-- УВЕДОМЛЕНИЕ (TOAST) -->
   <div id="toast" class="fixed safe-top-offset left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-2xl backdrop-blur-md transition-all text-center"></div>
 
@@ -429,11 +427,9 @@
       <div class="flex items-center gap-1.5 shrink-0">
         <!-- Переключатель OLED Тёмная / Светлая тема -->
         <button id="themeToggleBtn" onclick="toggleTheme()" class="w-8 h-8 rounded-lg surface-card border flex items-center justify-center text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 pressable" title="Переключить тему" aria-label="Переключить тему">
-          <!-- Солнце (видно в тёмной теме) -->
           <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
           </svg>
-          <!-- Луна (видна в светлой теме) -->
           <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
@@ -451,15 +447,15 @@
   <!-- ОСНОВНОЙ КОНТЕНТ -->
   <main class="flex-1 w-full max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-6 main-pad-bottom">
 
-    <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП ТЕСТЫ ==================== -->
+    <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП / ЛНА ТЕСТЫ ==================== -->
     <section id="tab-pte" class="tab-content space-y-3.5">
 
-      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП И МАНЁВРЫ) -->
+      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА (ПТЭ / ИСИ / ИДП / РЕГЛАМЕНТЫ И ЛНА) -->
       <div id="pteSectionSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Нормативные инструкции и тесты</h2>
-            <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">3 раздела</span>
+            <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">4 раздела</span>
           </div>
           <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
             Выберите раздел для тренировки по всем вопросам, экзамена (билет 20 вопросов) или работы над ошибками.
@@ -556,8 +552,37 @@
           </div>
         </button>
 
-      </div>
+        <!-- Карточка 4: Регламенты и ЛНА -->
+        <button type="button" onclick="openPteSection('lna')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
+                ЛНА
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">Регламенты и ЛНА</h3>
+                </div>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                  Регламент переговоров (255/24), информирование пассажиров (1436р), приказы, распоряжения и местные инструкции.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-mono font-bold text-[11px] tabular">
+                <span id="cardLnaCount">0</span> вопр.
+              </span>
+              <span id="cardLnaProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular">
+                Вопрос 1 / 0
+              </span>
+              <span id="cardLnaMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular">
+                Ошибок: 0
+              </span>
+            </div>
+          </div>
+        </button>
 
+      </div>
 
       <!-- ЭКРАН ПРОХОЖДЕНИЯ ТЕСТОВ ВЫБРАННОГО РАЗДЕЛА -->
       <div id="pteTestRunnerView" class="hidden space-y-3.5">
@@ -602,13 +627,11 @@
 
         <!-- Карточка активного вопроса -->
         <div id="pteQuestionCard" class="surface-card border rounded-2xl overflow-hidden">
-          <!-- Полоса прогресса -->
           <div class="h-1 bg-neutral-200 dark:bg-neutral-900 w-full">
             <div id="pteProgress" class="h-full bg-amber-500 dark:bg-amber-400 transition-all duration-300" style="width: 0%"></div>
           </div>
 
           <div class="p-4 sm:p-5">
-            <!-- Метаданные вопроса -->
             <div class="flex items-center justify-between gap-2 mb-3.5">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="pteModeBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 truncate">ПТЭ</span>
@@ -620,15 +643,12 @@
               </div>
             </div>
 
-            <!-- Кнопка справки по узлу (для раздела Оборудование) -->
             <div id="pteEquipmentRefWrap" class="hidden mb-3 flex flex-wrap gap-1.5"></div>
 
-            <!-- Текст вопроса -->
             <h2 id="pteQuestion" class="text-[15px] sm:text-base md:text-lg font-semibold text-neutral-900 dark:text-neutral-100 leading-relaxed mb-3.5 md:mb-4">
               Загрузка вопросов...
             </h2>
 
-            <!-- Иллюстрация к вопросу (опционально из колонки image) -->
             <div id="pteQuestionImageWrap" class="hidden mb-4">
               <button
                 type="button"
@@ -650,10 +670,8 @@
               </button>
             </div>
 
-            <!-- Варианты ответа -->
             <div id="pteAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
-            <!-- Блок пояснения -->
             <div id="pteExplanationBox" class="hidden mt-4 p-3.5 rounded-xl surface-inset border text-xs leading-relaxed text-neutral-700 dark:text-neutral-300 animate-fade-up">
               <div class="font-semibold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -662,7 +680,6 @@
               <p id="pteExplanationText"></p>
             </div>
 
-            <!-- Панель кнопок действий -->
             <div class="flex items-center gap-2.5 mt-5">
               <button id="ptePrevBtn" onclick="prevPteQuestion()" class="hidden px-3.5 py-3 rounded-xl surface-elevated border text-neutral-700 dark:text-neutral-300 text-xs font-semibold pressable shrink-0" title="Предыдущий вопрос">
                 ←
@@ -699,13 +716,11 @@
             </div>
           </div>
 
-          <!-- Разбор допущенных ошибок в этой сессии -->
           <div id="pteResultMistakesWrap" class="hidden mb-4">
             <div class="text-xs font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider mb-2">Разбор ошибок</div>
             <div id="pteResultMistakesList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
           </div>
 
-          <!-- Кнопки после завершения -->
           <div class="flex flex-col gap-2">
             <button id="resRetryMistakesBtn" onclick="setPteMode('mistakes')" class="hidden w-full py-3 px-4 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-orange-700 dark:text-orange-400 font-semibold text-sm pressable">
               Разобрать ошибки
@@ -734,7 +749,6 @@
 
     <!-- ==================== ВКЛАДКА ОБОРУДОВАНИЯ ==================== -->
     <section id="tab-equipment" class="tab-content hidden space-y-3.5">
-      <!-- ЭКРАН ВЫБОРА РАЗДЕЛА ОБОРУДОВАНИЯ (ДИЗАЙН КАК ПТЭ) -->
       <div id="equipmentSectionSelectView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
@@ -746,7 +760,6 @@
           </p>
         </div>
 
-        <!-- Карточка 1: Все узлы и системы -->
         <button type="button" onclick="openEquipmentSection('eq-all')" class="w-full text-left surface-card border hover:border-green-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -770,7 +783,6 @@
           </div>
         </button>
 
-        <!-- Карточка 2: Электрика -->
         <button type="button" onclick="openEquipmentSection('eq-elec')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -794,7 +806,6 @@
           </div>
         </button>
 
-        <!-- Карточка 3: Пневматика -->
         <button type="button" onclick="openEquipmentSection('eq-pneu')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -818,7 +829,6 @@
           </div>
         </button>
 
-        <!-- Карточка 4: Механика -->
         <button type="button" onclick="openEquipmentSection('eq-mech')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
@@ -842,7 +852,6 @@
           </div>
         </button>
       </div>
-
     </section>
 
     <!-- ==================== ВКЛАДКА 2: АВАРИЙНЫЕ СИТУАЦИИ ==================== -->
@@ -853,7 +862,6 @@
         </div>
 
         <div class="p-4 sm:p-5">
-          <!-- Фильтр по видам неисправностей -->
           <div class="flex flex-wrap gap-1.5 mb-3" id="scenarioSystemFilters">
             <button type="button" onclick="setScenarioFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
             <button type="button" onclick="setScenarioFilter('Изменения / Новые')" data-filter="Изменения / Новые" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Изменения / Новые</button>
@@ -866,7 +874,6 @@
             <button type="button" onclick="setScenarioFilter('Пожар / Связь / Свет')" data-filter="Пожар / Связь / Свет" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Пожар / Связь / Свет</button>
           </div>
 
-          <!-- Быстрый поиск по аварийкам -->
           <div class="relative mb-3">
             <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -888,7 +895,6 @@
             >✕</button>
           </div>
 
-          <!-- Выбор сценария (кастомный селектор в стиле приложения) -->
           <div class="mb-4">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <label class="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Аварийная ситуация</label>
@@ -914,7 +920,6 @@
             </button>
           </div>
 
-          <!-- Статус шага -->
           <div class="flex items-center justify-between gap-2 mb-3">
             <span id="scenarioTag" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25">АВАРИЯ</span>
             <div class="flex items-center gap-2">
@@ -923,14 +928,12 @@
             </div>
           </div>
 
-          <!-- Заголовок вводной -->
           <div class="mb-3">
             <h2 id="scenarioTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
             <div id="scenarioConditionBanner" class="hidden mt-2 px-3 py-2 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300 animate-fade-up"></div>
             <p id="scenarioPrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">Выберите верное следующее действие:</p>
           </div>
 
-          <!-- Кнопка открытия полной официальной инструкции по текущей аварийке -->
           <button id="scenarioReadInstructionBtn" type="button" onclick="openScenarioInstructionModal()" class="hidden w-full mb-3.5 py-2.5 px-3.5 rounded-xl bg-orange-500/12 hover:bg-orange-500/20 border border-orange-500/30 text-orange-700 dark:text-orange-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
             <span class="flex items-center gap-2 min-w-0">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -939,7 +942,6 @@
             <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
           </button>
 
-          <!-- Раскрывающийся блок «Что происходит в схеме» -->
           <div id="scenarioTechNoteWrap" class="hidden mb-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 overflow-hidden">
             <button id="scenarioTechNoteToggle" type="button" onclick="toggleScenarioTechNote()" class="w-full py-2.5 px-3.5 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 hover:bg-amber-500/10 transition-colors pressable">
               <span class="flex items-center gap-2 min-w-0">
@@ -951,13 +953,9 @@
             <div id="scenarioTechNoteBody" class="hidden px-3.5 pb-3 pt-1 text-xs leading-relaxed text-neutral-800 dark:text-neutral-200 border-t border-amber-500/20"></div>
           </div>
 
-          <!-- Лента выполненных шагов -->
           <div id="scenarioCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
-
-          <!-- Варианты шага -->
           <div id="scenarioAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
-          <!-- Блок развилки (выбор вводной или случайная) -->
           <div id="scenarioBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wide">Развилка · Выберите вводную</span>
@@ -968,18 +966,15 @@
             <div id="scenarioBranchButtons" class="space-y-2"></div>
           </div>
 
-          <!-- Комментарий к текущему шагу -->
           <div id="scenarioExplanationBox" class="hidden mt-4 p-3.5 rounded-xl border text-xs leading-relaxed animate-fade-up">
             <p id="scenarioExplanationText"></p>
           </div>
 
-          <!-- Связанное оборудование состава -->
           <div id="scenarioEquipmentBox" class="hidden mt-3.5 pt-3 border-t border-[var(--border-main)]">
             <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">Оборудование на этом шаге (нажмите для справки):</div>
             <div id="scenarioEquipmentChips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Явная карточка завершения аварийки -->
           <div id="scenarioFinishBox" class="hidden mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/30 animate-fade-up">
             <div class="flex items-start gap-3 mb-3.5">
               <div class="w-9 h-9 shrink-0 rounded-xl bg-green-500/20 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-base">✓</div>
@@ -1004,7 +999,6 @@
     <!-- ==================== ВКЛАДКА 3: ПРИЁМКА / ЛИНИЯ (СПИСОК + СБОРКА ПОРЯДКА) ==================== -->
     <section id="tab-procedures" class="tab-content hidden space-y-3.5">
 
-      <!-- ЭКРАН 1: ПОЛНЫЙ СПИСОК РЕГЛАМЕНТОВ -->
       <div id="procedureListView" class="surface-card border rounded-2xl overflow-hidden">
         <div class="p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-3">
@@ -1012,7 +1006,6 @@
             <span id="procedureMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
           </div>
 
-          <!-- Быстрый поиск по регламентам -->
           <div class="relative mb-3.5">
             <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -1034,19 +1027,16 @@
             >✕</button>
           </div>
 
-          <!-- Карточки всех регламентов -->
           <div id="procedureCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
         </div>
       </div>
 
-      <!-- ЭКРАН 2: ВЫБРАННЫЙ РЕГЛАМЕНТ (СБОРКА ПОСЛЕДОВАТЕЛЬНОСТИ) -->
       <div id="procedureDetailView" class="hidden surface-card border rounded-2xl overflow-hidden animate-fade-up">
         <div class="h-1 bg-neutral-200 dark:bg-neutral-900 w-full">
           <div id="procedureProgress" class="h-full bg-green-500 transition-all duration-300" style="width: 0%"></div>
         </div>
 
         <div class="p-4 sm:p-5">
-          <!-- Кнопка возврата к списку и статус -->
           <div class="flex items-center justify-between gap-2 mb-3.5">
             <button type="button" onclick="showProcedureList()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg surface-elevated border text-xs font-semibold text-neutral-700 dark:text-neutral-200 hover:border-green-500/50 pressable">
               <span>←</span>
@@ -1058,14 +1048,12 @@
             </div>
           </div>
 
-          <!-- Тег и заголовок -->
           <div class="mb-3">
             <span id="procedureTag" class="inline-block text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 mb-2">ИНСТРУКЦИЯ</span>
             <h2 id="procedureTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
             <p id="procedurePrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Нажимайте на пункты в правильной последовательности от 1-го к последнему:</p>
           </div>
 
-          <!-- Кнопка открытия полной официальной инструкции по текущему пункту -->
           <button id="procedureReadInstructionBtn" type="button" onclick="openProcedureInstructionModal()" class="hidden w-full mb-3.5 py-2.5 px-3.5 rounded-xl bg-green-500/12 hover:bg-green-500/20 border border-green-500/30 text-green-700 dark:text-green-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
             <span class="flex items-center gap-2 min-w-0">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -1074,19 +1062,14 @@
             <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
           </button>
 
-          <!-- Баннер результата проверки -->
           <div id="procedureFeedbackBanner" class="hidden mb-3.5 p-3.5 rounded-xl border text-xs leading-relaxed animate-fade-up"></div>
-
-          <!-- Список пунктов (изначально вразнобой -> после верного выбора выстраивается по порядку) -->
           <div id="procedureStepsList" class="space-y-2.5"></div>
 
-          <!-- Связанное оборудование состава -->
           <div id="procedureEquipmentBox" class="hidden mt-4 pt-3.5 border-t border-[var(--border-main)]">
             <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">Оборудование в этом регламенте (нажмите для справки):</div>
             <div id="procedureEquipmentChips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Навигация по регламентам -->
           <div id="procedureNavRow" class="hidden flex items-center gap-2 mt-4 pt-3.5 border-t border-[var(--border-main)]">
             <button onclick="showProcedureList()" class="px-3.5 py-2.5 rounded-xl surface-elevated border text-neutral-800 dark:text-neutral-200 text-xs font-semibold pressable">
               ← Список
@@ -1102,7 +1085,6 @@
     <!-- ==================== ВКЛАДКА 4: БАЗА И СТАТИСТИКА ==================== -->
     <section id="tab-database" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4 items-start">
 
-      <!-- Блок статистики -->
       <div class="surface-card border rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3.5">
           <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Статистика</h2>
@@ -1133,7 +1115,6 @@
         </button>
       </div>
 
-      <!-- Блок синхронизации Google Таблицы -->
       <div class="surface-card border rounded-2xl p-4 sm:p-5">
         <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide mb-3.5">База вопросов</h2>
 
@@ -1149,6 +1130,10 @@
           <div class="flex justify-between items-center">
             <span class="text-neutral-500 dark:text-neutral-400">ИДП и манёвры (Тесты)</span>
             <span class="font-mono font-bold text-orange-600 dark:text-orange-400 tabular" id="countManeuvers">0</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-neutral-500 dark:text-neutral-400">Регламенты и ЛНА (Тесты)</span>
+            <span class="font-mono font-bold text-purple-600 dark:text-purple-400 tabular" id="countLna">0</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-neutral-500 dark:text-neutral-400">Аварийные ситуации</span>
@@ -1192,11 +1177,9 @@
       </div>
     </section>
 
-
     <!-- ==================== ВКЛАДКА 5: УЧЕБНО-ТРЕНИРОВОЧНЫЙ СЦЕП ==================== -->
     <section id="tab-coupling" class="tab-content hidden space-y-3.5">
 
-      <!-- ЭКРАН 1: ВЫБОР РОЛИ И РЕЖИМА СЦЕПА -->
       <div id="couplingSelectView" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 animate-fade-up">
         <div class="md:col-span-2 surface-card border rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-1">
@@ -1207,7 +1190,6 @@
             Нечётная соединительная ветвь ст. «Нижегородская» — ТЧ-21 (№ ТЧ-21-05.775/2026Э). Выберите состав или режим тренировки.
           </p>
 
-          <!-- Кнопка изучения полной официальной инструкции по сцепу -->
           <button type="button" onclick="openCouplingInstructionModal('Сцеп-Полная')" class="w-full mt-3.5 py-2.5 px-3.5 rounded-xl bg-cyan-500/12 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
             <span class="flex items-center gap-2 min-w-0">
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -1217,7 +1199,6 @@
           </button>
         </div>
 
-        <!-- Блок 1: Сцеп в ПРАВИЛЬНОМ направлении (разделы 3, 6–9, 14) -->
         <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-wider">Сцеп в правильном направлении</h3>
@@ -1245,7 +1226,6 @@
           </div>
         </div>
 
-        <!-- Блок 2: Сцеп в НЕПРАВИЛЬНОМ направлении (разделы 4, 6–8, 10–11) -->
         <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">Сцеп в неправильном направлении</h3>
@@ -1273,7 +1253,6 @@
           </div>
         </div>
 
-        <!-- Блок 3: Учебно-тренировочный сцеп на ветке ТЧ-21 (разделы 16–18) -->
         <div class="surface-card border rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">Учебно-тренировочный сцеп (ТЧ-21)</h3>
@@ -1318,7 +1297,6 @@
           </div>
         </div>
 
-        <!-- Быстрая памятка скоростей и давлений при сцепе -->
         <div class="surface-card border rounded-2xl p-4 sm:p-5">
           <h3 class="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider mb-2.5">Контрольные параметры сцепа</h3>
           <div class="grid grid-cols-2 gap-2 text-xs">
@@ -1342,7 +1320,6 @@
         </div>
       </div>
 
-      <!-- ЭКРАН 2: ПОШАГОВЫЙ ТРЕНАЖЁР СЦЕПА -->
       <div id="couplingRunnerView" class="hidden space-y-3 animate-fade-up">
         <div class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
           <button type="button" onclick="showCouplingSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-cyan-600 dark:hover:text-cyan-400 py-1 px-1.5 rounded-lg pressable">
@@ -1383,7 +1360,6 @@
             <div id="couplingCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
             <div id="couplingAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
 
-            <!-- Блок развилки (для маршрутов по парковым путям) -->
             <div id="couplingBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
               <div class="flex items-center justify-between gap-2">
                 <span id="couplingBranchHeader" class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wide">Развилка · Выберите вводную</span>
@@ -1424,7 +1400,6 @@
         </div>
       </div>
 
-      <!-- ЭКРАН 3: СБОРКА ПОРЯДКА ДЕЙСТВИЙ (ВРАЗНОБОЙ) ДЛЯ СЦЕПА -->
       <div id="couplingProcView" class="hidden space-y-3 animate-fade-up">
         <div class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
           <button type="button" onclick="showCouplingSelector()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-cyan-600 dark:hover:text-cyan-400 py-1 px-1.5 rounded-lg pressable">
@@ -1522,10 +1497,9 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПОЛНОЙ ИНСТРУКЦИИ (№ ТЧ-21-01.775/2026Э) -->
+  <!-- МОДАЛЬНОЕ ОКНО ПОЛНОЙ ИНСТРУКЦИИ -->
   <div id="instructionModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeProcedureInstructionModal()">
     <div class="w-full max-w-xl md:max-w-3xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
-      <!-- Шапка модального окна -->
       <div class="p-4 sm:p-5 border-b border-[var(--border-main)] shrink-0 space-y-3">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
@@ -1535,7 +1509,6 @@
           <button type="button" onclick="closeProcedureInstructionModal()" class="w-8 h-8 rounded-lg surface-elevated border flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 pressable shrink-0" aria-label="Закрыть">✕</button>
         </div>
 
-        <!-- Быстрый поиск внутри открытой инструкции -->
         <div class="relative">
           <svg class="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -1551,10 +1524,8 @@
         </div>
       </div>
 
-      <!-- Прокручиваемый текст инструкции -->
       <div id="instrModalBody" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 text-[13px] leading-relaxed text-neutral-800 dark:text-neutral-200 flex-1"></div>
 
-      <!-- Нижняя кнопка закрытия -->
       <div class="px-3.5 pt-3.5 sm:px-4 sm:pt-4 border-t border-[var(--border-main)] shrink-0 safe-bottom-sheet">
         <button id="instrModalCloseBtn" type="button" onclick="closeProcedureInstructionModal()" class="w-full py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 text-white dark:text-neutral-950 text-xs font-bold pressable">
           Закрыть и вернуться к тренировке
@@ -1566,7 +1537,6 @@
   <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА АВАРИЙНОЙ СИТУАЦИИ -->
   <div id="scenarioPickerModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeScenarioPickerModal()">
     <div class="w-full max-w-xl md:max-w-3xl lg:max-w-4xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
-      <!-- Шапка окна выбора авариек -->
       <div class="p-4 sm:p-5 border-b border-[var(--border-main)] shrink-0 space-y-3">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
@@ -1579,7 +1549,6 @@
           <button type="button" onclick="closeScenarioPickerModal()" class="w-8 h-8 rounded-lg surface-elevated border flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 pressable shrink-0" aria-label="Закрыть">✕</button>
         </div>
 
-        <!-- Фильтр по видам неисправностей внутри модального окна -->
         <div class="flex flex-wrap gap-1.5" id="scenarioPickerSystemFilters">
           <button type="button" onclick="setScenarioFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
           <button type="button" onclick="setScenarioFilter('Изменения / Новые')" data-filter="Изменения / Новые" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Изменения / Новые</button>
@@ -1592,7 +1561,6 @@
           <button type="button" onclick="setScenarioFilter('Пожар / Связь / Свет')" data-filter="Пожар / Связь / Свет" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Пожар / Связь / Свет</button>
         </div>
 
-        <!-- Поиск внутри модального окна -->
         <div class="relative">
           <svg class="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -1615,7 +1583,6 @@
         </div>
       </div>
 
-      <!-- Прокручиваемый список карточек авариек -->
       <div id="scenarioPickerList" class="p-3.5 sm:p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 content-start flex-1 safe-bottom-sheet"></div>
     </div>
   </div>
@@ -1693,23 +1660,18 @@
   <script>
     // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
     const DEFAULT_EQUIPMENT = [];
-
     const DEFAULT_EQUIPMENT_TESTS = [];
-
     const DEFAULT_ISI_TESTS = [];
-
     const DEFAULT_SIGNALS_TESTS = [];
+    const DEFAULT_MANEUVERS_TESTS = [];
+    const DEFAULT_LNA_TESTS = [];
 
     let _metroAudioCtx = null;
     function getMetroAudioCtx() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
-      if (!_metroAudioCtx) {
-        _metroAudioCtx = new Ctx();
-      }
-      if (_metroAudioCtx.state === 'suspended') {
-        _metroAudioCtx.resume().catch(() => {});
-      }
+      if (!_metroAudioCtx) _metroAudioCtx = new Ctx();
+      if (_metroAudioCtx.state === 'suspended') _metroAudioCtx.resume().catch(() => {});
       return _metroAudioCtx;
     }
 
@@ -1742,20 +1704,16 @@
       });
     }
 
-    const DEFAULT_MANEUVERS_TESTS = [];
-
     const PROCEDURE_INSTRUCTIONS = {};
-
     const ACCIDENT_INSTRUCTIONS = {};
-
     const DEFAULT_SCENARIOS_PATCH = {};
-
     const DEFAULT_PROCEDURES_PATCH = {};
 
     let db = {
       pte: [],
       isiTests: [],
       maneuversTests: [],
+      lnaTests: [],
       equipmentTests: [],
       scenarios: {},
       procedures: {},
@@ -1777,7 +1735,7 @@
     let completedScenarios = new Set();
     let completedProcedures = new Set();
 
-    let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'equipment'
+    let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'lna' | 'equipment'
     let pteMode = 'training';
     let equipmentTestFilter = 'all';
     let pteList = [];
@@ -1788,16 +1746,16 @@
     let pteSessionCorrect = 0;
     let pteSessionWrong = 0;
     let pteSessionMistakes = [];
-    let sectionProgress = {}; // { [sectionKey]: { index, questionKey, selected, answered, history, sessionCorrect, sessionWrong, sessionMistakes, total } }
+    let sectionProgress = {};
 
     let scenarioSystemFilter = 'all';
     let scenarioSearchQuery = '';
     let procedureSearchQuery = '';
     let currentScenarioId = '';
     let currentScenarioStep = 1;
-    let currentScenarioNode = null; // для сценариев с развилками
-    let scenarioPath = []; // история пройденных шагов: { action, branchLabel, node, step }
-    let pendingBranches = null; // [{ label, target }] при ожидании выбора развилки
+    let currentScenarioNode = null;
+    let scenarioPath = [];
+    let pendingBranches = null;
     let isScenarioComplete = false;
     let isScenarioTransitioning = false;
     let scenarioErrorsInRun = 0;
@@ -1805,7 +1763,7 @@
     let currentProcedureId = '';
     let procedureShuffledSteps = [];
     let procedureSelectedOrder = [];
-    let procedureCheckState = 'selecting'; // 'selecting' | 'wrong' | 'solved' 
+    let procedureCheckState = 'selecting';
 
     let toastTimer = null;
 
@@ -2205,7 +2163,6 @@
       }
     }
 
-    // Сборка порядка действий (вразнобой) для сцепа
     function startCouplingProcedure(id) {
       if (!id || !db.procedures[id]) return;
       currentCouplingProcId = id;
@@ -2244,10 +2201,7 @@
         return;
       }
 
-      if (couplingProcCheckState === 'wrong') {
-        couplingProcCheckState = 'selecting';
-      }
-
+      if (couplingProcCheckState === 'wrong') couplingProcCheckState = 'selecting';
       couplingProcSelectedOrder.push(origIdx);
 
       if (couplingProcSelectedOrder.length === totalSteps) {
@@ -2354,7 +2308,7 @@
       } else {
         couplingProcShuffledSteps.forEach(entry => {
           const origIdx = entry.origIdx;
-          const stepItem = entry.item;
+          const stepItem = entry.stepObj || entry.item;
           const chosenPos = couplingProcSelectedOrder.indexOf(origIdx);
           const isSelected = chosenPos !== -1;
           const isStepWrong = isWrong && isSelected && chosenPos !== origIdx;
@@ -2399,47 +2353,44 @@
       document.getElementById('couplingProcNavRow').classList.toggle('hidden', !isSolved);
     }
 
-    // ==================== ТЕМА (OLED ТЁМНАЯ / СВЕТЛАЯ) ====================
+    // ==================== ТЕМА ====================
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      const theme = isDark ? 'dark' : 'light';
-      localStorage.setItem('metro_theme', theme);
+      localStorage.setItem('metro_theme', isDark ? 'dark' : 'light');
       const meta = document.getElementById('themeColorMeta');
       if (meta) meta.setAttribute('content', isDark ? '#000000' : '#FFFFFF');
     }
 
-    
-    // ==================== ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) ====================
+    // ==================== SPLASH SCREEN ====================
     let _splashDismissed = false;
-    let _splashRemoveTimer = null;
-
     function dismissSplashScreen() {
       if (_splashDismissed) return;
       _splashDismissed = true;
       const el = document.getElementById('appSplashScreen');
       if (!el) return;
       el.classList.add('splash-hide');
-      _splashRemoveTimer = setTimeout(() => {
-        if (el && el.parentNode) el.parentNode.removeChild(el);
-      }, 550);
+      setTimeout(() => { if (el && el.parentNode) el.parentNode.removeChild(el); }, 550);
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+    const APP_BUILD = '2026-12-20-v6.2-autocache';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedSheetId = localStorage.getItem('metro_sheet_id');
-      let needsSync = !localStorage.getItem('metro_initial_synced') || !localStorage.getItem('metro_db');
+      const prevBuild = localStorage.getItem('metro_app_build');
+      let needsSync = !localStorage.getItem('metro_initial_synced') || !localStorage.getItem('metro_db') || prevBuild !== APP_BUILD;
       if (savedSheetId === LEGACY_SHEET_ID) {
         localStorage.setItem('metro_sheet_id', DEFAULT_SHEET_ID);
         needsSync = true;
       }
       loadLocalData();
       switchTab('pte');
-      const isDbIncomplete = !db.pte || db.pte.length === 0 || !db.equipmentTests || db.equipmentTests.length === 0 || !db.isiTests || db.isiTests.length === 0;
+      const isDbIncomplete = !db.pte || db.pte.length === 0 || !db.equipmentTests || db.equipmentTests.length === 0 || !db.isiTests || db.isiTests.length === 0 || !db.lnaTests || db.lnaTests.length === 0;
       if ((needsSync || isDbIncomplete) && navigator.onLine !== false) {
         localStorage.setItem('metro_initial_synced', '1');
+        localStorage.setItem('metro_app_build', APP_BUILD);
         syncFromGoogleSheets({ silent: true });
       }
     });
@@ -2509,8 +2460,7 @@
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      const sectionId = `tab-${tabId}`;
-      document.getElementById(sectionId).classList.remove('hidden');
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
       if (tabId === 'equipment') {
         showEquipmentSectionSelector();
@@ -2575,17 +2525,12 @@
       }
 
       if (!db.pte) db.pte = [];
-
+      if (!db.lnaTests) db.lnaTests = [];
       if (!db.scenarios) db.scenarios = {};
-      if (db.scenarios['26-branch']) {
-        delete db.scenarios['26-branch'];
-      }
-      if (db.fireTests) {
-        delete db.fireTests;
-      }
-      if (sectionProgress && sectionProgress['fire']) {
-        delete sectionProgress['fire'];
-      }
+      if (db.scenarios['26-branch']) delete db.scenarios['26-branch'];
+      if (db.fireTests) delete db.fireTests;
+      if (sectionProgress && sectionProgress['fire']) delete sectionProgress['fire'];
+
       applyBuiltInContentUpdates();
       updateUIStats();
       initSelectors();
@@ -2594,7 +2539,6 @@
 
     function normalizeAccidentInstructions(store) {
       if (!store || typeof store !== 'object') return;
-      // Исправляем ключи, где Google Sheets обрезал конечный ноль (22.10 -> 22.1 и т.д.)
       Object.keys(store).forEach(k => {
         const item = store[k];
         if (!item || !item.title) return;
@@ -2604,7 +2548,6 @@
           delete store[k];
         }
       });
-      // Автоматически склеиваем части длинной инструкции (Сцеп-Полная-1, Сцеп-Полная-2, Сцеп-Полная-3 -> Сцеп-Полная)
       const splitKeys = Object.keys(store)
         .filter(k => /^Сцеп-Полная-\d+$/.test(k))
         .sort((a, b) => parseInt(a.split('-').pop(), 10) - parseInt(b.split('-').pop(), 10));
@@ -2641,17 +2584,25 @@
       const pteCount = db.pte ? db.pte.length : 0;
       const isiCount = getIsiTestsList().length;
       const manCount = getManeuversTestsList().length;
+      const lnaCount = getLnaTestsList().length;
+
       document.getElementById('countPte').textContent = pteCount;
       const countIsiEl = document.getElementById('countIsi');
       if (countIsiEl) countIsiEl.textContent = isiCount;
       const countManEl = document.getElementById('countManeuvers');
       if (countManEl) countManEl.textContent = manCount;
+      const countLnaEl = document.getElementById('countLna');
+      if (countLnaEl) countLnaEl.textContent = lnaCount;
+
       const cardPteEl = document.getElementById('cardPteCount');
       if (cardPteEl) cardPteEl.textContent = pteCount;
       const cardIsiEl = document.getElementById('cardIsiCount');
       if (cardIsiEl) cardIsiEl.textContent = isiCount;
       const cardManEl = document.getElementById('cardManeuversCount');
       if (cardManEl) cardManEl.textContent = manCount;
+      const cardLnaEl = document.getElementById('cardLnaCount');
+      if (cardLnaEl) cardLnaEl.textContent = lnaCount;
+
       document.getElementById('countScenarios').textContent = db.scenarios ? Object.keys(db.scenarios).length : 0;
       document.getElementById('countProcedures').textContent = db.procedures ? Object.keys(db.procedures).length : 0;
       const instrCountEl = document.getElementById('countInstructions');
@@ -2681,7 +2632,7 @@
       updateSectionMistakeBadges();
     }
 
-    // ==================== ПТЭ / ИСИ / ИДП: ВЫБОР РАЗДЕЛА, РЕЖИМЫ И ЛОГИКА ====================
+    // ==================== ПТЭ / ИСИ / ИДП / ЛНА: ВЫБОР РАЗДЕЛА И ЛОГИКА ====================
     function getQuestionKey(q, idx) {
       return String(q.id || q.question || idx);
     }
@@ -2692,6 +2643,10 @@
 
     function getManeuversTestsList() {
       return (db.maneuversTests && db.maneuversTests.length > 0) ? db.maneuversTests : DEFAULT_MANEUVERS_TESTS;
+    }
+
+    function getLnaTestsList() {
+      return (db.lnaTests && db.lnaTests.length > 0) ? db.lnaTests : DEFAULT_LNA_TESTS;
     }
 
     function getSignalsTestsList() {
@@ -2707,7 +2662,7 @@
       const cleaned = raw.filter(q => {
         const id = (q.id || '').toUpperCase();
         const cat = (q.category || '').toUpperCase();
-        return !id.startsWith('ISI-') && !id.startsWith('IDP-') && !id.startsWith('PTE-') &&
+        return !id.startsWith('ISI-') && !id.startsWith('IDP-') && !id.startsWith('PTE-') && !id.startsWith('LNA-') &&
                !cat.startsWith('ИСИ') && !cat.startsWith('ИДП') && !cat.startsWith('ПТЭ');
       });
       return cleaned.length > 0 ? cleaned : DEFAULT_EQUIPMENT_TESTS;
@@ -2716,6 +2671,7 @@
     function getQuestionsForSection(sec) {
       if (sec === 'isi') return getIsiTestsList();
       if (sec === 'maneuvers') return getManeuversTestsList();
+      if (sec === 'lna') return getLnaTestsList();
       if (sec === 'signals') return getSignalsTestsList();
       if (sec === 'eq-all' || sec === 'equipment') return getEquipmentTestsList();
       if (sec === 'eq-elec') return getEquipmentTestsList().filter(q => (q.category || '').toLowerCase().includes('электр'));
@@ -2737,6 +2693,13 @@
           title: 'ИДП и манёвры',
           badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25',
           barClass: 'h-full bg-orange-500 transition-all duration-300'
+        };
+      }
+      if (sec === 'lna') {
+        return {
+          title: 'Регламенты и ЛНА',
+          badgeClass: 'text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25',
+          barClass: 'h-full bg-purple-500 transition-all duration-300'
         };
       }
       if (sec === 'signals') {
@@ -2830,6 +2793,7 @@
         { sec: 'pte', id: 'cardPteProgress' },
         { sec: 'isi', id: 'cardIsiProgress' },
         { sec: 'maneuvers', id: 'cardManeuversProgress' },
+        { sec: 'lna', id: 'cardLnaProgress' },
         { sec: 'eq-all', id: 'eqCardAllProgress' },
         { sec: 'eq-elec', id: 'eqCardElecProgress' },
         { sec: 'eq-pneu', id: 'eqCardPneuProgress' },
@@ -2872,6 +2836,7 @@
         { sec: 'pte', id: 'cardPteMistakes' },
         { sec: 'isi', id: 'cardIsiMistakes' },
         { sec: 'maneuvers', id: 'cardManeuversMistakes' },
+        { sec: 'lna', id: 'cardLnaMistakes' },
         { sec: 'eq-all', id: 'eqCardAllMistakes' },
         { sec: 'eq-elec', id: 'eqCardElecMistakes' },
         { sec: 'eq-pneu', id: 'eqCardPneuMistakes' },
@@ -3061,7 +3026,6 @@
         }
       }
 
-      // Если сохранённого прогресса нет или открыт Экзамен / Ошибки — старт с начала
       pteIndex = 0;
       pteSelected = null;
       pteAnswered = false;
@@ -3282,16 +3246,12 @@
           pteSessionCorrect++;
           if (q.signalType === 'sound' || pteSection === 'signals' && q.soundPattern) {
             playSignalSound(q.soundPattern || 'long-short-short');
-            if (q.soundLabel) {
-              showToast(`🔊 ${q.soundLabel}`, 'success');
-            }
+            if (q.soundLabel) showToast(`🔊 ${q.soundLabel}`, 'success');
           } else if (q.image) {
             renderQuestionImage(q.image);
             setTimeout(() => openQuestionLightbox(), 160);
           }
-          if (pteMode === 'mistakes') {
-            mistakeIds.delete(qKey);
-          }
+          if (pteMode === 'mistakes') mistakeIds.delete(qKey);
         } else {
           pteSessionWrong++;
           mistakeIds.add(qKey);
@@ -3322,9 +3282,7 @@
     }
 
     function showPteResult() {
-      if (pteMode === 'training' || pteMode === 'equipment') {
-        clearSectionProgress();
-      }
+      if (pteMode === 'training' || pteMode === 'equipment') clearSectionProgress();
       document.getElementById('pteQuestionCard').classList.add('hidden');
       document.getElementById('pteResultCard').classList.remove('hidden');
 
@@ -3446,13 +3404,13 @@
 
       '11': 'К/П и ходовая', '21.4': 'К/П и ходовая', '22.15': 'К/П и ходовая', '22.16': 'К/П и ходовая',
       '22.18': 'К/П и ходовая', '22.19': 'К/П и ходовая', '22.42': 'К/П и ходовая', '22.47': 'К/П и ходовая',
-      '24.14': 'К/П и ходовая',
+      '24.14': 'К/П и ходовая', 'Расп. 1591': 'К/П и ходовая',
 
       '9': 'Тормоза / ТМ / НМ', '12': 'Тормоза / ТМ / НМ', '13': 'Тормоза / ТМ / НМ', '21.5': 'Тормоза / ТМ / НМ',
       '22.5': 'Тормоза / ТМ / НМ', '22.8': 'Тормоза / ТМ / НМ', '22.9': 'Тормоза / ТМ / НМ', '22.10': 'Тормоза / ТМ / НМ',
       '22.11': 'Тормоза / ТМ / НМ', '22.14': 'Тормоза / ТМ / НМ', '22.20': 'Тормоза / ТМ / НМ', '22.28': 'Тормоза / ТМ / НМ',
       '22.33': 'Тормоза / ТМ / НМ', '22.38': 'Тормоза / ТМ / НМ', '22.40': 'Тормоза / ТМ / НМ', '22.41': 'Тормоза / ТМ / НМ',
-      '25': 'Тормоза / ТМ / НМ', '26': 'Тормоза / ТМ / НМ', '27': 'Тормоза / ТМ / НМ',
+      '25': 'Тормоза / ТМ / НМ', '26': 'Тормоза / ТМ / НМ', '27': 'Тормоза / ТМ / НМ', 'Расп. 1592': 'Тормоза / ТМ / НМ',
 
       '5': 'Тяга / БВ / 825 В', '10': 'Тяга / БВ / 825 В', '15': 'Тяга / БВ / 825 В', '18': 'Тяга / БВ / 825 В',
       '19': 'Тяга / БВ / 825 В', '22.13': 'Тяга / БВ / 825 В', '22.17': 'Тяга / БВ / 825 В', '22.24': 'Тяга / БВ / 825 В',
@@ -3477,12 +3435,13 @@
       'Инстр. 22': 'Двери',
       'Пожар 2.5': 'Пожар / Связь / Свет', 'Пожар 2.6': 'Пожар / Связь / Свет',
       'Пожар 2.7': 'Пожар / Связь / Свет', 'Пожар 2.8': 'Пожар / Связь / Свет',
-      'Пожар 2.10': 'Пожар / Связь / Свет', 'Пожар 2.11': 'Пожар / Связь / Свет'
+      'Пожар 2.10': 'Пожар / Связь / Свет', 'Пожар 2.11': 'Пожар / Связь / Свет', 'Прик. 643': 'Пожар / Связь / Свет'
     };
 
     const UPDATED_SCENARIO_IDS = new Set([
       '22.33', '24.6', '24.9', '35', '36',
-      'Инстр. 22', 'Пожар 2.5', 'Пожар 2.6', 'Пожар 2.7', 'Пожар 2.8', 'Пожар 2.10', 'Пожар 2.11'
+      'Инстр. 22', 'Пожар 2.5', 'Пожар 2.6', 'Пожар 2.7', 'Пожар 2.8', 'Пожар 2.10', 'Пожар 2.11',
+      'Расп. 1591', 'Расп. 1592', 'Прик. 643'
     ]);
 
     const SCENARIO_CATEGORY_BADGE_STYLES = {
@@ -3505,11 +3464,11 @@
       const first = (steps && steps[0]) ? steps[0] : {};
       const blob = `${first.title || ''} ${first.tag || ''}`.toLowerCase();
       if (/двер|буд|аод|створк/.test(blob)) return 'Двери';
-      if (/к\/п|колес|букс|юз|пю|муфт|кузов|пневморессор|дпб|тележк|сопротивлен/.test(blob)) return 'К/П и ходовая';
-      if (/тормоз|втб|рвтб|бто|буст|срывн|кос|компрессор|мк|тм|нм|утечк|давлен/.test(blob)) return 'Тормоза / ТМ / НМ';
-      if (/арс|алс|уос|атс|катуш|цм|педал/.test(blob)) return 'АЛС-АРС / УОС';
+      if (/к\/п|колес|букс|юз|пю|муфт|кузов|пневморессор|дпб|тележк|сопротивлен|стук/.test(blob)) return 'К/П и ходовая';
+      if (/тормоз|втб|рвтб|бто|буст|срывн|кос|компрессор| мк | тм | нм |утечк|давлен|скатыван/.test(blob)) return 'Тормоза / ТМ / НМ';
+      if (/арс|алс|уос|атс|катуш| цм |педал/.test(blob)) return 'АЛС-АРС / УОС';
       if (/пожар|водород|игла|мво|камер|радиоинформатор|фар|габаритн|огн|препятств/.test(blob)) return 'Пожар / Связь / Свет';
-      if (/бв|825|ткпр|псн|акб|бортсет|накопител|кз|сбор.*схем|тяг|прост/.test(blob)) return 'Тяга / БВ / 825 В';
+      if (/ бв |825|ткпр|псн|акб|бортсет|накопител| кз |сбор.*схем|тяг|прост/.test(blob)) return 'Тяга / БВ / 825 В';
       return 'Управление / СКИФ';
     }
 
@@ -3518,7 +3477,6 @@
       const matched = [];
       const seen = new Set();
 
-      // 1. Явно указанное оборудование из колонки equipment
       if (stepObj && stepObj.equipment) {
         const names = stepObj.equipment.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
         names.forEach(n => {
@@ -3535,7 +3493,6 @@
         });
       }
 
-      // 2. Автоматический поиск упоминаний узлов в тексте шага и пояснении
       if (stepObj) {
         const text = `${stepObj.title || ''} ${stepObj.action || ''} ${stepObj.explanation || ''}`.toLowerCase();
         list.forEach(eq => {
@@ -3625,15 +3582,10 @@
     function resolveMediaUrl(rawUrl) {
       const u = String(rawUrl || '').trim();
       if (!u) return '';
-      // Поддержка обычных ссылок на файлы Google Drive
       const driveFileMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch) {
-        return `https://drive.google.com/uc?export=view&id=${driveFileMatch[1]}`;
-      }
+      if (driveFileMatch) return `https://drive.google.com/uc?export=view&id=${driveFileMatch[1]}`;
       const driveIdParam = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (u.includes('drive.google.com') && driveIdParam) {
-        return `https://drive.google.com/uc?export=view&id=${driveIdParam[1]}`;
-      }
+      if (u.includes('drive.google.com') && driveIdParam) return `https://drive.google.com/uc?export=view&id=${driveIdParam[1]}`;
       return u;
     }
 
@@ -3730,9 +3682,7 @@
       scenarioSystemFilter = sys;
       refreshScenarioSelector();
       const keys = getFilteredScenarioKeys();
-      if (keys.length > 0 && !keys.includes(currentScenarioId)) {
-        loadScenario(keys[0]);
-      }
+      if (keys.length > 0 && !keys.includes(currentScenarioId)) loadScenario(keys[0]);
     }
 
     function onScenarioSearchInput(val) {
@@ -3750,9 +3700,7 @@
 
       refreshScenarioSelector();
       const keys = getFilteredScenarioKeys();
-      if (keys.length > 0 && !keys.includes(currentScenarioId)) {
-        loadScenario(keys[0]);
-      }
+      if (keys.length > 0 && !keys.includes(currentScenarioId)) loadScenario(keys[0]);
     }
 
     function clearScenarioSearch() {
@@ -3778,17 +3726,13 @@
     }
 
     // ==================== СЕЛЕКТОРЫ АВАРИЕК И РЕГЛАМЕНТОВ ====================
-
     function initSelectors() {
       refreshScenarioSelector();
       const scKeys = getFilteredScenarioKeys();
       if (scKeys.length > 0) {
-        if (!currentScenarioId || !scKeys.includes(currentScenarioId)) {
-          currentScenarioId = scKeys[0];
-        }
+        if (!currentScenarioId || !scKeys.includes(currentScenarioId)) currentScenarioId = scKeys[0];
         loadScenario(currentScenarioId);
       }
-
       refreshProcedureSelector();
       showProcedureList();
     }
@@ -3838,12 +3782,9 @@
       const pickerCountEl = document.getElementById('scenarioPickerCount');
       if (pickerCountEl) pickerCountEl.textContent = countText;
 
-      const activeId = (currentScenarioId && keys.includes(currentScenarioId))
-        ? currentScenarioId
-        : (keys[0] || '');
+      const activeId = (currentScenarioId && keys.includes(currentScenarioId)) ? currentScenarioId : (keys[0] || '');
       updateScenarioSelectorButton(activeId);
 
-      // Рендерим карточки в модальном списке выбора авариек
       const listEl = document.getElementById('scenarioPickerList');
       if (!listEl) return;
       listEl.innerHTML = '';
@@ -3901,7 +3842,6 @@
         body.appendChild(titleEl);
 
         const sysCls = SCENARIO_CATEGORY_BADGE_STYLES[sys] || 'surface-elevated text-neutral-600 dark:text-neutral-300';
-
         const isUpdatedItem = UPDATED_SCENARIO_IDS.has(String(id));
         const meta = document.createElement('div');
         meta.className = 'flex items-center gap-2 flex-wrap';
@@ -3934,9 +3874,7 @@
       const listEl = document.getElementById('scenarioPickerList');
       if (listEl && currentScenarioId) {
         const activeCard = listEl.querySelector(`[data-scenario-id="${CSS.escape(String(currentScenarioId))}"]`);
-        if (activeCard) {
-          requestAnimationFrame(() => activeCard.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        }
+        if (activeCard) requestAnimationFrame(() => activeCard.scrollIntoView({ block: 'center', behavior: 'instant' }));
       }
     }
 
@@ -4032,7 +3970,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== АВАРИЙНЫЕ СИТУАЦИИ (ЛИНЕЙНЫЕ + РАЗВИЛКИ) ====================
+    // ==================== АВАРИЙНЫЕ СИТУАЦИИ ====================
     function isBranchingScenario(steps) {
       return Array.isArray(steps) && steps.some(s => (s.node && s.node.trim() !== '') || (s.next && s.next.trim() !== ''));
     }
@@ -4041,15 +3979,10 @@
       if (!nextStr) return null;
       const trimmed = nextStr.trim();
       if (!trimmed || trimmed.toUpperCase() === 'END') return [];
-      if (!trimmed.includes('=>') && !trimmed.includes('|')) {
-        return [{ label: '', target: trimmed }];
-      }
+      if (!trimmed.includes('=>') && !trimmed.includes('|')) return [{ label: '', target: trimmed }];
       return trimmed.split('|').map(part => {
         const pieces = part.split('=>');
-        if (pieces.length >= 2) {
-          return { label: pieces[0].trim(), target: pieces[1].trim() };
-        }
-        return { label: part.trim(), target: part.trim() };
+        return pieces.length >= 2 ? { label: pieces[0].trim(), target: pieces[1].trim() } : { label: part.trim(), target: part.trim() };
       }).filter(b => b.target);
     }
 
@@ -4115,17 +4048,14 @@
       const list = keys.length > 0 ? keys : Object.keys(db.scenarios || {}).sort(compareIdsNatural);
       if (list.length === 0) return;
       const idx = list.indexOf(currentScenarioId);
-      const nextId = list[(idx + 1) % list.length];
-      loadScenario(nextId);
+      loadScenario(list[(idx + 1) % list.length]);
     }
 
     function selectScenarioBranch(branch) {
       pendingBranches = null;
       document.getElementById('scenarioBranchBox').classList.add('hidden');
       document.getElementById('scenarioExplanationBox').classList.add('hidden');
-      if (scenarioPath.length > 0 && branch.label) {
-        scenarioPath[scenarioPath.length - 1].branchLabel = branch.label;
-      }
+      if (scenarioPath.length > 0 && branch.label) scenarioPath[scenarioPath.length - 1].branchLabel = branch.label;
       if (branch.target.toUpperCase() === 'END') {
         finishCurrentScenario();
         return;
@@ -4161,12 +4091,9 @@
       const branching = isBranchingScenario(sortedSteps);
       const totalSteps = sortedSteps.length;
 
-      let curStepObj = null;
-      if (branching) {
-        curStepObj = sortedSteps.find(s => (s.node || String(s.step)) === currentScenarioNode) || sortedSteps[0];
-      } else {
-        curStepObj = sortedSteps[Math.min(currentScenarioStep - 1, totalSteps - 1)];
-      }
+      let curStepObj = branching
+        ? (sortedSteps.find(s => (s.node || String(s.step)) === currentScenarioNode) || sortedSteps[0])
+        : sortedSteps[Math.min(currentScenarioStep - 1, totalSteps - 1)];
       if (!curStepObj) return;
 
       if (branching) {
@@ -4193,12 +4120,8 @@
       renderEquipmentChips('scenarioEquipmentBox', 'scenarioEquipmentChips', curStepObj);
       document.getElementById('scenarioTitle').textContent = curStepObj.title;
       const scInstrBtn = document.getElementById('scenarioReadInstructionBtn');
-      if (scInstrBtn) {
-        const hasScInstr = !!getInstructionForScenario(currentScenarioId, curStepObj.title);
-        scInstrBtn.classList.toggle('hidden', !hasScInstr);
-      }
+      if (scInstrBtn) scInstrBtn.classList.toggle('hidden', !getInstructionForScenario(currentScenarioId, curStepObj.title));
 
-      // Блок «Что происходит в схеме» (приоритет: заметка текущего шага -> общая заметка 1-го шага)
       const techWrap = document.getElementById('scenarioTechNoteWrap');
       const techBody = document.getElementById('scenarioTechNoteBody');
       const techLabel = document.getElementById('scenarioTechNoteLabel');
@@ -4222,7 +4145,6 @@
         }
       }
 
-      // Баннер вводной/условия ветки
       const condBanner = document.getElementById('scenarioConditionBanner');
       if (!isScenarioComplete && curStepObj.condition) {
         condBanner.textContent = `Вводная: ${curStepObj.condition}`;
@@ -4238,7 +4160,6 @@
             ? 'Выберите первое действие по инструкции:'
             : `Выберите действие для шага ${branching ? scenarioPath.length + 1 : currentScenarioStep}:`));
 
-      // Лента пройденных шагов (при завершении — полный итоговый разбор от 1-го к последнему)
       const doneBox = document.getElementById('scenarioCompletedSteps');
       const reviewHeader = isScenarioComplete
         ? `<div class="text-[11px] font-bold uppercase tracking-wider text-green-700 dark:text-green-400 mb-2">Итоговая последовательность (от 1-го шага к последнему):</div>`
@@ -4295,12 +4216,10 @@
         document.getElementById('scenarioFinishMeta').textContent = scenarioErrorsInRun === 0
           ? `Все ${doneStepsCount} шагов ветки выполнены без ошибок.`
           : `Пройдено шагов: ${doneStepsCount} · Ошибок в попытке: ${scenarioErrorsInRun}`;
-        const keys = Object.keys(db.scenarios || {});
-        document.getElementById('scenarioNextItemBtn').classList.toggle('hidden', keys.length <= 1);
+        document.getElementById('scenarioNextItemBtn').classList.toggle('hidden', Object.keys(db.scenarios || {}).length <= 1);
         return;
       }
 
-      // Если ждём выбора ветки на развилке
       if (pendingBranches && pendingBranches.length > 1) {
         branchBox.classList.remove('hidden');
         const bWrap = document.getElementById('scenarioBranchButtons');
@@ -4317,12 +4236,9 @@
         branchBox.classList.add('hidden');
       }
 
-      // Генерация вариантов (исключая уже выполненные шаги)
       const rightAns = curStepObj.action;
       const completedActions = new Set(
-        branching
-          ? scenarioPath.map(p => p.action)
-          : sortedSteps.slice(0, currentScenarioStep - 1).map(s => s.action)
+        branching ? scenarioPath.map(p => p.action) : sortedSteps.slice(0, currentScenarioStep - 1).map(s => s.action)
       );
       const isValidDistractor = (act) => act && act !== rightAns && !completedActions.has(act);
 
@@ -4330,16 +4246,12 @@
       sortedSteps.forEach(s => { if (isValidDistractor(s.action)) pool.push(s.action); });
       Object.keys(db.scenarios).forEach(sid => {
         if (sid !== currentScenarioId) {
-          db.scenarios[sid].forEach(s => {
-            if (s.tag === curStepObj.tag && isValidDistractor(s.action)) pool.push(s.action);
-          });
+          db.scenarios[sid].forEach(s => { if (s.tag === curStepObj.tag && isValidDistractor(s.action)) pool.push(s.action); });
         }
       });
       if (pool.length < 3) {
         Object.keys(db.scenarios).forEach(sid => {
-          db.scenarios[sid].forEach(s => {
-            if (isValidDistractor(s.action)) pool.push(s.action);
-          });
+          db.scenarios[sid].forEach(s => { if (isValidDistractor(s.action)) pool.push(s.action); });
         });
       }
 
@@ -4407,7 +4319,6 @@
                 renderScenario();
               }
             } else {
-              // Показываем выбор развилки
               pendingBranches = branches;
               renderScenario();
             }
@@ -4435,7 +4346,7 @@
       }
     }
 
-    // ==================== РЕГЛАМЕНТЫ (ПРИЁМКА / ЛИНИЯ — СБОРКА ПОРЯДКА) ====================
+    // ==================== РЕГЛАМЕНТЫ (ПРИЁМКА / ЛИНИЯ) ====================
     function shuffleProcedureItems(sortedSteps) {
       const items = sortedSteps.map((stepObj, idx) => ({ origIdx: idx, stepObj }));
       if (items.length <= 1) return items;
@@ -4445,11 +4356,8 @@
           const j = Math.floor(Math.random() * (i + 1));
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-        if (arr.some((item, pos) => item.origIdx !== pos)) {
-          return arr;
-        }
+        if (arr.some((item, pos) => item.origIdx !== pos)) return arr;
       }
-      // Гарантированный сдвиг, если случайно совпало
       return [...items.slice(1), items[0]];
     }
 
@@ -4475,20 +4383,15 @@
 
       const existingPos = procedureSelectedOrder.indexOf(origIdx);
       if (existingPos !== -1) {
-        // Снять выбор с уже выбранного пункта (остальные перенумеруются)
         procedureSelectedOrder.splice(existingPos, 1);
         procedureCheckState = 'selecting';
         renderProcedure();
         return;
       }
 
-      if (procedureCheckState === 'wrong') {
-        procedureCheckState = 'selecting';
-      }
-
+      if (procedureCheckState === 'wrong') procedureCheckState = 'selecting';
       procedureSelectedOrder.push(origIdx);
 
-      // Когда выбраны все пункты — автоматически проверяем последовательность
       if (procedureSelectedOrder.length === totalSteps) {
         const isAllCorrect = procedureSelectedOrder.every((val, pos) => val === pos);
         db.stats.totalAttempts++;
@@ -4508,7 +4411,6 @@
           showToast('Есть ошибки в очередности — проверьте красные пункты', 'error');
         }
       }
-
       renderProcedure();
     }
 
@@ -4529,23 +4431,12 @@
       renderProcedure();
     }
 
-    function loadPrevProcedure() {
-      const keys = getFilteredProcedureKeys();
-      const list = keys.length > 0 ? keys : Object.keys(db.procedures || {}).sort(compareIdsNatural);
-      if (list.length === 0) return;
-      const idx = list.indexOf(currentProcedureId);
-      const prevId = list[(idx - 1 + list.length) % list.length];
-      loadProcedure(prevId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function loadNextProcedure() {
       const keys = getFilteredProcedureKeys();
       const list = keys.length > 0 ? keys : Object.keys(db.procedures || {}).sort(compareIdsNatural);
       if (list.length === 0) return;
       const idx = list.indexOf(currentProcedureId);
-      const nextId = list[(idx + 1) % list.length];
-      loadProcedure(nextId);
+      loadProcedure(list[(idx + 1) % list.length]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -4621,11 +4512,8 @@
       document.getElementById('procedureTitle').textContent = firstStep.title;
 
       const instrBtn = document.getElementById('procedureReadInstructionBtn');
-      if (instrBtn) {
-        instrBtn.classList.toggle('hidden', !getInstructionForProcedure(currentProcedureId, firstStep.title));
-      }
+      if (instrBtn) instrBtn.classList.toggle('hidden', !getInstructionForProcedure(currentProcedureId, firstStep.title));
 
-      // Оборудование регламента
       const combinedStep = {
         title: firstStep.title || '',
         action: sortedSteps.map(s => s.action || '').join(' '),
@@ -4638,7 +4526,6 @@
       listBox.innerHTML = '';
 
       if (isSolved) {
-        // Выстраиваем пункты строго в правильном порядке инструкции (от 1-го к последнему)
         sortedSteps.forEach((s, idx) => {
           const card = document.createElement('div');
           card.className = 'w-full text-left p-3.5 rounded-xl border border-green-600/45 dark:border-green-500/45 bg-green-500/10 flex items-start gap-3 animate-fade-up';
@@ -4667,7 +4554,6 @@
           listBox.appendChild(card);
         });
       } else {
-        // Отображаем перемешанные пункты для самостоятельного выбора очерёдности
         procedureShuffledSteps.forEach((item) => {
           const chosenPos = procedureSelectedOrder.indexOf(item.origIdx);
           const isSelected = chosenPos !== -1;
@@ -4720,8 +4606,7 @@
         });
       }
 
-      const allKeys = getFilteredProcedureKeys();
-      document.getElementById('procedureNavRow').classList.toggle('hidden', allKeys.length <= 1);
+      document.getElementById('procedureNavRow').classList.toggle('hidden', getFilteredProcedureKeys().length <= 1);
     }
 
     function getInstructionForProcedure(procId, title) {
@@ -4764,20 +4649,17 @@
       if (store[rawId]) return store[rawId];
       if (store[normId]) return store[normId];
 
-      // Попробуем обрезать 3-й уровень пункта (напр. 22.5.1 -> 22.5)
       const twoLevel = normId.match(/^(\d+\.\d+)\./);
       if (twoLevel && store[twoLevel[1]]) return store[twoLevel[1]];
       const oneLevel = normId.match(/^(\d+)\./);
       if (oneLevel && store[oneLevel[1]]) return store[oneLevel[1]];
 
-      // Поиск номера пункта в заголовке (сначала X.Y, затем X)
       const t = String(title || '').trim();
       const mXY = t.match(/(?:^|[^\d])(\d{1,2}\.\d{1,2})(?!\d)/);
       if (mXY && store[mXY[1]]) return store[mXY[1]];
       const mX = t.match(/(?:^|п\.?\s*|раздел\s*)(\d{1,2})(?!\.\d|\d)/i);
       if (mX && store[mX[1]]) return store[mX[1]];
 
-      // Поиск по совпадению текста в кавычках «...» или ключевой фразы
       const tLow = t.toLowerCase();
       const quoted = tLow.match(/«([^»]{4,})»/);
       const keys = Object.keys(store);
@@ -4810,14 +4692,16 @@
             badgeEl.textContent = 'Приказ № УД-07-429/25 от 18.02.2025 · Пожар и задымление';
           } else if (tLow.includes('инструктаж спс № 22')) {
             badgeEl.textContent = 'Инструктаж СПС № 22 от 02.11.2024 · Двери 81-775';
+          } else if (tLow.includes('уд-08-1591/19') || tLow.includes('уд-08-1592/19')) {
+            badgeEl.textContent = 'Распоряжение ГУП «Московский метрополитен» · Официальный текст';
+          } else if (tLow.includes('уд-07-643/21')) {
+            badgeEl.textContent = 'Приказ № УД-07-643/21 · Падение пассажира на путь';
           } else {
             badgeEl.textContent = '№ ТЧ-21-02.775/2023Э (с изм. 2025–2026) · Официальный текст';
           }
           badgeEl.className = 'inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25 mb-1.5';
         }
-        if (closeBtn) {
-          closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 dark:hover:bg-orange-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
-        }
+        if (closeBtn) closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 dark:hover:bg-orange-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
         if (searchEl) searchEl.placeholder = 'Поиск внутри инструкции (напр. КРУ, ВТБ, К-35, 35 км/ч)...';
       } else {
         if (badgeEl) {
@@ -4829,15 +4713,12 @@
           }
           badgeEl.className = 'inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 mb-1.5';
         }
-        if (closeBtn) {
-          closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
-        }
+        if (closeBtn) closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
         if (searchEl) searchEl.placeholder = 'Поиск внутри инструкции (напр. пломб, 67, К-35, 5 км/ч)...';
       }
       if (searchEl) searchEl.value = '';
       renderProcedureInstructionBody('');
-      const modal = document.getElementById('instructionModal');
-      modal.classList.remove('hidden');
+      document.getElementById('instructionModal').classList.remove('hidden');
       const body = document.getElementById('instrModalBody');
       if (body) body.scrollTop = 0;
     }
@@ -4932,11 +4813,7 @@
           fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Procedures`)
         ]);
 
-        const [pteText, scText, prText] = await Promise.all([
-          pteRes.text(),
-          scRes.text(),
-          prRes.text()
-        ]);
+        const [pteText, scText, prText] = await Promise.all([pteRes.text(), scRes.text(), prRes.text()]);
 
         const pteRows = parseCSV(pteText).filter(r => r.some(cell => cell && cell.trim() !== ''));
         const header = (pteRows[0] || []).map(h => (h || '').toLowerCase().trim());
@@ -4948,15 +4825,11 @@
         let ansIdx = header.findIndex(h => (h.includes('правильн') || h.includes('correct') || h.includes('верный') || h === 'ответ' || h === 'answer') && !h.includes('вариант'));
         let expIdx = header.findIndex(h => h.includes('пояснен') || h.includes('комментар') || h.includes('обоснован') || h.includes('объяснен') || h.includes('explanation'));
 
-        // Автоопределение сдвига колонок, если заголовки нестандартные
         if (qIdx === -1) {
           if (sample[3] && (/^\d+$/.test((sample[2] || '').trim()) || sample[3].includes('?'))) {
-            catIdx = 1;
-            idIdx = 2;
-            qIdx = 3;
+            catIdx = 1; idIdx = 2; qIdx = 3;
           } else {
-            idIdx = 0;
-            qIdx = 1;
+            idIdx = 0; qIdx = 1;
           }
         }
 
@@ -4973,11 +4846,9 @@
           if (correctIdx === -1 && correctAns) {
             const norm = correctAns.toUpperCase();
             const map = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, 'А': 0, 'Б': 1, 'В': 2, 'Г': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
-            if (norm in map && map[norm] < opts.length) {
-              correctIdx = map[norm];
-            } else {
-              correctIdx = opts.findIndex(o => o.toLowerCase() === correctAns.toLowerCase());
-            }
+            correctIdx = (norm in map && map[norm] < opts.length)
+              ? map[norm]
+              : opts.findIndex(o => o.toLowerCase() === correctAns.toLowerCase());
           }
 
           return {
@@ -5034,8 +4905,8 @@
           });
         });
 
-        // Опциональная загрузка листов ISI и IDP (если созданы в таблице)
-        for (const [sheetName, targetField, prefix] of [['ISI', 'isiTests', 'ISI'], ['IDP', 'maneuversTests', 'IDP']]) {
+        // Загрузка листов ISI, IDP и LNA
+        for (const [sheetName, targetField, prefix] of [['ISI', 'isiTests', 'ISI'], ['IDP', 'maneuversTests', 'IDP'], ['LNA', 'lnaTests', 'LNA']]) {
           try {
             const extraRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${sheetName}`);
             if (extraRes.ok) {
@@ -5068,11 +4939,11 @@
               if (parsedExtra.length > 0) db[targetField] = parsedExtra;
             }
           } catch (extraErr) {
-            console.info(`Лист ${sheetName} не найден — используются встроенные тесты.`);
+            console.info(`Лист ${sheetName} не найден.`);
           }
         }
 
-        // Опциональная загрузка листа EquipmentTests (если создан в таблице)
+        // Загрузка EquipmentTests
         try {
           const eqTRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=EquipmentTests`);
           if (eqTRes.ok) {
@@ -5105,10 +4976,10 @@
             if (parsedEqT.length > 0) db.equipmentTests = parsedEqT;
           }
         } catch (eqTErr) {
-          console.info('Лист EquipmentTests не найден — используются встроенные тесты по оборудованию 81-775.');
+          console.info('Лист EquipmentTests не найден.');
         }
 
-        // Опциональная загрузка листа Equipment (если создан в таблице)
+        // Загрузка Equipment
         try {
           const eqRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Equipment`);
           if (eqRes.ok) {
@@ -5127,10 +4998,10 @@
             if (parsedEq.length > 0) db.equipment = parsedEq;
           }
         } catch (eqErr) {
-          console.info('Лист Equipment не найден — используется встроенный справочник 81-775.');
+          console.info('Лист Equipment не найден.');
         }
 
-        // Опциональная загрузка листа Instructions (полные тексты инструкций для вкладки «Приёмка»)
+        // Загрузка Instructions
         try {
           const instrRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Instructions`);
           if (instrRes.ok) {
@@ -5148,20 +5019,16 @@
                 const pid = (row[0] || '').trim();
                 const title = (row[1] || '').trim();
                 const text = (row[2] || '').trim();
-                if (pid && text) {
-                  parsedInstr[pid] = { title: title || `Инструкция ${pid}`, text };
-                }
+                if (pid && text) parsedInstr[pid] = { title: title || `Инструкция ${pid}`, text };
               });
-              if (Object.keys(parsedInstr).length > 0) {
-                db.instructions = parsedInstr;
-              }
+              if (Object.keys(parsedInstr).length > 0) db.instructions = parsedInstr;
             }
           }
         } catch (instrErr) {
-          console.info('Лист Instructions не найден — используются встроенные тексты инструкций.');
+          console.info('Лист Instructions не найден.');
         }
 
-        // Опциональная загрузка листа Instructions_accident (полные тексты инструкций для вкладки «Аварийки»)
+        // Загрузка Instructions_accident
         try {
           const accInstrRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Instructions_accident`);
           if (accInstrRes.ok) {
@@ -5179,23 +5046,17 @@
                 let pid = (row[0] || '').trim();
                 const title = (row[1] || '').trim();
                 const text = (row[2] || '').trim();
-                // Google Sheets обрезает конечный ноль у чисел (22.10 -> 22.1, 22.20 -> 22.2 и т.д.).
-                // Если в заголовке указан точный номер пункта (напр. «22.10. МФДУ...»), восстанавливаем ключ из заголовка.
                 const titleNumMatch = title.match(/^(\d+\.\d+)(?!\d)/);
                 if (titleNumMatch && /^\d+\.\d+$/.test(pid) && parseFloat(pid) === parseFloat(titleNumMatch[1])) {
                   pid = titleNumMatch[1];
                 }
-                if (pid && text) {
-                  parsedAccInstr[pid] = { title: title || `Инструкция ${pid}`, text };
-                }
+                if (pid && text) parsedAccInstr[pid] = { title: title || `Инструкция ${pid}`, text };
               });
-              if (Object.keys(parsedAccInstr).length > 0) {
-                db.accidentInstructions = parsedAccInstr;
-              }
+              if (Object.keys(parsedAccInstr).length > 0) db.accidentInstructions = parsedAccInstr;
             }
           }
         } catch (accInstrErr) {
-          console.info('Лист Instructions_accident не найден — используются встроенные тексты авариек.');
+          console.info('Лист Instructions_accident не найден.');
         }
 
         applyBuiltInContentUpdates();
@@ -5211,12 +5072,10 @@
           showPteSectionSelector();
         }
 
-        showToast(`База обновлена: ПТЭ ${db.pte.length}, авариек ${Object.keys(db.scenarios).length}`, 'success');
+        showToast(`База обновлена: ПТЭ ${db.pte.length}, ЛНА ${db.lnaTests.length}, авариек ${Object.keys(db.scenarios).length}`, 'success');
       } catch (err) {
         console.error('Ошибка синхронизации:', err);
-        if (!silent) {
-          showToast('Не удалось загрузить таблицу. Проверьте ID и доступ.', 'error');
-        }
+        if (!silent) showToast('Не удалось загрузить таблицу. Проверьте ID и доступ.', 'error');
       } finally {
         if (syncBtn) {
           syncBtn.innerHTML = originalHTML;
@@ -5295,10 +5154,21 @@
     function loadDemoData() {}
   </script>
 
-  <!-- Регистрация Service Worker для офлайн-работы PWA -->
+  <!-- Регистрация Service Worker для офлайн-работы PWA с автосбросом кэша -->
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
     }
   </script>
 </body>
