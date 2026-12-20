@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-20-v6.4-scenarios-list -->
+<!-- build: 2026-12-20-v6.6-mobile-overflow-fix -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -72,6 +72,11 @@
       --text-secondary: #A3A3A3;
       --text-muted: #737373;
       --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -445,7 +450,7 @@
   </header>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
-  <main class="flex-1 w-full max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-6 main-pad-bottom">
+  <main class="flex-1 w-full min-w-0 max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-4 md:px-6 pt-4 md:pt-6 main-pad-bottom overflow-x-clip">
 
     <!-- ==================== ВКЛАДКА 1: ПТЭ / ИСИ / ИДП / ЛНА ТЕСТЫ ==================== -->
     <section id="tab-pte" class="tab-content space-y-3.5">
@@ -628,6 +633,12 @@
             <span id="lnaDocMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
           </div>
 
+          <div class="flex flex-wrap gap-1.5 mb-3" id="lnaDocStatusFilters">
+            <button type="button" onclick="setLnaDocStatusFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
+            <button type="button" onclick="setLnaDocStatusFilter('mistakes')" data-filter="mistakes" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">С ошибками</button>
+            <button type="button" onclick="setLnaDocStatusFilter('in_progress')" data-filter="in_progress" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">В процессе</button>
+          </div>
+
           <div class="relative mb-3.5">
             <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -657,22 +668,22 @@
       <div id="pteTestRunnerView" class="hidden space-y-3.5">
 
         <!-- Шапка активного раздела с возвратом к выбору -->
-        <div id="pteSectionHeaderBar" class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
+        <div id="pteSectionHeaderBar" class="flex flex-wrap items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2 min-w-0">
           <button type="button" onclick="handleRunnerBackClick()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 py-1 px-1.5 rounded-lg pressable shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             <span id="pteRunnerBackLabel">К выбору раздела</span>
           </button>
-          <div class="flex items-center gap-1.5">
-            <button id="pteRestartSectionBtn" type="button" onclick="confirmRestartSection()" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 pressable" title="Начать раздел с 1-го вопроса">
+          <div class="flex items-center gap-1.5 min-w-0 max-w-full">
+            <button id="pteRestartSectionBtn" type="button" onclick="confirmRestartSection()" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 hover:text-amber-600 dark:hover:text-amber-400 pressable shrink-0" title="Начать раздел с 1-го вопроса">
               Сначала
             </button>
-            <span id="pteActiveSectionBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25">ПТЭ</span>
-            <span id="pteActiveSectionTotal" class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular">0 вопр.</span>
+            <span id="pteActiveSectionBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 truncate min-w-0 max-w-[180px] sm:max-w-[300px]">ПТЭ</span>
+            <span id="pteActiveSectionTotal" class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 tabular shrink-0">0 вопр.</span>
           </div>
         </div>
 
         <!-- Переключатель подрежимов (Тренировка / Экзамен / Ошибки) -->
-        <div id="pteSubmodeBar" class="grid grid-cols-3 gap-1.5 surface-card p-1 rounded-xl border">
+        <div id="pteSubmodeBar" class="grid grid-cols-3 gap-1.5 surface-card p-1 rounded-xl border min-w-0">
           <button id="submode-training" onclick="setPteMode('training')" class="py-2 px-2 rounded-lg text-xs font-semibold transition-all pressable">
             Тренировка
           </button>
@@ -702,8 +713,8 @@
 
           <div class="p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-3.5">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="pteModeBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 truncate">ПТЭ</span>
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span id="pteModeBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 truncate min-w-0">ПТЭ</span>
                 <span id="pteCounter" class="text-xs font-mono tabular text-neutral-500 dark:text-neutral-400 shrink-0">0 / 0</span>
               </div>
               <div class="flex items-center gap-2 text-xs font-mono tabular shrink-0">
@@ -1245,6 +1256,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Обновить из Google Таблицы</span>
         </button>
+        <div id="syncAuditBox" class="hidden mt-3 p-3 rounded-xl surface-inset border text-[11px] leading-relaxed text-neutral-700 dark:text-neutral-300 space-y-1"></div>
       </div>
     </section>
 
@@ -1758,6 +1770,14 @@
     let equipmentTestFilter = 'all';
     let lnaDocFilter = 'all';
     let lnaSearchQuery = '';
+    let lnaDocStatusFilter = 'all'; // 'all' | 'mistakes' | 'in_progress'
+    const SHEET_SCHEMA_CONTRACT = {
+      version: 1,
+      sheets: ['Tests', 'ISI', 'IDP', 'LNA', 'EquipmentTests', 'Equipment', 'Scenarios', 'Procedures', 'Instructions', 'Instructions_accident'],
+      excludedScenarioIds: ['Сцеп-1', 'Сцеп-2', 'Сцеп-3', 'Сцеп-Прав-1', 'Сцеп-Прав-2', 'Сцеп-Неправ-1', 'Сцеп-Неправ-2'],
+      excludedProcedureIds: ['21', '22'],
+      brakeMergePrefix: 'инструкция по тормозам'
+    };
     let pteList = [];
     let pteIndex = 0;
     let pteSelected = null;
@@ -2393,7 +2413,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-20-v6.4-scenarios-list';
+    const APP_BUILD = '2026-12-20-v6.6-mobile-overflow-fix';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -3016,6 +3036,28 @@
       onLnaSearchInput('');
     }
 
+    function setLnaDocStatusFilter(status) {
+      lnaDocStatusFilter = status || 'all';
+      renderLnaDocsList();
+    }
+
+    function resetLnaDocProgress(docName, event) {
+      if (event) event.stopPropagation();
+      const key = `lna:${docName}`;
+      showConfirmDialog({
+        title: 'Сбросить прогресс документа?',
+        message: `Сохранённая позиция для «${docName}» будет удалена.`,
+        confirmText: 'Сбросить',
+        cancelText: 'Отмена',
+        variant: 'warning',
+        onConfirm: () => {
+          clearSectionProgress(key);
+          renderLnaDocsList();
+          showToast('Прогресс документа сброшен', 'info');
+        }
+      });
+    }
+
     function renderLnaDocsList() {
       const allLna = getLnaTestsList();
       const groups = getLnaDocumentGroups();
@@ -3048,14 +3090,23 @@
         }
       }
 
-      const q = (lnaSearchQuery || '').trim().toLowerCase();
-      const filtered = q
-        ? groups.filter(g => g.name.toLowerCase().includes(q))
-        : groups;
+      updateFilterButtons('lnaDocStatusFilters', lnaDocStatusFilter, 'bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-500/30');
 
+      const q = (lnaSearchQuery || '').trim().toLowerCase();
+      const filtered = groups.filter(g => {
+        if (q && !g.name.toLowerCase().includes(q)) return false;
+        if (lnaDocStatusFilter === 'mistakes') return countMistakesForList(g.items) > 0;
+        if (lnaDocStatusFilter === 'in_progress') {
+          const saved = sectionProgress[`lna:${g.name}`];
+          return Boolean(saved && g.items.length > 0 && (saved.index > 0 || saved.answered));
+        }
+        return true;
+      });
+
+      const hasFilter = Boolean(q) || lnaDocStatusFilter !== 'all';
       const matchCountEl = document.getElementById('lnaDocMatchCount');
       if (matchCountEl) {
-        matchCountEl.textContent = q
+        matchCountEl.textContent = hasFilter
           ? `Найдено: ${filtered.length} из ${groups.length}`
           : `Всего: ${groups.length}`;
       }
@@ -3109,6 +3160,13 @@
             pSpan.className = 'px-1.5 py-0.5 rounded surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular';
             pSpan.textContent = `Вопрос ${Math.min(saved.index + 1, total)} / ${total}`;
             meta.appendChild(pSpan);
+
+            const rstBtn = document.createElement('button');
+            rstBtn.type = 'button';
+            rstBtn.className = 'px-1.5 py-0.5 rounded surface-elevated border text-neutral-500 hover:text-red-600 dark:hover:text-red-400 font-semibold text-[10px] pressable';
+            rstBtn.textContent = 'Сброс';
+            rstBtn.onclick = (ev) => resetLnaDocProgress(doc.name, ev);
+            meta.appendChild(rstBtn);
           }
           if (mistakes > 0) {
             const mSpan = document.createElement('span');
@@ -3150,7 +3208,7 @@
 
       const secBadge = document.getElementById('pteActiveSectionBadge');
       secBadge.textContent = lnaDocFilter === 'all' ? 'Все регламенты и ЛНА' : lnaDocFilter;
-      secBadge.className = meta.badgeClass + ' truncate max-w-[165px] sm:max-w-[280px]';
+      secBadge.className = meta.badgeClass + ' truncate min-w-0 max-w-[180px] sm:max-w-[300px]';
       document.getElementById('pteActiveSectionTotal').textContent = `${total} вопр.`;
       updateExamSubmodeLabel(total);
 
@@ -5264,7 +5322,61 @@
           showPteSectionSelector();
         }
 
-        showToast(`База обновлена: ПТЭ ${db.pte.length}, ЛНА ${db.lnaTests.length}, авариек ${Object.keys(db.scenarios).length}`, 'success');
+        const auditWarnings = [];
+        if (!db.pte || db.pte.length === 0) auditWarnings.push('Tests пуст');
+        if (!db.lnaTests || db.lnaTests.length === 0) auditWarnings.push('LNA пуст');
+        if (!db.scenarios || Object.keys(db.scenarios).length === 0) auditWarnings.push('Scenarios пуст');
+
+        const dupChecks = [
+          ['Tests', db.pte || []],
+          ['LNA', db.lnaTests || []],
+          ['EquipmentTests', db.equipmentTests || []]
+        ];
+        dupChecks.forEach(([label, arr]) => {
+          const seen = new Set();
+          let dups = 0;
+          arr.forEach(item => {
+            const k = String(item.id || '').trim();
+            if (!k) return;
+            if (seen.has(k)) dups++;
+            else seen.add(k);
+          });
+          if (dups > 0) auditWarnings.push(`${label}: дублей ID ${dups}`);
+        });
+
+        let brokenBranches = 0;
+        Object.entries(db.scenarios || {}).forEach(([sid, steps]) => {
+          if (!isBranchingScenario(steps)) return;
+          const nodes = new Set(steps.map(s => (s.node || String(s.step)).trim()).filter(Boolean));
+          steps.forEach(s => {
+            const branches = parseNextBranches(s.next) || [];
+            branches.forEach(br => {
+              if (br.target && br.target.toUpperCase() !== 'END' && !nodes.has(br.target)) {
+                brokenBranches++;
+              }
+            });
+          });
+        });
+        if (brokenBranches > 0) auditWarnings.push(`Scenarios: битых переходов ${brokenBranches}`);
+
+        const auditBox = document.getElementById('syncAuditBox');
+        if (auditBox) {
+          if (auditWarnings.length > 0) {
+            auditBox.className = 'mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] leading-relaxed text-amber-800 dark:text-amber-300 space-y-1';
+            auditBox.innerHTML = `<div class="font-bold">Проверка целостности (v${SHEET_SCHEMA_CONTRACT.version}):</div><div>${escapeHtml(auditWarnings.join(' · '))}</div>`;
+            auditBox.classList.remove('hidden');
+          } else {
+            auditBox.className = 'mt-3 p-3 rounded-xl bg-green-500/10 border border-green-500/30 text-[11px] leading-relaxed text-green-800 dark:text-green-300';
+            auditBox.textContent = `Проверка целостности пройдена (схема v${SHEET_SCHEMA_CONTRACT.version}): дублей ID и битых веток не найдено.`;
+            auditBox.classList.remove('hidden');
+          }
+        }
+
+        if (auditWarnings.length > 0) {
+          showToast(`Обновлено с предупреждениями: ${auditWarnings[0]}`, 'info');
+        } else {
+          showToast(`База обновлена: ПТЭ ${db.pte.length}, ЛНА ${db.lnaTests.length}, авариек ${Object.keys(db.scenarios).length}`, 'success');
+        }
       } catch (err) {
         console.error('Ошибка синхронизации:', err);
         if (!silent) showToast('Не удалось загрузить таблицу. Проверьте ID и доступ.', 'error');
