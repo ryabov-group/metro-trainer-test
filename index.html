@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-20-v6.3-lna-docs -->
+<!-- build: 2026-12-20-v6.4-scenarios-list -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -925,12 +925,15 @@
 
     <!-- ==================== ВКЛАДКА 2: АВАРИЙНЫЕ СИТУАЦИИ ==================== -->
     <section id="tab-scenarios" class="tab-content hidden space-y-3.5">
-      <div class="surface-card border rounded-2xl overflow-hidden">
-        <div class="h-1 bg-neutral-200 dark:bg-neutral-900 w-full">
-          <div id="scenarioProgress" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
 
+      <!-- ЭКРАН 1: СПИСОК АВАРИЙНЫХ СИТУАЦИЙ С ФИЛЬТРАМИ И ПОИСКОМ -->
+      <div id="scenarioListView" class="surface-card border rounded-2xl overflow-hidden animate-fade-up">
         <div class="p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">Аварийные ситуации</h2>
+            <span id="scenarioMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
+          </div>
+
           <div class="flex flex-wrap gap-1.5 mb-3" id="scenarioSystemFilters">
             <button type="button" onclick="setScenarioFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
             <button type="button" onclick="setScenarioFilter('Изменения / Новые')" data-filter="Изменения / Новые" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Изменения / Новые</button>
@@ -943,7 +946,7 @@
             <button type="button" onclick="setScenarioFilter('Пожар / Связь / Свет')" data-filter="Пожар / Связь / Свет" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Пожар / Связь / Свет</button>
           </div>
 
-          <div class="relative mb-3">
+          <div class="relative mb-3.5">
             <svg class="w-4 h-4 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
@@ -964,101 +967,100 @@
             >✕</button>
           </div>
 
-          <div class="mb-4">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label class="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Аварийная ситуация</label>
-              <span id="scenarioMatchCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
+          <div id="scenarioCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ЭКРАН 2: ЧИСТЫЙ ТРЕНАЖЁР ВЫБРАННОЙ АВАРИЙНОЙ СИТУАЦИИ -->
+      <div id="scenarioRunnerView" class="hidden space-y-3 animate-fade-up">
+        <div class="flex items-center justify-between gap-2 surface-card border rounded-xl px-3 py-2">
+          <button type="button" onclick="showScenarioList()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-orange-600 dark:hover:text-orange-400 py-1 px-1.5 rounded-lg pressable">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>К списку</span>
+          </button>
+          <span id="scenarioActiveIdBadge" class="text-[11px] font-mono font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25">—</span>
+        </div>
+
+        <div class="surface-card border rounded-2xl overflow-hidden">
+          <div class="h-1 bg-neutral-200 dark:bg-neutral-900 w-full">
+            <div id="scenarioProgress" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="scenarioTag" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25">АВАРИЯ</span>
+              <div class="flex items-center gap-2">
+                <button id="scenarioStepBackBtn" onclick="stepBackScenario()" class="hidden text-[11px] text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded-md surface-elevated border pressable">← Шаг назад</button>
+                <span id="scenarioStepCounter" class="text-xs font-mono tabular text-orange-600 dark:text-orange-400">Шаг 0 / 0</span>
+              </div>
             </div>
-            <button
-              type="button"
-              id="scenarioSelectorBtn"
-              onclick="openScenarioPickerModal()"
-              class="w-full text-left surface-inset hover:border-orange-500/50 border rounded-xl p-3 flex items-center justify-between gap-2.5 transition-all pressable"
-            >
-              <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                <span id="scenarioSelectorNumBadge" class="min-w-[2rem] h-6 px-1.5 rounded-lg surface-elevated text-neutral-700 dark:text-neutral-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">—</span>
-                <div class="min-w-0 flex-1">
-                  <div id="scenarioSelectorTitle" class="text-xs sm:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 leading-snug line-clamp-2">Выберите аварийную ситуацию</div>
-                  <div id="scenarioSelectorMeta" class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Нажмите, чтобы открыть список</div>
+
+            <div class="mb-3">
+              <h2 id="scenarioTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
+              <div id="scenarioConditionBanner" class="hidden mt-2 px-3 py-2 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300 animate-fade-up"></div>
+              <p id="scenarioPrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">Выберите верное следующее действие:</p>
+            </div>
+
+            <button id="scenarioReadInstructionBtn" type="button" onclick="openScenarioInstructionModal()" class="hidden w-full mb-3.5 py-2.5 px-3.5 rounded-xl bg-orange-500/12 hover:bg-orange-500/20 border border-orange-500/30 text-orange-700 dark:text-orange-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
+              <span class="flex items-center gap-2 min-w-0">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span class="truncate">Изучить полную инструкцию</span>
+              </span>
+              <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
+            </button>
+
+            <div id="scenarioTechNoteWrap" class="hidden mb-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 overflow-hidden">
+              <button id="scenarioTechNoteToggle" type="button" onclick="toggleScenarioTechNote()" class="w-full py-2.5 px-3.5 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 hover:bg-amber-500/10 transition-colors pressable">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span>⚙️</span>
+                  <span id="scenarioTechNoteLabel" class="truncate">Что происходит в схеме</span>
+                </span>
+                <span id="scenarioTechNoteChevron" class="text-[11px] opacity-80 shrink-0 transition-transform">▾</span>
+              </button>
+              <div id="scenarioTechNoteBody" class="hidden px-3.5 pb-3 pt-1 text-xs leading-relaxed text-neutral-800 dark:text-neutral-200 border-t border-amber-500/20"></div>
+            </div>
+
+            <div id="scenarioCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
+            <div id="scenarioAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
+
+            <div id="scenarioBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wide">Развилка · Выберите вводную</span>
+                <button onclick="pickRandomScenarioBranch()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 text-neutral-950 text-[11px] font-bold pressable">
+                  🎲 Случайная
+                </button>
+              </div>
+              <div id="scenarioBranchButtons" class="space-y-2"></div>
+            </div>
+
+            <div id="scenarioExplanationBox" class="hidden mt-4 p-3.5 rounded-xl border text-xs leading-relaxed animate-fade-up">
+              <p id="scenarioExplanationText"></p>
+            </div>
+
+            <div id="scenarioEquipmentBox" class="hidden mt-3.5 pt-3 border-t border-[var(--border-main)]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">Оборудование на этом шаге (нажмите для справки):</div>
+              <div id="scenarioEquipmentChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div id="scenarioFinishBox" class="hidden mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/30 animate-fade-up">
+              <div class="flex items-start gap-3 mb-3.5">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-green-500/20 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-base">✓</div>
+                <div>
+                  <div class="text-sm font-bold text-green-700 dark:text-green-300">Алгоритм выполнен полностью</div>
+                  <div id="scenarioFinishMeta" class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5"></div>
                 </div>
               </div>
-              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-elevated border text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 shrink-0">
-                <span>Список</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </span>
-            </button>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span id="scenarioTag" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25">АВАРИЯ</span>
-            <div class="flex items-center gap-2">
-              <button id="scenarioStepBackBtn" onclick="stepBackScenario()" class="hidden text-[11px] text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded-md surface-elevated border pressable">← Шаг назад</button>
-              <span id="scenarioStepCounter" class="text-xs font-mono tabular text-orange-600 dark:text-orange-400">Шаг 0 / 0</span>
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <h2 id="scenarioTitle" class="text-[15px] sm:text-base md:text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-snug">Загрузите базу на вкладке «База»</h2>
-            <div id="scenarioConditionBanner" class="hidden mt-2 px-3 py-2 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs font-semibold text-amber-800 dark:text-amber-300 animate-fade-up"></div>
-            <p id="scenarioPrompt" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">Выберите верное следующее действие:</p>
-          </div>
-
-          <button id="scenarioReadInstructionBtn" type="button" onclick="openScenarioInstructionModal()" class="hidden w-full mb-3.5 py-2.5 px-3.5 rounded-xl bg-orange-500/12 hover:bg-orange-500/20 border border-orange-500/30 text-orange-700 dark:text-orange-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable">
-            <span class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-              <span class="truncate">Изучить полную инструкцию</span>
-            </span>
-            <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
-          </button>
-
-          <div id="scenarioTechNoteWrap" class="hidden mb-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 overflow-hidden">
-            <button id="scenarioTechNoteToggle" type="button" onclick="toggleScenarioTechNote()" class="w-full py-2.5 px-3.5 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 hover:bg-amber-500/10 transition-colors pressable">
-              <span class="flex items-center gap-2 min-w-0">
-                <span>⚙️</span>
-                <span id="scenarioTechNoteLabel" class="truncate">Что происходит в схеме</span>
-              </span>
-              <span id="scenarioTechNoteChevron" class="text-[11px] opacity-80 shrink-0 transition-transform">▾</span>
-            </button>
-            <div id="scenarioTechNoteBody" class="hidden px-3.5 pb-3 pt-1 text-xs leading-relaxed text-neutral-800 dark:text-neutral-200 border-t border-amber-500/20"></div>
-          </div>
-
-          <div id="scenarioCompletedSteps" class="hidden mb-4 space-y-1.5"></div>
-          <div id="scenarioAnswers" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3"></div>
-
-          <div id="scenarioBranchBox" class="hidden mt-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 animate-fade-up">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wide">Развилка · Выберите вводную</span>
-              <button onclick="pickRandomScenarioBranch()" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 text-neutral-950 text-[11px] font-bold pressable">
-                🎲 Случайная
-              </button>
-            </div>
-            <div id="scenarioBranchButtons" class="space-y-2"></div>
-          </div>
-
-          <div id="scenarioExplanationBox" class="hidden mt-4 p-3.5 rounded-xl border text-xs leading-relaxed animate-fade-up">
-            <p id="scenarioExplanationText"></p>
-          </div>
-
-          <div id="scenarioEquipmentBox" class="hidden mt-3.5 pt-3 border-t border-[var(--border-main)]">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">Оборудование на этом шаге (нажмите для справки):</div>
-            <div id="scenarioEquipmentChips" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div id="scenarioFinishBox" class="hidden mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/30 animate-fade-up">
-            <div class="flex items-start gap-3 mb-3.5">
-              <div class="w-9 h-9 shrink-0 rounded-xl bg-green-500/20 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-base">✓</div>
-              <div>
-                <div class="text-sm font-bold text-green-700 dark:text-green-300">Алгоритм выполнен полностью</div>
-                <div id="scenarioFinishMeta" class="text-xs text-neutral-600 dark:text-neutral-300 mt-0.5"></div>
+              <div class="flex items-center gap-2">
+                <button onclick="showScenarioList()" class="px-3 py-2.5 rounded-xl surface-elevated border text-neutral-800 dark:text-neutral-200 text-xs font-semibold pressable">
+                  ← Список
+                </button>
+                <button onclick="loadScenario(currentScenarioId)" class="px-3 py-2.5 rounded-xl surface-elevated border text-neutral-800 dark:text-neutral-200 text-xs font-semibold pressable">
+                  Повторить
+                </button>
+                <button id="scenarioNextItemBtn" onclick="loadNextScenario()" class="flex-1 py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 dark:hover:bg-orange-400 text-white dark:text-neutral-950 text-xs font-bold pressable">
+                  Следующая →
+                </button>
               </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="loadScenario(currentScenarioId)" class="px-3.5 py-2.5 rounded-xl surface-elevated border text-neutral-800 dark:text-neutral-200 text-xs font-semibold pressable">
-                Повторить
-              </button>
-              <button id="scenarioNextItemBtn" onclick="loadNextScenario()" class="flex-1 py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 dark:hover:bg-orange-400 text-white dark:text-neutral-950 text-xs font-bold pressable">
-                Следующая ситуация →
-              </button>
             </div>
           </div>
         </div>
@@ -1600,59 +1602,6 @@
           Закрыть и вернуться к тренировке
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА АВАРИЙНОЙ СИТУАЦИИ -->
-  <div id="scenarioPickerModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm safe-modal-backdrop sm:p-4" onclick="if(event.target===this) closeScenarioPickerModal()">
-    <div class="w-full max-w-xl md:max-w-3xl lg:max-w-4xl surface-card border border-b-0 sm:border-b rounded-t-2xl sm:rounded-2xl shadow-2xl animate-fade-up flex flex-col safe-modal-sheet overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-[var(--border-main)] shrink-0 space-y-3">
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25">Аварийные ситуации</span>
-              <span id="scenarioPickerCount" class="text-[11px] font-mono tabular text-neutral-500 dark:text-neutral-400"></span>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 leading-snug mt-1">Выберите ситуацию из списка</h3>
-          </div>
-          <button type="button" onclick="closeScenarioPickerModal()" class="w-8 h-8 rounded-lg surface-elevated border flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 pressable shrink-0" aria-label="Закрыть">✕</button>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5" id="scenarioPickerSystemFilters">
-          <button type="button" onclick="setScenarioFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
-          <button type="button" onclick="setScenarioFilter('Изменения / Новые')" data-filter="Изменения / Новые" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Изменения / Новые</button>
-          <button type="button" onclick="setScenarioFilter('Двери')" data-filter="Двери" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Двери</button>
-          <button type="button" onclick="setScenarioFilter('К/П и ходовая')" data-filter="К/П и ходовая" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">К/П и ходовая</button>
-          <button type="button" onclick="setScenarioFilter('Тормоза / ТМ / НМ')" data-filter="Тормоза / ТМ / НМ" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Тормоза / ТМ / НМ</button>
-          <button type="button" onclick="setScenarioFilter('Тяга / БВ / 825 В')" data-filter="Тяга / БВ / 825 В" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Тяга / БВ / 825 В</button>
-          <button type="button" onclick="setScenarioFilter('АЛС-АРС / УОС')" data-filter="АЛС-АРС / УОС" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">АЛС-АРС / УОС</button>
-          <button type="button" onclick="setScenarioFilter('Управление / СКИФ')" data-filter="Управление / СКИФ" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Управление / СКИФ</button>
-          <button type="button" onclick="setScenarioFilter('Пожар / Связь / Свет')" data-filter="Пожар / Связь / Свет" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Пожар / Связь / Свет</button>
-        </div>
-
-        <div class="relative">
-          <svg class="w-3.5 h-3.5 text-neutral-400 dark:text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <input
-            type="text"
-            id="scenarioPickerSearchInput"
-            oninput="onScenarioSearchInput(this.value)"
-            placeholder="Поиск по номеру пункта или названию (напр. 22.5, ТМ, двери)..."
-            autocomplete="off"
-            class="w-full surface-inset text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 border rounded-xl py-2 pl-8 pr-8 text-xs focus:outline-none focus:border-orange-500 transition-colors"
-          />
-          <button
-            type="button"
-            id="scenarioPickerSearchClear"
-            onclick="clearScenarioSearch()"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 flex items-center justify-center text-xs pressable"
-            aria-label="Очистить поиск"
-          >✕</button>
-        </div>
-      </div>
-
-      <div id="scenarioPickerList" class="p-3.5 sm:p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3 content-start flex-1 safe-bottom-sheet"></div>
     </div>
   </div>
 
@@ -2444,7 +2393,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-20-v6.3-lna-docs';
+    const APP_BUILD = '2026-12-20-v6.4-scenarios-list';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -2538,6 +2487,8 @@
       } else if (tabId === 'pte') {
         pteSection = 'pte';
         showPteSectionSelector();
+      } else if (tabId === 'scenarios') {
+        showScenarioList();
       } else if (tabId === 'procedures') {
         showProcedureList();
       } else if (tabId === 'coupling') {
@@ -3981,35 +3932,24 @@
     function setScenarioFilter(sys) {
       scenarioSystemFilter = sys;
       refreshScenarioSelector();
-      const keys = getFilteredScenarioKeys();
-      if (keys.length > 0 && !keys.includes(currentScenarioId)) loadScenario(keys[0]);
     }
 
     function onScenarioSearchInput(val) {
       scenarioSearchQuery = val || '';
       const hasQuery = Boolean(scenarioSearchQuery.trim());
       const mainInp = document.getElementById('scenarioSearchInput');
-      const modalInp = document.getElementById('scenarioPickerSearchInput');
       if (mainInp && mainInp.value !== scenarioSearchQuery) mainInp.value = scenarioSearchQuery;
-      if (modalInp && modalInp.value !== scenarioSearchQuery) modalInp.value = scenarioSearchQuery;
 
       const mainClear = document.getElementById('scenarioSearchClear');
-      const modalClear = document.getElementById('scenarioPickerSearchClear');
       if (mainClear) mainClear.classList.toggle('hidden', !hasQuery);
-      if (modalClear) modalClear.classList.toggle('hidden', !hasQuery);
 
       refreshScenarioSelector();
-      const keys = getFilteredScenarioKeys();
-      if (keys.length > 0 && !keys.includes(currentScenarioId)) loadScenario(keys[0]);
     }
 
     function clearScenarioSearch() {
       onScenarioSearchInput('');
-      const modal = document.getElementById('scenarioPickerModal');
-      const targetInp = (modal && !modal.classList.contains('hidden'))
-        ? document.getElementById('scenarioPickerSearchInput')
-        : document.getElementById('scenarioSearchInput');
-      if (targetInp) targetInp.focus();
+      const inp = document.getElementById('scenarioSearchInput');
+      if (inp) inp.focus();
     }
 
     function onProcedureSearchInput(val) {
@@ -4028,50 +3968,38 @@
     // ==================== СЕЛЕКТОРЫ АВАРИЕК И РЕГЛАМЕНТОВ ====================
     function initSelectors() {
       refreshScenarioSelector();
-      const scKeys = getFilteredScenarioKeys();
-      if (scKeys.length > 0) {
-        if (!currentScenarioId || !scKeys.includes(currentScenarioId)) currentScenarioId = scKeys[0];
-        loadScenario(currentScenarioId);
-      }
+      showScenarioList();
       refreshProcedureSelector();
       showProcedureList();
     }
 
-    function updateScenarioSelectorButton(id) {
-      const numBadge = document.getElementById('scenarioSelectorNumBadge');
-      const titleEl = document.getElementById('scenarioSelectorTitle');
-      const metaEl = document.getElementById('scenarioSelectorMeta');
-      if (!numBadge || !titleEl || !metaEl) return;
-
-      const steps = db.scenarios && id ? db.scenarios[id] : null;
-      if (!steps || steps.length === 0) {
-        numBadge.textContent = '—';
-        numBadge.className = 'min-w-[2rem] h-6 px-1.5 rounded-lg surface-elevated text-neutral-500 dark:text-neutral-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5';
-        titleEl.textContent = scenarioSearchQuery.trim() ? 'Ничего не найдено' : 'Выберите аварийную ситуацию';
-        metaEl.textContent = 'Нажмите, чтобы открыть список';
-        return;
-      }
-
-      const isDone = completedScenarios.has(String(id));
-      const sys = detectScenarioCategory(id, steps);
-      const branching = isBranchingScenario(steps);
-
-      numBadge.textContent = isDone ? `✓ ${id}` : String(id);
-      numBadge.className = isDone
-        ? 'min-w-[2rem] h-6 px-1.5 rounded-lg bg-green-600 dark:bg-green-500 text-white dark:text-black font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5'
-        : 'min-w-[2rem] h-6 px-1.5 rounded-lg bg-orange-500/15 border border-orange-500/30 text-orange-700 dark:text-orange-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5';
-
-      const isUpdatedItem = UPDATED_SCENARIO_IDS.has(String(id));
-      titleEl.textContent = steps[0].title || `Ситуация ${id}`;
-      metaEl.textContent = `${sys} · ${branching ? 'С развилками' : `Шагов: ${steps.length}`}${isUpdatedItem ? ' · ИЗМ. / НОВОЕ' : ''}`;
+    function showScenarioList() {
+      const listView = document.getElementById('scenarioListView');
+      const runnerView = document.getElementById('scenarioRunnerView');
+      if (listView) listView.classList.remove('hidden');
+      if (runnerView) runnerView.classList.add('hidden');
+      refreshScenarioSelector();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function openScenario(id) {
+      if (!id || !db.scenarios[id]) return;
+      const listView = document.getElementById('scenarioListView');
+      const runnerView = document.getElementById('scenarioRunnerView');
+      if (listView) listView.classList.add('hidden');
+      if (runnerView) runnerView.classList.remove('hidden');
+      loadScenario(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeScenarioPickerModal() {}
 
     function refreshScenarioSelector() {
       const activePillCls = 'bg-orange-500/15 text-orange-700 dark:text-orange-400 border-orange-500/30';
       updateFilterButtons('scenarioSystemFilters', scenarioSystemFilter, activePillCls);
-      updateFilterButtons('scenarioPickerSystemFilters', scenarioSystemFilter, activePillCls);
 
-      const totalAll = Object.keys(db.scenarios || {}).length;
+      const couplingIds = new Set(['Сцеп-1', 'Сцеп-2', 'Сцеп-3', 'Сцеп-Прав-1', 'Сцеп-Прав-2', 'Сцеп-Неправ-1', 'Сцеп-Неправ-2']);
+      const totalAll = Object.keys(db.scenarios || {}).filter(id => !couplingIds.has(String(id))).length;
       const keys = getFilteredScenarioKeys();
       const countText = (scenarioSearchQuery.trim() || scenarioSystemFilter !== 'all')
         ? `Найдено: ${keys.length} из ${totalAll}`
@@ -4079,19 +4007,14 @@
 
       const countEl = document.getElementById('scenarioMatchCount');
       if (countEl) countEl.textContent = countText;
-      const pickerCountEl = document.getElementById('scenarioPickerCount');
-      if (pickerCountEl) pickerCountEl.textContent = countText;
 
-      const activeId = (currentScenarioId && keys.includes(currentScenarioId)) ? currentScenarioId : (keys[0] || '');
-      updateScenarioSelectorButton(activeId);
-
-      const listEl = document.getElementById('scenarioPickerList');
+      const listEl = document.getElementById('scenarioCardsList');
       if (!listEl) return;
       listEl.innerHTML = '';
 
       if (keys.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'p-6 text-center text-xs text-neutral-500 dark:text-neutral-400 surface-inset border rounded-xl';
+        empty.className = 'md:col-span-2 p-6 text-center text-xs text-neutral-500 dark:text-neutral-400 surface-inset border rounded-xl';
         empty.textContent = totalAll === 0
           ? 'Аварийные ситуации не загружены. Обновите базу на вкладке «База».'
           : 'По вашему запросу ничего не найдено.';
@@ -4103,7 +4026,6 @@
         const steps = db.scenarios[id] || [];
         if (steps.length === 0) return;
         const isDone = completedScenarios.has(String(id));
-        const isCurrent = String(id) === String(currentScenarioId);
         const sys = detectScenarioCategory(id, steps);
         const branching = isBranchingScenario(steps);
         const title = steps[0].title || `Ситуация ${id}`;
@@ -4111,11 +4033,9 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('data-scenario-id', String(id));
-        btn.onclick = () => selectScenarioFromPicker(id);
+        btn.onclick = () => openScenario(id);
 
-        if (isCurrent) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border border-orange-500/60 bg-orange-500/12 flex items-start gap-3 transition-all pressable';
-        } else if (isDone) {
+        if (isDone) {
           btn.className = 'w-full text-left p-3.5 rounded-xl border border-green-600/40 dark:border-green-500/40 bg-green-500/8 hover:border-green-500 flex items-start gap-3 transition-all pressable';
         } else {
           btn.className = 'w-full text-left p-3.5 rounded-xl border surface-inset hover:border-orange-500/50 flex items-start gap-3 transition-all pressable';
@@ -4125,9 +4045,6 @@
         if (isDone) {
           numBadge.className = 'min-w-[2.1rem] h-7 px-1.5 rounded-lg bg-green-600 dark:bg-green-500 text-white dark:text-black font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5';
           numBadge.textContent = `✓ ${id}`;
-        } else if (isCurrent) {
-          numBadge.className = 'min-w-[2.1rem] h-7 px-1.5 rounded-lg bg-orange-500 text-white dark:text-neutral-950 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5';
-          numBadge.textContent = String(id);
         } else {
           numBadge.className = 'min-w-[2.1rem] h-7 px-1.5 rounded-lg surface-elevated text-neutral-700 dark:text-neutral-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5';
           numBadge.textContent = String(id);
@@ -4149,44 +4066,18 @@
           <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border ${sysCls}">${escapeHtml(sys)}</span>
           ${isUpdatedItem ? '<span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">Изм. / Новое</span>' : ''}
           <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">${branching ? 'С развилками' : `Шагов: ${steps.length}`}</span>
-          ${isCurrent ? '<span class="text-[10px] font-bold uppercase tracking-wide text-orange-600 dark:text-orange-400">· Текущая</span>' : ''}
         `;
         body.appendChild(meta);
 
         const arrow = document.createElement('span');
-        arrow.className = isCurrent
-          ? 'text-orange-600 dark:text-orange-400 text-sm font-bold shrink-0 self-center'
-          : 'text-neutral-400 dark:text-neutral-500 text-sm shrink-0 self-center';
-        arrow.textContent = isCurrent ? '✓' : '→';
+        arrow.className = 'text-neutral-400 dark:text-neutral-500 text-sm shrink-0 self-center';
+        arrow.textContent = '→';
 
         btn.appendChild(numBadge);
         btn.appendChild(body);
         btn.appendChild(arrow);
         listEl.appendChild(btn);
       });
-    }
-
-    function openScenarioPickerModal() {
-      refreshScenarioSelector();
-      const modal = document.getElementById('scenarioPickerModal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      const listEl = document.getElementById('scenarioPickerList');
-      if (listEl && currentScenarioId) {
-        const activeCard = listEl.querySelector(`[data-scenario-id="${CSS.escape(String(currentScenarioId))}"]`);
-        if (activeCard) requestAnimationFrame(() => activeCard.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      }
-    }
-
-    function closeScenarioPickerModal() {
-      const modal = document.getElementById('scenarioPickerModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function selectScenarioFromPicker(id) {
-      closeScenarioPickerModal();
-      loadScenario(id);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function refreshProcedureSelector() {
@@ -4304,7 +4195,8 @@
         currentScenarioNode = null;
       }
 
-      updateScenarioSelectorButton(id);
+      const idBadge = document.getElementById('scenarioActiveIdBadge');
+      if (idBadge) idBadge.textContent = /^\d/.test(String(id)) ? `П. ${id}` : String(id);
       document.getElementById('scenarioExplanationBox').classList.add('hidden');
       document.getElementById('scenarioFinishBox').classList.add('hidden');
       document.getElementById('scenarioBranchBox').classList.add('hidden');
@@ -4348,7 +4240,7 @@
       const list = keys.length > 0 ? keys : Object.keys(db.scenarios || {}).sort(compareIdsNatural);
       if (list.length === 0) return;
       const idx = list.indexOf(currentScenarioId);
-      loadScenario(list[(idx + 1) % list.length]);
+      openScenario(list[(idx + 1) % list.length]);
     }
 
     function selectScenarioBranch(branch) {
