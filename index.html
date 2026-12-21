@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-20-v6.6-mobile-overflow-fix -->
+<!-- build: 2026-12-21-v6.8-pte-completed-badges -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -468,7 +468,7 @@
         </div>
 
         <!-- Карточка 1: ПТЭ -->
-        <button type="button" onclick="openPteSection('pte')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-pte" type="button" onclick="openPteSection('pte')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
@@ -487,6 +487,9 @@
               <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="cardPteCount">0</span> вопр.
               </span>
+              <span id="cardPteDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">
+                ✓ Пройдено
+              </span>
               <span id="cardPteProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular">
                 Вопрос 1 / 0
               </span>
@@ -498,7 +501,7 @@
         </button>
 
         <!-- Карточка 2: ИСИ -->
-        <button type="button" onclick="openPteSection('isi')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-isi" type="button" onclick="openPteSection('isi')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
@@ -517,6 +520,9 @@
               <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="cardIsiCount">50</span> вопр.
               </span>
+              <span id="cardIsiDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">
+                ✓ Пройдено
+              </span>
               <span id="cardIsiProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular">
                 Вопрос 1 / 50
               </span>
@@ -528,7 +534,7 @@
         </button>
 
         <!-- Карточка 3: ИДП и манёвры -->
-        <button type="button" onclick="openPteSection('maneuvers')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-maneuvers" type="button" onclick="openPteSection('maneuvers')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
@@ -547,6 +553,9 @@
               <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="cardManeuversCount">40</span> вопр.
               </span>
+              <span id="cardManeuversDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">
+                ✓ Пройдено
+              </span>
               <span id="cardManeuversProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular">
                 Вопрос 1 / 40
               </span>
@@ -558,7 +567,7 @@
         </button>
 
         <!-- Карточка 4: Регламенты и ЛНА -->
-        <button type="button" onclick="openPteSection('lna')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-lna" type="button" onclick="openPteSection('lna')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
@@ -576,6 +585,9 @@
             <div class="flex flex-col items-end gap-1.5 shrink-0">
               <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="cardLnaCount">0</span> вопр.
+              </span>
+              <span id="cardLnaDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">
+                ✓ Пройдено
               </span>
               <span id="cardLnaProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular">
                 Вопрос 1 / 0
@@ -603,7 +615,7 @@
         </div>
 
         <!-- Общая карточка: Все регламенты и ЛНА -->
-        <button type="button" onclick="openLnaDocument('all')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-lna-all" type="button" onclick="openLnaDocument('all')" class="w-full text-left surface-card border hover:border-purple-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
@@ -620,6 +632,7 @@
               <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="lnaAllCount">0</span> вопр.
               </span>
+              <span id="lnaAllDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">✓ Пройдено</span>
               <span id="lnaAllProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
               <span id="lnaAllMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
             </div>
@@ -635,8 +648,9 @@
 
           <div class="flex flex-wrap gap-1.5 mb-3" id="lnaDocStatusFilters">
             <button type="button" onclick="setLnaDocStatusFilter('all')" data-filter="all" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Все</button>
-            <button type="button" onclick="setLnaDocStatusFilter('mistakes')" data-filter="mistakes" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">С ошибками</button>
+            <button type="button" onclick="setLnaDocStatusFilter('done')" data-filter="done" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">Пройдены</button>
             <button type="button" onclick="setLnaDocStatusFilter('in_progress')" data-filter="in_progress" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">В процессе</button>
+            <button type="button" onclick="setLnaDocStatusFilter('mistakes')" data-filter="mistakes" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all pressable">С ошибками</button>
           </div>
 
           <div class="relative mb-3.5">
@@ -695,6 +709,15 @@
             <span id="mistakesBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-red-500/15 text-red-600 dark:text-red-400">0</span>
           </button>
         </div>
+
+        <!-- Кнопка краткой инструкции для открытого документа ЛНА -->
+        <button id="lnaReadInstructionBtn" type="button" onclick="openLnaInstructionModal()" class="hidden w-full py-2.5 px-3.5 rounded-xl bg-purple-500/12 hover:bg-purple-500/20 border border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors pressable min-w-0">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="truncate">Изучить краткую инструкцию</span>
+          </span>
+          <span class="text-[11px] opacity-75 shrink-0">Открыть →</span>
+        </button>
 
         <!-- Фильтр дисциплин для подрежима «Оборудование» -->
         <div id="equipmentTestFilters" class="hidden flex flex-wrap gap-1.5">
@@ -840,7 +863,7 @@
           </p>
         </div>
 
-        <button type="button" onclick="openEquipmentSection('eq-all')" class="w-full text-left surface-card border hover:border-green-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-eq-all" type="button" onclick="openEquipmentSection('eq-all')" class="w-full text-left surface-card border hover:border-green-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-green-500/15 border border-green-500/30 text-green-600 dark:text-green-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
@@ -857,13 +880,14 @@
               <span class="px-2.5 py-1 rounded-lg bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="eqCardAllCount">150</span> вопр.
               </span>
+              <span id="eqCardAllDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">✓ Пройдено</span>
               <span id="eqCardAllProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
               <span id="eqCardAllMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
             </div>
           </div>
         </button>
 
-        <button type="button" onclick="openEquipmentSection('eq-elec')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-eq-elec" type="button" onclick="openEquipmentSection('eq-elec')" class="w-full text-left surface-card border hover:border-amber-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
@@ -880,13 +904,14 @@
               <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="eqCardElecCount">55</span> вопр.
               </span>
+              <span id="eqCardElecDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">✓ Пройдено</span>
               <span id="eqCardElecProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
               <span id="eqCardElecMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
             </div>
           </div>
         </button>
 
-        <button type="button" onclick="openEquipmentSection('eq-pneu')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-eq-pneu" type="button" onclick="openEquipmentSection('eq-pneu')" class="w-full text-left surface-card border hover:border-sky-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 flex items-center justify-center font-mono font-extrabold text-xs shrink-0 mt-0.5">
@@ -903,13 +928,14 @@
               <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="eqCardPneuCount">60</span> вопр.
               </span>
+              <span id="eqCardPneuDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">✓ Пройдено</span>
               <span id="eqCardPneuProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
               <span id="eqCardPneuMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
             </div>
           </div>
         </button>
 
-        <button type="button" onclick="openEquipmentSection('eq-mech')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
+        <button id="cardSec-eq-mech" type="button" onclick="openEquipmentSection('eq-mech')" class="w-full text-left surface-card border hover:border-orange-500/50 rounded-2xl p-4 sm:p-5 transition-all pressable block">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 mt-0.5">
@@ -926,6 +952,7 @@
               <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25 font-mono font-bold text-[11px] tabular">
                 <span id="eqCardMechCount">35</span> вопр.
               </span>
+              <span id="eqCardMechDone" class="hidden px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/30 font-mono font-bold text-[10px] tabular">✓ Пройдено</span>
               <span id="eqCardMechProgress" class="hidden px-2 py-0.5 rounded-md surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular"></span>
               <span id="eqCardMechMistakes" class="hidden px-2 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25 font-mono font-semibold text-[10px] tabular"></span>
             </div>
@@ -1232,6 +1259,10 @@
           <div class="flex justify-between items-center">
             <span class="text-neutral-500 dark:text-neutral-400">Полные инструкции (аварийки)</span>
             <span class="font-mono font-bold text-orange-600 dark:text-orange-400 tabular" id="countAccidentInstructions">0</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-neutral-500 dark:text-neutral-400">Краткие инструкции (ЛНА)</span>
+            <span class="font-mono font-bold text-purple-600 dark:text-purple-400 tabular" id="countLnaInstructions">0</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-neutral-500 dark:text-neutral-400">Тесты по оборудованию 81-775</span>
@@ -1764,6 +1795,7 @@
     let mistakeIds = new Set();
     let completedScenarios = new Set();
     let completedProcedures = new Set();
+    let completedTestSections = new Set();
 
     let pteSection = 'pte'; // 'pte' | 'isi' | 'maneuvers' | 'lna' | 'equipment'
     let pteMode = 'training';
@@ -2413,7 +2445,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-20-v6.6-mobile-overflow-fix';
+    const APP_BUILD = '2026-12-21-v6.8-pte-completed-badges';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -2554,6 +2586,7 @@
       try {
         completedScenarios = new Set(JSON.parse(localStorage.getItem('metro_done_scenarios') || '[]'));
         completedProcedures = new Set(JSON.parse(localStorage.getItem('metro_done_procedures') || '[]'));
+        completedTestSections = new Set(JSON.parse(localStorage.getItem('metro_done_test_sections') || '[]'));
       } catch (e) {}
 
       try {
@@ -2615,6 +2648,7 @@
         localStorage.setItem('metro_mistakes', JSON.stringify([...mistakeIds]));
         localStorage.setItem('metro_done_scenarios', JSON.stringify([...completedScenarios]));
         localStorage.setItem('metro_done_procedures', JSON.stringify([...completedProcedures]));
+        localStorage.setItem('metro_done_test_sections', JSON.stringify([...completedTestSections]));
         localStorage.setItem('metro_section_progress', JSON.stringify(sectionProgress));
       } catch (e) {
         console.warn('Не удалось сохранить в localStorage:', e);
@@ -2647,10 +2681,16 @@
 
       document.getElementById('countScenarios').textContent = db.scenarios ? Object.keys(db.scenarios).length : 0;
       document.getElementById('countProcedures').textContent = db.procedures ? Object.keys(db.procedures).length : 0;
+      const mergedInstrAll = { ...PROCEDURE_INSTRUCTIONS, ...(db.instructions || {}) };
+      const instrKeysAll = Object.keys(mergedInstrAll);
+      const lnaInstrCount = instrKeysAll.filter(k => /^LNA[-:]/i.test(k)).length;
       const instrCountEl = document.getElementById('countInstructions');
       if (instrCountEl) {
-        const mergedInstr = { ...PROCEDURE_INSTRUCTIONS, ...(db.instructions || {}) };
-        instrCountEl.textContent = Object.keys(mergedInstr).length;
+        instrCountEl.textContent = instrKeysAll.length - lnaInstrCount;
+      }
+      const lnaInstrCountEl = document.getElementById('countLnaInstructions');
+      if (lnaInstrCountEl) {
+        lnaInstrCountEl.textContent = lnaInstrCount;
       }
       const accInstrCountEl = document.getElementById('countAccidentInstructions');
       if (accInstrCountEl) {
@@ -2859,28 +2899,66 @@
       updateSectionProgressBadges();
     }
 
+    function getLnaCompletionStats() {
+      const groups = getLnaDocumentGroups();
+      const totalDocs = groups.length;
+      const doneDocs = groups.filter(g => completedTestSections.has(`lna:${g.name}`)).length;
+      const isAllDone = completedTestSections.has('lna') || (totalDocs > 0 && doneDocs === totalDocs);
+      return { totalDocs, doneDocs, isAllDone };
+    }
+
+    function applySectionCardDoneStyle(cardEl, doneEl, isDone, defaultHoverCls, badgeText) {
+      if (doneEl) {
+        if (badgeText) {
+          doneEl.textContent = badgeText;
+          doneEl.classList.remove('hidden');
+        } else {
+          doneEl.classList.add('hidden');
+        }
+      }
+      if (cardEl) {
+        cardEl.className = isDone
+          ? 'w-full text-left surface-card border border-green-600/45 dark:border-green-500/45 bg-green-500/[0.05] hover:border-green-500 rounded-2xl p-4 sm:p-5 transition-all pressable block'
+          : `w-full text-left surface-card border ${defaultHoverCls} rounded-2xl p-4 sm:p-5 transition-all pressable block`;
+      }
+    }
+
     function updateSectionProgressBadges() {
       const cardProgMap = [
-        { sec: 'pte', id: 'cardPteProgress' },
-        { sec: 'isi', id: 'cardIsiProgress' },
-        { sec: 'maneuvers', id: 'cardManeuversProgress' },
-        { sec: 'lna', id: 'cardLnaProgress' },
-        { sec: 'eq-all', id: 'eqCardAllProgress' },
-        { sec: 'eq-elec', id: 'eqCardElecProgress' },
-        { sec: 'eq-pneu', id: 'eqCardPneuProgress' },
-        { sec: 'eq-mech', id: 'eqCardMechProgress' }
+        { sec: 'pte', id: 'cardPteProgress', doneId: 'cardPteDone', cardId: 'cardSec-pte', hover: 'hover:border-amber-500/50' },
+        { sec: 'isi', id: 'cardIsiProgress', doneId: 'cardIsiDone', cardId: 'cardSec-isi', hover: 'hover:border-sky-500/50' },
+        { sec: 'maneuvers', id: 'cardManeuversProgress', doneId: 'cardManeuversDone', cardId: 'cardSec-maneuvers', hover: 'hover:border-orange-500/50' },
+        { sec: 'lna', id: 'cardLnaProgress', doneId: 'cardLnaDone', cardId: 'cardSec-lna', hover: 'hover:border-purple-500/50' },
+        { sec: 'eq-all', id: 'eqCardAllProgress', doneId: 'eqCardAllDone', cardId: 'cardSec-eq-all', hover: 'hover:border-green-500/50' },
+        { sec: 'eq-elec', id: 'eqCardElecProgress', doneId: 'eqCardElecDone', cardId: 'cardSec-eq-elec', hover: 'hover:border-amber-500/50' },
+        { sec: 'eq-pneu', id: 'eqCardPneuProgress', doneId: 'eqCardPneuDone', cardId: 'cardSec-eq-pneu', hover: 'hover:border-sky-500/50' },
+        { sec: 'eq-mech', id: 'eqCardMechProgress', doneId: 'eqCardMechDone', cardId: 'cardSec-eq-mech', hover: 'hover:border-orange-500/50' }
       ];
-      cardProgMap.forEach(({ sec, id }) => {
+      cardProgMap.forEach(({ sec, id, doneId, cardId, hover }) => {
         const el = document.getElementById(id);
-        if (!el) return;
         const list = sec === 'lna' ? getLnaTestsList() : getQuestionsForSection(sec);
         const saved = sectionProgress[sec];
-        if (saved && list.length > 0 && (saved.index > 0 || saved.answered)) {
-          const displayIdx = Math.min(saved.index + 1, list.length);
-          el.textContent = `Вопрос ${displayIdx} / ${list.length}`;
-          el.classList.remove('hidden');
+        if (el) {
+          if (saved && list.length > 0 && (saved.index > 0 || saved.answered)) {
+            const displayIdx = Math.min(saved.index + 1, list.length);
+            el.textContent = `Вопрос ${displayIdx} / ${list.length}`;
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+
+        const doneEl = document.getElementById(doneId);
+        const cardEl = document.getElementById(cardId);
+        if (sec === 'lna') {
+          const { totalDocs, doneDocs, isAllDone } = getLnaCompletionStats();
+          const badgeTxt = isAllDone
+            ? '✓ Пройдено'
+            : (doneDocs > 0 ? `✓ ${doneDocs} / ${totalDocs}` : '');
+          applySectionCardDoneStyle(cardEl, doneEl, isAllDone, hover, badgeTxt);
         } else {
-          el.classList.add('hidden');
+          const isDone = completedTestSections.has(sec);
+          applySectionCardDoneStyle(cardEl, doneEl, isDone, hover, isDone ? '✓ Пройдено' : '');
         }
       });
 
@@ -3090,11 +3168,21 @@
         }
       }
 
+      const lnaStats = getLnaCompletionStats();
+      applySectionCardDoneStyle(
+        document.getElementById('cardSec-lna-all'),
+        document.getElementById('lnaAllDone'),
+        lnaStats.isAllDone,
+        'hover:border-purple-500/50',
+        lnaStats.isAllDone ? '✓ Пройдено' : (lnaStats.doneDocs > 0 ? `✓ ${lnaStats.doneDocs} / ${lnaStats.totalDocs}` : '')
+      );
+
       updateFilterButtons('lnaDocStatusFilters', lnaDocStatusFilter, 'bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-500/30');
 
       const q = (lnaSearchQuery || '').trim().toLowerCase();
       const filtered = groups.filter(g => {
         if (q && !g.name.toLowerCase().includes(q)) return false;
+        if (lnaDocStatusFilter === 'done') return completedTestSections.has(`lna:${g.name}`);
         if (lnaDocStatusFilter === 'mistakes') return countMistakesForList(g.items) > 0;
         if (lnaDocStatusFilter === 'in_progress') {
           const saved = sectionProgress[`lna:${g.name}`];
@@ -3128,6 +3216,7 @@
       filtered.forEach((doc, idx) => {
         const total = doc.items.length;
         const progKey = `lna:${doc.name}`;
+        const isDone = completedTestSections.has(progKey);
         const saved = sectionProgress[progKey];
         const hasProg = saved && total > 0 && (saved.index > 0 || saved.answered);
         const mistakes = countMistakesForList(doc.items);
@@ -3135,14 +3224,21 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => openLnaDocument(doc.name);
-        btn.className = 'w-full text-left p-3.5 rounded-xl border surface-inset hover:border-purple-500/50 flex items-start justify-between gap-2.5 transition-all pressable';
+        btn.className = isDone
+          ? 'w-full text-left p-3.5 rounded-xl border border-green-600/40 dark:border-green-500/40 bg-green-500/8 hover:border-green-500 flex items-start justify-between gap-2.5 transition-all pressable'
+          : 'w-full text-left p-3.5 rounded-xl border surface-inset hover:border-purple-500/50 flex items-start justify-between gap-2.5 transition-all pressable';
 
         const left = document.createElement('div');
         left.className = 'flex items-start gap-2.5 min-w-0 flex-1';
 
         const numBadge = document.createElement('span');
-        numBadge.className = 'min-w-[1.85rem] h-6 px-1.5 rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 tabular';
-        numBadge.textContent = String(idx + 1);
+        if (isDone) {
+          numBadge.className = 'min-w-[2.1rem] h-6 px-1.5 rounded-lg bg-green-600 dark:bg-green-500 text-white dark:text-black font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 tabular';
+          numBadge.textContent = `✓ ${idx + 1}`;
+        } else {
+          numBadge.className = 'min-w-[1.85rem] h-6 px-1.5 rounded-lg bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 tabular';
+          numBadge.textContent = String(idx + 1);
+        }
 
         const body = document.createElement('div');
         body.className = 'min-w-0 flex-1';
@@ -3152,9 +3248,16 @@
         titleEl.textContent = doc.name;
         body.appendChild(titleEl);
 
-        if (hasProg || mistakes > 0) {
+        const hasBriefInstr = Boolean(getInstructionForLna(doc.name));
+        if (hasBriefInstr || hasProg || mistakes > 0) {
           const meta = document.createElement('div');
           meta.className = 'flex items-center gap-1.5 flex-wrap mt-1.5';
+          if (hasBriefInstr) {
+            const iSpan = document.createElement('span');
+            iSpan.className = 'px-1.5 py-0.5 rounded bg-purple-500/12 text-purple-700 dark:text-purple-400 border border-purple-500/25 font-semibold text-[10px]';
+            iSpan.textContent = 'Инструкция';
+            meta.appendChild(iSpan);
+          }
           if (hasProg) {
             const pSpan = document.createElement('span');
             pSpan.className = 'px-1.5 py-0.5 rounded surface-elevated border text-neutral-700 dark:text-neutral-300 font-mono font-semibold text-[10px] tabular';
@@ -3278,6 +3381,7 @@
         updateFilterButtons('equipmentTestFilters', equipmentTestFilter, 'bg-green-500/15 text-green-700 dark:text-green-400 border-green-500/30');
       }
 
+      updateLnaInstructionButton();
       updateSectionMistakeBadges();
       loadOrStartPteMode();
     }
@@ -3591,11 +3695,19 @@
     }
 
     function showPteResult() {
-      if (pteMode === 'training' || pteMode === 'equipment') clearSectionProgress();
+      const total = pteList.length;
+      if (pteMode === 'training' || pteMode === 'equipment') {
+        clearSectionProgress();
+        if (total > 0) {
+          completedTestSections.add(getProgressStorageKey());
+          saveLocalData();
+        }
+      } else if (pteMode === 'exam' && total > 0 && pteSessionWrong <= 2) {
+        completedTestSections.add(getProgressStorageKey());
+        saveLocalData();
+      }
       document.getElementById('pteQuestionCard').classList.add('hidden');
       document.getElementById('pteResultCard').classList.remove('hidden');
-
-      const total = pteList.length;
       const pct = total > 0 ? Math.round((pteSessionCorrect / total) * 100) : 0;
       const secMistakesCount = countMistakesForSection(pteSection);
 
@@ -4890,6 +5002,46 @@
     }
 
     let activeInstructionObj = null;
+    let activeInstructionMode = 'procedure';
+
+    function getInstructionForLna(docKey) {
+      if (!docKey || docKey === 'all') return null;
+      const store = { ...PROCEDURE_INSTRUCTIONS, ...(db.instructions || {}) };
+      if (store[`LNA:${docKey}`]) return store[`LNA:${docKey}`];
+      if (store[docKey]) return store[docKey];
+
+      const docLow = String(docKey).toLowerCase();
+      const parenMatches = docLow.match(/\(([^)]+)\)/g) || [];
+      const docCodes = parenMatches
+        .flatMap(m => m.slice(1, -1).split(/[,;]+/))
+        .map(s => s.trim())
+        .filter(s => s.length >= 3);
+
+      for (const k of Object.keys(store)) {
+        if (!/^LNA[-:]/i.test(k)) continue;
+        const code = k.replace(/^LNA[-:]/i, '').trim().toLowerCase();
+        if (code && docLow.includes(code)) return store[k];
+        const titleLow = String((store[k] && store[k].title) || '').toLowerCase();
+        if (docCodes.some(c => titleLow.includes(c))) return store[k];
+      }
+      return null;
+    }
+
+    function updateLnaInstructionButton() {
+      const btn = document.getElementById('lnaReadInstructionBtn');
+      if (!btn) return;
+      const show = pteSection === 'lna' && lnaDocFilter && lnaDocFilter !== 'all' && Boolean(getInstructionForLna(lnaDocFilter));
+      btn.classList.toggle('hidden', !show);
+    }
+
+    function openLnaInstructionModal() {
+      const instr = getInstructionForLna(lnaDocFilter);
+      if (!instr) {
+        showToast('Краткая инструкция для этого документа ещё не добавлена', 'info');
+        return;
+      }
+      openInstructionModalWithObj(instr, 'lna');
+    }
 
     function getInstructionForScenario(scenarioId, title) {
       const store = { ...ACCIDENT_INSTRUCTIONS, ...(db.accidentInstructions || {}) };
@@ -4931,10 +5083,12 @@
 
     function openInstructionModalWithObj(instr, mode) {
       activeInstructionObj = instr;
+      activeInstructionMode = mode || 'procedure';
       document.getElementById('instrModalTitle').textContent = instr.title;
       const badgeEl = document.getElementById('instrModalDocBadge');
       const closeBtn = document.getElementById('instrModalCloseBtn');
       const searchEl = document.getElementById('instrSearchInput');
+      const baseSearchCls = 'w-full surface-inset text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 border rounded-xl py-1.5 pl-8 pr-3 text-xs focus:outline-none transition-colors';
       if (mode === 'accident') {
         if (badgeEl) {
           const tLow = (instr.title || '').toLowerCase();
@@ -4952,7 +5106,25 @@
           badgeEl.className = 'inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-400 border border-orange-500/25 mb-1.5';
         }
         if (closeBtn) closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 dark:hover:bg-orange-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
-        if (searchEl) searchEl.placeholder = 'Поиск внутри инструкции (напр. КРУ, ВТБ, К-35, 35 км/ч)...';
+        if (searchEl) {
+          searchEl.placeholder = 'Поиск внутри инструкции (напр. КРУ, ВТБ, К-35, 35 км/ч)...';
+          searchEl.className = `${baseSearchCls} focus:border-orange-500`;
+        }
+      } else if (mode === 'lna') {
+        if (badgeEl) {
+          const tLow = (instr.title || '').toLowerCase();
+          if (tLow.includes('1853/25')) {
+            badgeEl.textContent = 'Распоряжение № УД-08-1853/25 от 14.10.2025 · с 01.01.2026';
+          } else {
+            badgeEl.textContent = 'Регламенты и ЛНА · Краткая инструкция';
+          }
+          badgeEl.className = 'inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/25 mb-1.5';
+        }
+        if (closeBtn) closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
+        if (searchEl) {
+          searchEl.placeholder = 'Поиск внутри инструкции (напр. 3 часа, 2 часа, 10 дней, КРМ)...';
+          searchEl.className = `${baseSearchCls} focus:border-purple-500`;
+        }
       } else {
         if (badgeEl) {
           const tLow = (instr.title || '').toLowerCase();
@@ -4964,7 +5136,10 @@
           badgeEl.className = 'inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-green-500/15 text-green-700 dark:text-green-400 border border-green-500/25 mb-1.5';
         }
         if (closeBtn) closeBtn.className = 'w-full py-2.5 px-4 rounded-xl bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 text-white dark:text-neutral-950 text-xs font-bold pressable';
-        if (searchEl) searchEl.placeholder = 'Поиск внутри инструкции (напр. пломб, 67, К-35, 5 км/ч)...';
+        if (searchEl) {
+          searchEl.placeholder = 'Поиск внутри инструкции (напр. пломб, 67, К-35, 5 км/ч)...';
+          searchEl.className = `${baseSearchCls} focus:border-green-500`;
+        }
       }
       if (searchEl) searchEl.value = '';
       renderProcedureInstructionBody('');
@@ -5029,12 +5204,15 @@
         if (p.startsWith('Примечание:')) {
           return `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">${highlightMatch(p)}</div>`;
         }
+        const accentCls = activeInstructionMode === 'lna'
+          ? 'text-purple-700 dark:text-purple-400'
+          : (activeInstructionMode === 'accident' ? 'text-orange-600 dark:text-orange-400' : 'text-green-700 dark:text-green-400');
         if (p.startsWith('− ')) {
-          return `<div class="pl-4 relative text-[12.5px] text-neutral-700 dark:text-neutral-300"><span class="absolute left-1 text-green-600 dark:text-green-400 font-bold">•</span>${highlightMatch(p.slice(2))}</div>`;
+          return `<div class="pl-4 relative text-[12.5px] text-neutral-700 dark:text-neutral-300"><span class="absolute left-1 ${accentCls} font-bold">•</span>${highlightMatch(p.slice(2))}</div>`;
         }
         const clauseMatch = p.match(/^((?:\d+\.)+)\s*(.*)$/);
         if (clauseMatch) {
-          return `<p class="pt-1"><span class="font-mono font-bold text-green-700 dark:text-green-400 mr-1.5">${escapeHtml(clauseMatch[1])}</span>${highlightMatch(clauseMatch[2])}</p>`;
+          return `<p class="pt-1"><span class="font-mono font-bold ${accentCls} mr-1.5">${escapeHtml(clauseMatch[1])}</span>${highlightMatch(clauseMatch[2])}</p>`;
         }
         return `<p>${highlightMatch(p)}</p>`;
       }).join('');
@@ -5443,8 +5621,10 @@
           mistakeIds.clear();
           completedScenarios.clear();
           completedProcedures.clear();
+          completedTestSections.clear();
           sectionProgress = {};
           localStorage.removeItem('metro_section_progress');
+          localStorage.removeItem('metro_done_test_sections');
           saveLocalData();
           if (pteMode === 'training' || pteMode === 'equipment') loadOrStartPteMode();
           refreshScenarioSelector();
