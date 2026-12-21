@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-21-v6.9-equipment-guides -->
+<!-- build: 2026-12-21-v6.10-equipment-guide-images-fix -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -1584,6 +1584,7 @@
       id="questionLightboxImg"
       src=""
       alt="Увеличенная иллюстрация"
+      onerror="closeQuestionLightbox()"
       class="max-w-full max-h-full object-contain rounded-xl bg-white p-2 shadow-2xl animate-fade-up"
     />
   </div>
@@ -2458,7 +2459,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-21-v6.9-equipment-guides';
+    const APP_BUILD = '2026-12-21-v6.10-equipment-guide-images-fix';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -3556,7 +3557,7 @@
         const hasEqGuide = isEquipmentSection(pteSection) && Boolean(getEquipmentGuideForQuestion(q));
         eqGuideBtn.classList.toggle('hidden', !hasEqGuide);
       }
-      renderQuestionImage(q.image || '');
+      renderQuestionImage(isEquipmentSection(pteSection) ? '' : (q.image || ''));
 
       const refWrap = document.getElementById('pteEquipmentRefWrap');
       if (refWrap) {
@@ -3688,9 +3689,12 @@
           if (q.signalType === 'sound' || pteSection === 'signals' && q.soundPattern) {
             playSignalSound(q.soundPattern || 'long-short-short');
             if (q.soundLabel) showToast(`🔊 ${q.soundLabel}`, 'success');
-          } else if (q.image) {
-            renderQuestionImage(q.image);
-            setTimeout(() => openQuestionLightbox(), 160);
+          } else if (!isEquipmentSection(pteSection) && q.image) {
+            const qImg = document.getElementById('pteQuestionImage');
+            const qWrap = document.getElementById('pteQuestionImageWrap');
+            if (qImg && qWrap && !qWrap.classList.contains('hidden') && qImg.complete && qImg.naturalWidth > 0) {
+              setTimeout(() => openQuestionLightbox(), 160);
+            }
           }
           if (pteMode === 'mistakes') mistakeIds.delete(qKey);
         } else {
@@ -4030,11 +4034,12 @@
 
     function resolveMediaUrl(rawUrl) {
       const u = String(rawUrl || '').trim();
-      if (!u) return '';
+      if (!u || /[\[\]{}]/.test(u)) return '';
       const driveFileMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (driveFileMatch) return `https://drive.google.com/uc?export=view&id=${driveFileMatch[1]}`;
       const driveIdParam = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (u.includes('drive.google.com') && driveIdParam) return `https://drive.google.com/uc?export=view&id=${driveIdParam[1]}`;
+      if (!/^https?:\/\//i.test(u) && !/\.(?:jpe?g|png|webp|gif|svg)(?:[?#].*)?$/i.test(u)) return '';
       return u;
     }
 
@@ -4052,7 +4057,10 @@
     }
 
     function handleQuestionImageError() {
-      document.getElementById('pteQuestionImageWrap').classList.add('hidden');
+      const wrap = document.getElementById('pteQuestionImageWrap');
+      const img = document.getElementById('pteQuestionImage');
+      if (wrap) wrap.classList.add('hidden');
+      if (img) img.removeAttribute('src');
     }
 
     function openLightboxWithSrc(rawSrc) {
@@ -4063,18 +4071,43 @@
     }
 
     function openQuestionLightbox() {
+      const wrap = document.getElementById('pteQuestionImageWrap');
       const img = document.getElementById('pteQuestionImage');
-      if (!img || !img.src) return;
-      openLightboxWithSrc(img.src);
+      if (!img || !img.getAttribute('src') || !img.complete || img.naturalWidth === 0) return;
+      if (wrap && wrap.classList.contains('hidden')) return;
+      openLightboxWithSrc(img.getAttribute('src'));
+    }
+
+    function updateGuideImagesGrid() {
+      const wrap = document.getElementById('instrModalImagesWrap');
+      const grid = document.getElementById('instrModalImagesGrid');
+      if (!wrap || !grid) return;
+      const visibleCards = wrap.querySelectorAll('.guide-img-card:not(.hidden)');
+      const allCards = wrap.querySelectorAll('.guide-img-card');
+      if (allCards.length === 0) {
+        wrap.remove();
+        return;
+      }
+      if (visibleCards.length > 0) {
+        wrap.classList.remove('hidden');
+        grid.className = visibleCards.length === 1 ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+      }
+    }
+
+    function handleGuideImageLoad(imgEl) {
+      if (!imgEl || imgEl.naturalWidth === 0) {
+        handleGuideImageError(imgEl);
+        return;
+      }
+      const card = imgEl.closest('.guide-img-card');
+      if (card) card.classList.remove('hidden');
+      updateGuideImagesGrid();
     }
 
     function handleGuideImageError(imgEl) {
       const card = imgEl ? imgEl.closest('.guide-img-card') : null;
       if (card) card.remove();
-      const wrap = document.getElementById('instrModalImagesWrap');
-      if (wrap && wrap.querySelectorAll('.guide-img-card').length === 0) {
-        wrap.remove();
-      }
+      updateGuideImagesGrid();
     }
 
     function closeQuestionLightbox() {
@@ -5285,23 +5318,25 @@
 
       let imagesHtml = '';
       if (shownImages.length > 0) {
-        const gridCls = shownImages.length === 1 ? 'grid grid-cols-1 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
         const cards = shownImages.map((im) => {
           const resolved = resolveMediaUrl(im.src);
+          if (!resolved) return '';
           const safeSrcAttr = escapeHtml(resolved);
           const jsSrcArg = resolved.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
           const cap = im.caption ? `<div class="px-2.5 py-1.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-300 border-t border-[var(--border-main)] leading-snug">${highlightMatch(im.caption)}</div>` : '';
           return `
-            <button type="button" onclick="openLightboxWithSrc('${jsSrcArg}')" class="guide-img-card group relative w-full rounded-xl overflow-hidden surface-inset border hover:border-green-500/50 transition-colors pressable block text-left" title="Нажмите, чтобы увеличить">
+            <button type="button" onclick="openLightboxWithSrc('${jsSrcArg}')" class="guide-img-card hidden group relative w-full rounded-xl overflow-hidden surface-inset border hover:border-green-500/50 transition-colors pressable block text-left" title="Нажмите, чтобы увеличить">
               <div class="relative bg-white dark:bg-neutral-950 p-1.5">
-                <img src="${safeSrcAttr}" alt="${escapeHtml(im.caption || 'Иллюстрация')}" loading="lazy" onerror="handleGuideImageError(this)" class="w-full max-h-52 object-contain mx-auto" />
+                <img src="${safeSrcAttr}" alt="${escapeHtml(im.caption || 'Иллюстрация')}" onload="handleGuideImageLoad(this)" onerror="handleGuideImageError(this)" class="w-full max-h-52 object-contain mx-auto" />
                 <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold backdrop-blur-sm">🔍</span>
               </div>
               ${cap}
             </button>
           `;
-        }).join('');
-        imagesHtml = `<div id="instrModalImagesWrap" class="mb-3 pb-3 border-b border-[var(--border-main)]"><div class="${gridCls}">${cards}</div></div>`;
+        }).filter(Boolean).join('');
+        if (cards) {
+          imagesHtml = `<div id="instrModalImagesWrap" class="hidden mb-3 pb-3 border-b border-[var(--border-main)]"><div id="instrModalImagesGrid" class="grid grid-cols-1 gap-2.5">${cards}</div></div>`;
+        }
       }
 
       body.innerHTML = imagesHtml + filtered.map((p, idx) => {
