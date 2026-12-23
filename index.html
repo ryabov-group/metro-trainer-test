@@ -6139,5 +6139,69 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
         .catch(() => {});
     }
   </script>
+
+  <!-- Metro Trainer V3: единый поиск по учебной базе -->
+  <button id="mtV3SearchFab" type="button" onclick="mtV3OpenSearch()" aria-label="Открыть единый поиск" title="Поиск по всей базе (/)" class="fixed z-[80] right-3 bottom-[5.5rem] sm:right-5 sm:bottom-6 w-12 h-12 rounded-2xl bg-neutral-900 text-white dark:bg-amber-400 dark:text-neutral-950 shadow-xl border border-white/10 flex items-center justify-center font-bold text-xl">⌕</button>
+  <div id="mtV3SearchModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mtV3SearchTitle" onclick="if(event.target===this)mtV3CloseSearch()">
+    <div class="surface-card max-w-2xl mx-auto mt-[8vh] rounded-2xl border border-[var(--border-main)] shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-[var(--border-main)] flex items-center gap-3">
+        <div class="min-w-0 flex-1"><div id="mtV3SearchTitle" class="font-bold text-sm">Единый поиск по Metro Trainer</div><div class="text-[11px] text-neutral-500">Вопросы ПТЭ, ИСИ, ИДП, ЛНА и оборудования</div></div>
+        <button type="button" onclick="mtV3CloseSearch()" class="px-3 py-2 rounded-lg surface-inset text-sm" aria-label="Закрыть поиск">✕</button>
+      </div>
+      <div class="p-4">
+        <input id="mtV3SearchInput" type="search" autocomplete="off" placeholder="Введите слово, термин или номер документа…" class="w-full rounded-xl border border-[var(--border-main)] surface-inset px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-500" oninput="mtV3RunSearch(this.value)">
+        <div id="mtV3SearchMeta" class="text-[11px] text-neutral-500 mt-2">Начните вводить запрос.</div>
+        <div id="mtV3SearchResults" class="mt-3 max-h-[55vh] overflow-y-auto divide-y divide-[var(--border-main)]"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const sections = [
+        ['pte','ПТЭ'],['isi','ИСИ'],['maneuvers','ИДП и манёвры'],['lna','Регламенты и ЛНА'],
+        ['signals','Сигналы'],['eq-all','Оборудование'],['eq-elec','Электрика'],['eq-pneu','Пневматика'],['eq-mech','Механика']
+      ];
+      const norm = v => String(v ?? '').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+      window.mtV3OpenSearch = function(){
+        const modal=document.getElementById('mtV3SearchModal'); if(!modal)return;
+        modal.classList.remove('hidden'); const input=document.getElementById('mtV3SearchInput');
+        setTimeout(()=>input&&input.focus(),40);
+      };
+      window.mtV3CloseSearch = function(){ const m=document.getElementById('mtV3SearchModal'); if(m)m.classList.add('hidden'); };
+      window.mtV3RunSearch = function(query){
+        const results=document.getElementById('mtV3SearchResults'), meta=document.getElementById('mtV3SearchMeta');
+        if(!results||!meta)return; const q=norm(query); results.innerHTML='';
+        if(q.length<2){meta.textContent='Введите не менее двух символов.';return;}
+        if(typeof getQuestionsForSection!=='function'){meta.textContent='База вопросов пока не готова. Откройте поиск после загрузки приложения.';return;}
+        const found=[]; const seen=new Set();
+        sections.forEach(([sec,label])=>{
+          let list=[]; try{list=getQuestionsForSection(sec)||[]}catch(_){list=[]}
+          list.forEach((item,index)=>{
+            const hay=norm([item.question,item.category,item.explanation,item.id,item.opt1,item.opt2,item.opt3,item.opt4].join(' '));
+            if(!hay.includes(q))return;
+            const key=String(item.id||sec+'-'+index)+'|'+norm(item.question); if(seen.has(key))return; seen.add(key);
+            found.push({sec,label,item,index});
+          });
+        });
+        meta.textContent=found.length?`Найдено: ${found.length}. Показаны первые 40 результатов.`:'Ничего не найдено. Попробуйте другое слово или номер.';
+        found.slice(0,40).forEach(({sec,label,item})=>{
+          const row=document.createElement('button'); row.type='button';
+          row.className='w-full text-left py-3 px-2 hover:bg-amber-500/10 rounded-xl transition-colors';
+          const title=document.createElement('div'); title.className='text-xs font-semibold'; title.textContent=item.question||'Вопрос без текста';
+          const sub=document.createElement('div'); sub.className='text-[10px] text-neutral-500 mt-1'; sub.textContent=label+(item.category?' · '+item.category:'')+(item.id?' · '+item.id:'');
+          row.append(title,sub); row.addEventListener('click',()=>{
+            mtV3CloseSearch();
+            if(typeof openPteSection==='function')openPteSection(sec);
+            if(typeof showToast==='function')showToast('Открыт раздел '+label+'. Найдите вопрос в тренировке.','info');
+          }); results.appendChild(row);
+        });
+      };
+      document.addEventListener('keydown',e=>{
+        if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();mtV3OpenSearch();}
+        if(e.key==='Escape')mtV3CloseSearch();
+      });
+    })();
+  </script>
+
 </body>
 </html>
