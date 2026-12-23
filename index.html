@@ -570,6 +570,42 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
   }
 </style>
 
+
+  <style id="metro-internal-navigation-v2">
+    /* Единая доступная зона нажатия для внутренних кнопок возврата и перехода к спискам. */
+    .tab-content button[onclick*="show"],
+    .tab-content button[onclick*="Selector"],
+    .tab-content button[onclick*="List"] {
+      scroll-margin-top: 1rem;
+    }
+    .tab-content button[onclick*="showScenarioList"],
+    .tab-content button[onclick*="showProcedureList"],
+    .tab-content button[onclick*="showCouplingSelector"],
+    .tab-content button[onclick*="showPteSectionSelector"],
+    .tab-content button[onclick*="showEquipmentSectionSelector"],
+    .tab-content button[onclick*="handleRunnerBackClick"] {
+      min-height: 40px;
+      padding-top: .55rem;
+      padding-bottom: .55rem;
+      touch-action: manipulation;
+    }
+    .tab-content button:focus-visible,
+    #bottomNav button:focus-visible {
+      outline: 3px solid rgba(245, 158, 11, .75);
+      outline-offset: 3px;
+    }
+    @media (max-width: 420px) {
+      .tab-content button[onclick*="showScenarioList"],
+      .tab-content button[onclick*="showProcedureList"],
+      .tab-content button[onclick*="showCouplingSelector"],
+      .tab-content button[onclick*="showPteSectionSelector"],
+      .tab-content button[onclick*="showEquipmentSectionSelector"],
+      .tab-content button[onclick*="handleRunnerBackClick"] {
+        min-height: 44px;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
@@ -1875,33 +1911,33 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
     </div>
 
     <div class="app-nav-inner max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto grid grid-cols-6 px-0.5 md:px-4 pt-2 md:pt-2.5">
-      <button onclick="switchTab('pte')" id="nav-pte" class="nav-item nav-item-active flex flex-col items-center gap-1 py-1 text-amber-600 dark:text-amber-400 pressable">
+      <button onclick="switchTab('pte')" id="nav-pte" class="nav-item nav-item-active flex flex-col items-center gap-1 py-1 text-amber-600 dark:text-amber-400 pressable" aria-label="Нормативные тесты">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">ПТЭ</span>
       </button>
 
-      <button onclick="switchTab('equipment')" id="nav-equipment" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('equipment')" id="nav-equipment" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable" aria-label="Оборудование">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span class="nav-label-short text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Оборуд.</span>
         <span class="nav-label-full hidden text-xs font-semibold truncate max-w-full">Оборудование</span>
       </button>
 
-      <button onclick="switchTab('scenarios')" id="nav-scenarios" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('scenarios')" id="nav-scenarios" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable" aria-label="Аварийные ситуации">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Аварийки</span>
       </button>
 
-      <button onclick="switchTab('procedures')" id="nav-procedures" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('procedures')" id="nav-procedures" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable" aria-label="Регламенты приёмки">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Приёмка</span>
       </button>
 
-      <button onclick="switchTab('coupling')" id="nav-coupling" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('coupling')" id="nav-coupling" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable" aria-label="Учебно-тренировочный сцеп">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">Сцеп</span>
       </button>
 
-      <button onclick="switchTab('database')" id="nav-database" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable">
+      <button onclick="switchTab('database')" id="nav-database" class="nav-item flex flex-col items-center gap-1 py-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300 pressable" aria-label="База и синхронизация">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
         <span class="text-[9px] sm:text-[10px] md:text-xs font-semibold truncate max-w-full">База</span>
       </button>
