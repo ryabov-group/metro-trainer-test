@@ -393,6 +393,99 @@
       }
     }
   </style>
+
+<style id="metro-trainer-scenario-ux-v3">
+/* Scenario catalogue: clearer hierarchy, touch targets and completion state */
+#scenarioListView #scenarioCardsList { gap: 12px !important; }
+#scenarioListView #scenarioCardsList > button {
+  min-height: 104px; padding: 15px !important; border-radius: 16px !important;
+  align-items: flex-start !important; gap: 12px !important;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+#scenarioListView #scenarioCardsList > button:hover {
+  border-color: rgba(22,163,74,.55) !important; box-shadow: 0 5px 16px rgba(0,0,0,.06);
+}
+#scenarioListView #scenarioCardsList > button:active,
+#scenarioRunnerView #scenarioAnswers > button:active,
+#scenarioRunnerView #scenarioBranchButtons > button:active { transform: scale(.99); }
+#scenarioListView #scenarioCardsList > button > span:first-child {
+  min-width: 46px !important; min-height: 38px !important; height: auto !important;
+  padding: 7px 8px !important; border-radius: 11px !important; line-height: 1.25 !important;
+}
+#scenarioListView #scenarioCardsList > button > div { gap: 8px !important; }
+#scenarioListView #scenarioCardsList > button > div > div:first-child {
+  font-size: 14px !important; line-height: 1.45 !important; font-weight: 750 !important;
+}
+#scenarioListView #scenarioCardsList > button > div > div:nth-child(2) span {
+  padding: 5px 8px !important; border-radius: 8px !important;
+}
+#scenarioRunnerView #scenarioAnswers { gap: 10px !important; }
+#scenarioRunnerView #scenarioAnswers > button {
+  min-height: 68px; padding: 14px 16px !important; border-radius: 14px !important;
+  line-height: 1.5 !important; transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+#scenarioRunnerView #scenarioAnswers > button:focus-visible,
+#scenarioRunnerView #scenarioBranchButtons > button:focus-visible {
+  outline: 2px solid #16a34a; outline-offset: 2px;
+}
+#scenarioRunnerView #scenarioBranchButtons > button {
+  min-height: 54px; padding: 13px 14px !important; border-radius: 13px !important; line-height: 1.5 !important;
+}
+#scenarioRunnerView #scenarioCompletedSteps > div {
+  border-radius: 13px !important; padding: 11px 12px !important; line-height: 1.55 !important;
+}
+#scenarioRunnerView #scenarioExplanationBox {
+  border-radius: 14px !important; padding: 14px !important; line-height: 1.6 !important;
+}
+#scenarioRunnerView #scenarioFinishBox {
+  margin-top: 14px !important; padding: 15px !important; border-radius: 17px !important;
+  background: linear-gradient(145deg, rgba(220,245,232,.96), rgba(239,250,244,.96)) !important;
+  border: 1.5px solid #a9dec1 !important; box-shadow: 0 7px 20px rgba(38,130,82,.07);
+}
+#scenarioRunnerView #scenarioFinishBox > div:first-child {
+  align-items: center !important; gap: 11px !important; margin-bottom: 13px !important;
+}
+#scenarioRunnerView #scenarioFinishBox > div:first-child > div:first-child {
+  width: 38px !important; height: 38px !important; border-radius: 12px !important; flex: 0 0 38px;
+}
+#scenarioRunnerView #scenarioFinishBox > div:first-child > div:nth-child(2) > div:first-child {
+  font-size: 14px !important; line-height: 1.4 !important; font-weight: 850 !important;
+}
+#scenarioRunnerView #scenarioFinishMeta { font-size: 12px !important; line-height: 1.5 !important; }
+#scenarioRunnerView #scenarioFinishBox > div:last-child {
+  display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important;
+}
+#scenarioRunnerView #scenarioFinishBox > div:last-child > button {
+  min-height: 45px !important; border-radius: 12px !important; padding: 10px 12px !important;
+  font-size: 13px !important; line-height: 1.25 !important; white-space: nowrap;
+}
+#scenarioRunnerView #scenarioFinishBox #scenarioNextItemBtn {
+  grid-column: 1 / -1; min-height: 49px !important; font-size: 14px !important;
+  font-weight: 850 !important; box-shadow: 0 3px 0 #c76a12;
+}
+html.dark #scenarioRunnerView #scenarioFinishBox {
+  background: linear-gradient(145deg, #20382d, #263f33) !important; border-color: #477a5c !important;
+}
+html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
+  background: rgba(34,120,75,.16) !important; border-color: rgba(74,160,108,.35) !important;
+}
+@media (max-width: 600px) {
+  #scenarioListView #scenarioCardsList { grid-template-columns: minmax(0,1fr) !important; }
+  #scenarioRunnerView #scenarioAnswers { grid-template-columns: minmax(0,1fr) !important; }
+  #scenarioRunnerView #scenarioAnswers > button { min-height: 68px; padding: 14px !important; font-size: 14px !important; }
+  #scenarioRunnerView #scenarioFinishBox { padding: 12px !important; }
+  #scenarioRunnerView #scenarioFinishBox > div:last-child > button {
+    min-height: 47px !important; font-size: 12px !important; padding: 9px 8px !important;
+  }
+  #scenarioRunnerView #scenarioFinishBox #scenarioNextItemBtn { min-height: 50px !important; font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scenarioListView #scenarioCardsList > button,
+  #scenarioRunnerView #scenarioAnswers > button,
+  #scenarioRunnerView #scenarioBranchButtons > button { transition: none !important; }
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
