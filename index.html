@@ -5217,35 +5217,33 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
       const guides = Object.values(db.equipmentGuides);
       if (guides.length === 0) return null;
       const qid = String(q.id || '').trim().toUpperCase();
-      if (qid) {
-        const byId = guides.find(g => Array.isArray(g.questionIds) && g.questionIds.some(x => String(x).trim().toUpperCase() === qid));
-        if (byId) return byId;
-      }
       const qImgRaw = String(q.image || '').trim();
       const qImg = qImgRaw.toLowerCase();
-      if (qImg) {
-        const byImg = guides.find(g => Array.isArray(g.images) && g.images.some(im => String(im.src || '').trim().toLowerCase() === qImg));
-        if (byImg) return byImg;
-      }
 
-      // If the guide is linked by question ID but has no illustration of its own,
-      // show the question's equipment image inside the guide instead of below the test question.
-      const byId = qid
-        ? guides.find(g => Array.isArray(g.questionIds) && g.questionIds.some(x => String(x).trim().toUpperCase() === qid))
+      // Сначала ищем инструкцию по ID вопроса, затем по совпадению изображения.
+      let guide = qid
+        ? guides.find(g => Array.isArray(g.questionIds) &&
+            g.questionIds.some(x => String(x).trim().toUpperCase() === qid))
         : null;
-      if (byId && qImgRaw) {
-        const existingImages = Array.isArray(byId.images) ? byId.images : [];
-        const alreadyIncluded = existingImages.some(im =>
-          String(im && im.src || '').trim().toLowerCase() === qImg
-        );
-        if (!alreadyIncluded) {
-          return {
-            ...byId,
-            images: [...existingImages, { src: qImgRaw, caption: 'Иллюстрация к вопросу по этому оборудованию' }]
-          };
-        }
+      if (!guide && qImg) {
+        guide = guides.find(g => Array.isArray(g.images) &&
+          g.images.some(im => String(im && im.src || '').trim().toLowerCase() === qImg));
       }
-      return byId || null;
+      if (!guide) return null;
+
+      // Собираем изображения инструкции и вопроса в одном окне, без дублей.
+      const existingImages = Array.isArray(guide.images) ? guide.images.filter(im => im && im.src) : [];
+      const alreadyIncluded = qImg && existingImages.some(im =>
+        String(im.src || '').trim().toLowerCase() === qImg
+      );
+      const images = qImg && !alreadyIncluded
+        ? [...existingImages, {
+            src: qImgRaw,
+            caption: `Иллюстрация к вопросу: ${q.question || guide.title || 'Оборудование'}`
+          }]
+        : existingImages;
+
+      return { ...guide, images };
     }
 
     function openEquipmentGuideModal() {
