@@ -952,6 +952,7 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
               <div class="flex items-center gap-2 min-w-0 flex-1">
                 <span id="pteModeBadge" class="text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 truncate min-w-0">ПТЭ</span>
                 <span id="pteCounter" class="text-xs font-mono tabular text-neutral-500 dark:text-neutral-400 shrink-0">0 / 0</span>
+                <span id="pteExamTimer" class="hidden text-xs font-mono font-bold text-orange-600 dark:text-orange-400 shrink-0" aria-live="polite"></span>
               </div>
               <div class="flex items-center gap-2 text-xs font-mono tabular shrink-0">
                 <span class="text-green-600 dark:text-green-400" id="pteSessionCorrect">✓ 0</span>
@@ -1056,6 +1057,11 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
               Вернуться к тренировке
             </button>
           </div>
+        </div>
+
+        <div id="pteExamHistoryCard" class="surface-card border rounded-2xl p-4 mt-3">
+          <div class="flex items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold">История экзаменов</h3><span class="text-[10px] text-neutral-500">Последние 5 попыток</span></div>
+          <div id="pteExamHistory"></div>
         </div>
 
         <!-- Пустое состояние для режима "Ошибки" -->
@@ -2037,6 +2043,49 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
       excludedProcedureIds: ['21', '22'],
       brakeMergePrefix: 'инструкция по тормозам'
     };
+    let examStartedAt = 0;
+    let examDeadline = 0;
+    let examTimerInterval = null;
+    let examHistory = [];
+    try { examHistory = JSON.parse(localStorage.getItem('metroTrainerExamHistoryV1') || '[]'); } catch (_) { examHistory = []; }
+
+    function formatExamTime(ms) {
+      const sec = Math.max(0, Math.ceil(ms / 1000));
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+    function updateExamTimer() {
+      const el = document.getElementById('pteExamTimer');
+      if (!el || !examDeadline) return;
+      const left = examDeadline - Date.now();
+      el.textContent = `Осталось ${formatExamTime(left)}`;
+      el.classList.toggle('text-red-600', left <= 5 * 60 * 1000);
+      if (left <= 0 && pteMode === 'exam' && !document.getElementById('pteResultCard').classList.contains('hidden')) return;
+      if (left <= 0 && pteMode === 'exam') {
+        clearInterval(examTimerInterval); examTimerInterval = null;
+        showPteResult(true);
+      }
+    }
+    function startExamClock() {
+      clearInterval(examTimerInterval);
+      examStartedAt = Date.now();
+      examDeadline = examStartedAt + 30 * 60 * 1000;
+      updateExamTimer();
+      examTimerInterval = setInterval(updateExamTimer, 1000);
+    }
+    function saveExamHistory(total, pct, passed, timedOut) {
+      const elapsed = examStartedAt ? Math.max(0, Date.now() - examStartedAt) : 0;
+      examHistory.unshift({ date: new Date().toISOString(), section: getSectionMeta(pteSection).title, total, correct: pteSessionCorrect, wrong: pteSessionWrong, percent: pct, passed, timedOut: !!timedOut, duration: elapsed });
+      examHistory = examHistory.slice(0, 20);
+      try { localStorage.setItem('metroTrainerExamHistoryV1', JSON.stringify(examHistory)); } catch (_) {}
+      renderExamHistory();
+    }
+    function renderExamHistory() {
+      const el = document.getElementById('pteExamHistory');
+      if (!el) return;
+      if (!examHistory.length) { el.innerHTML = '<div class="text-xs text-neutral-500">Пока нет завершённых экзаменов.</div>'; return; }
+      el.innerHTML = examHistory.slice(0, 5).map(x => `<div class="flex items-center justify-between gap-2 py-2 border-b border-[var(--border-main)] text-xs"><div><div class="font-semibold">${escapeHtml(x.section)} · ${x.passed ? 'Сдан' : 'Не сдан'}</div><div class="text-neutral-500">${new Date(x.date).toLocaleString('ru-RU')} · ${x.correct}/${x.total} верно</div></div><div class="font-mono font-bold ${x.passed ? 'text-green-600' : 'text-red-600'}">${x.percent}%</div></div>`).join('');
+    }
+
     let pteList = [];
     let pteIndex = 0;
     let pteSelected = null;
@@ -3593,6 +3642,10 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
 
     function setPteMode(mode) {
       pteMode = mode;
+      const examTimerEl = document.getElementById('pteExamTimer');
+      if (examTimerEl) examTimerEl.classList.toggle('hidden', mode !== 'exam');
+      if (mode === 'exam') startExamClock();
+      else { clearInterval(examTimerInterval); examTimerInterval = null; examDeadline = 0; }
 
       const modeStyles = {
         training: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30',
@@ -3618,6 +3671,7 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
         updateFilterButtons('equipmentTestFilters', equipmentTestFilter, 'bg-green-500/15 text-green-700 dark:text-green-400 border-green-500/30');
       }
 
+      renderExamHistory();
       updateLnaInstructionButton();
       updateSectionMistakeBadges();
       loadOrStartPteMode();
@@ -3939,7 +3993,10 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
       }
     }
 
-    function showPteResult() {
+    function showPteResult(timedOut = false) {
+      if (examTimerInterval) { clearInterval(examTimerInterval); examTimerInterval = null; }
+      const timerEl = document.getElementById('pteExamTimer');
+      if (timerEl) timerEl.classList.add('hidden');
       const total = pteList.length;
       if (pteMode === 'training' || pteMode === 'equipment') {
         clearSectionProgress();
@@ -3955,6 +4012,7 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
       document.getElementById('pteResultCard').classList.remove('hidden');
       const pct = total > 0 ? Math.round((pteSessionCorrect / total) * 100) : 0;
       const secMistakesCount = countMistakesForSection(pteSection);
+      if (pteMode === 'exam' && total > 0) saveExamHistory(total, pct, pteSessionWrong <= 2, timedOut);
 
       document.getElementById('resCorrect').textContent = pteSessionCorrect;
       document.getElementById('resWrong').textContent = pteSessionWrong;
@@ -3976,9 +4034,9 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
           ? 'inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 bg-green-500/15 text-green-700 dark:text-green-400'
           : 'inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 bg-red-500/15 text-red-700 dark:text-red-400';
         title.textContent = passed ? 'Отличный результат' : 'Нужна дополнительная подготовка';
-        subtitle.textContent = passed
+        subtitle.textContent = timedOut ? `Время вышло. Отвечено: ${pteIndex + (pteAnswered ? 1 : 0)} из ${total}. Допущено ошибок: ${pteSessionWrong}.` : (passed
           ? `Допущено ошибок: ${pteSessionWrong} из 2 допустимых.`
-          : `Допущено ошибок: ${pteSessionWrong} (допускается не более 2).`;
+          : `Допущено ошибок: ${pteSessionWrong} (допускается не более 2).`);
         document.getElementById('resRestartBtn').textContent = 'Новый билет (20 вопросов)';
         document.getElementById('resToTrainingBtn').classList.remove('hidden');
       } else if (pteMode === 'mistakes') {
