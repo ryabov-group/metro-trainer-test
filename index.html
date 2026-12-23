@@ -6140,68 +6140,49 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
     }
   </script>
 
-  <!-- Metro Trainer V3: единый поиск по учебной базе -->
-  <button id="mtV3SearchFab" type="button" onclick="mtV3OpenSearch()" aria-label="Открыть единый поиск" title="Поиск по всей базе (/)" class="fixed z-[80] right-3 bottom-[5.5rem] sm:right-5 sm:bottom-6 w-12 h-12 rounded-2xl bg-neutral-900 text-white dark:bg-amber-400 dark:text-neutral-950 shadow-xl border border-white/10 flex items-center justify-center font-bold text-xl">⌕</button>
-  <div id="mtV3SearchModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mtV3SearchTitle" onclick="if(event.target===this)mtV3CloseSearch()">
-    <div class="surface-card max-w-2xl mx-auto mt-[8vh] rounded-2xl border border-[var(--border-main)] shadow-2xl overflow-hidden">
-      <div class="p-4 border-b border-[var(--border-main)] flex items-center gap-3">
-        <div class="min-w-0 flex-1"><div id="mtV3SearchTitle" class="font-bold text-sm">Единый поиск по Metro Trainer</div><div class="text-[11px] text-neutral-500">Вопросы ПТЭ, ИСИ, ИДП, ЛНА и оборудования</div></div>
-        <button type="button" onclick="mtV3CloseSearch()" class="px-3 py-2 rounded-lg surface-inset text-sm" aria-label="Закрыть поиск">✕</button>
-      </div>
-      <div class="p-4">
-        <input id="mtV3SearchInput" type="search" autocomplete="off" placeholder="Введите слово, термин или номер документа…" class="w-full rounded-xl border border-[var(--border-main)] surface-inset px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-500" oninput="mtV3RunSearch(this.value)">
-        <div id="mtV3SearchMeta" class="text-[11px] text-neutral-500 mt-2">Начните вводить запрос.</div>
-        <div id="mtV3SearchResults" class="mt-3 max-h-[55vh] overflow-y-auto divide-y divide-[var(--border-main)]"></div>
+  <!-- Metro Trainer V4: единый поиск + подготовка к смене -->
+  <button id="mtV4SearchFab" type="button" onclick="mtV4OpenSearch()" aria-label="Открыть единый поиск" title="Поиск по всей базе (/)" class="fixed z-[80] right-3 bottom-[5.5rem] sm:right-5 sm:bottom-6 w-12 h-12 rounded-2xl bg-neutral-900 text-white dark:bg-amber-400 dark:text-neutral-950 shadow-xl border border-white/10 flex items-center justify-center font-bold text-xl">⌕</button>
+  <button id="mtV4ShiftFab" type="button" onclick="mtV4OpenShift()" aria-label="Подготовка к смене" title="Подготовка к смене" class="fixed z-[80] right-3 bottom-[9.2rem] sm:right-5 sm:bottom-[5.4rem] px-4 h-11 rounded-xl bg-emerald-600 text-white shadow-xl border border-white/10 text-xs font-bold">Подготовка к смене</button>
+  <div id="mtV4SearchModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="mtV4SearchTitle" onclick="if(event.target===this)mtV4CloseSearch()">
+    <div class="surface-card max-w-3xl mx-auto mt-[4vh] rounded-2xl border border-[var(--border-main)] shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-[var(--border-main)] flex items-center gap-3"><div class="min-w-0 flex-1"><div id="mtV4SearchTitle" class="font-bold">Единый поиск по Metro Trainer</div><div class="text-xs text-neutral-500">Поиск по вопросам и категориям учебной базы</div></div><button type="button" onclick="mtV4CloseSearch()" class="px-3 py-2 rounded-lg surface-inset" aria-label="Закрыть поиск">✕</button></div>
+      <div class="p-4"><input id="mtV4SearchInput" type="search" autocomplete="off" placeholder="Термин, номер вопроса или документа…" class="w-full rounded-xl border border-[var(--border-main)] surface-inset px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-500" oninput="mtV4RunSearch()">
+        <div class="flex flex-wrap gap-2 mt-3" id="mtV4SearchFilters"><button data-sec="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-black" onclick="mtV4SetFilter('all')">Все</button><button data-sec="pte" class="px-3 py-1.5 rounded-lg text-xs surface-inset" onclick="mtV4SetFilter('pte')">ПТЭ</button><button data-sec="isi" class="px-3 py-1.5 rounded-lg text-xs surface-inset" onclick="mtV4SetFilter('isi')">ИСИ</button><button data-sec="maneuvers" class="px-3 py-1.5 rounded-lg text-xs surface-inset" onclick="mtV4SetFilter('maneuvers')">ИДП</button><button data-sec="lna" class="px-3 py-1.5 rounded-lg text-xs surface-inset" onclick="mtV4SetFilter('lna')">ЛНА</button><button data-sec="equipment" class="px-3 py-1.5 rounded-lg text-xs surface-inset" onclick="mtV4SetFilter('equipment')">Оборудование</button></div>
+        <div id="mtV4SearchMeta" class="text-xs text-neutral-500 mt-3">Начните вводить запрос.</div><div id="mtV4SearchResults" class="mt-3 max-h-[58vh] overflow-y-auto divide-y divide-[var(--border-main)]"></div><button id="mtV4More" type="button" class="hidden mt-3 w-full rounded-xl surface-inset py-2 text-sm font-semibold" onclick="mtV4ShowMore()">Показать ещё</button>
       </div>
     </div>
   </div>
+  <div id="mtV4ShiftModal" class="hidden fixed inset-0 z-[105] bg-black/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="mtV4ShiftTitle">
+    <div class="surface-card max-w-2xl mx-auto mt-[3vh] rounded-2xl border border-[var(--border-main)] shadow-2xl overflow-hidden"><div class="p-4 border-b border-[var(--border-main)] flex items-center justify-between gap-3"><div><div id="mtV4ShiftTitle" class="font-bold">Подготовка к смене</div><div class="text-xs text-neutral-500">15 вопросов из разных дисциплин</div></div><button type="button" onclick="mtV4CloseShift()" class="px-3 py-2 rounded-lg surface-inset" aria-label="Закрыть">✕</button></div>
+      <div id="mtV4ShiftBody" class="p-4"><p class="text-sm text-neutral-500 mb-4">Короткая смешанная тренировка по ПТЭ, ИСИ, ИДП и оборудованию. Вопросы выбираются случайно из доступной базы.</p><button type="button" onclick="mtV4StartShift()" class="w-full rounded-xl bg-emerald-600 text-white py-3 font-bold">Начать тренировку</button></div>
+    </div>
+  </div>
   <script>
-    (function(){
-      const sections = [
-        ['pte','ПТЭ'],['isi','ИСИ'],['maneuvers','ИДП и манёвры'],['lna','Регламенты и ЛНА'],
-        ['signals','Сигналы'],['eq-all','Оборудование'],['eq-elec','Электрика'],['eq-pneu','Пневматика'],['eq-mech','Механика']
-      ];
-      const norm = v => String(v ?? '').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
-      window.mtV3OpenSearch = function(){
-        const modal=document.getElementById('mtV3SearchModal'); if(!modal)return;
-        modal.classList.remove('hidden'); const input=document.getElementById('mtV3SearchInput');
-        setTimeout(()=>input&&input.focus(),40);
-      };
-      window.mtV3CloseSearch = function(){ const m=document.getElementById('mtV3SearchModal'); if(m)m.classList.add('hidden'); };
-      window.mtV3RunSearch = function(query){
-        const results=document.getElementById('mtV3SearchResults'), meta=document.getElementById('mtV3SearchMeta');
-        if(!results||!meta)return; const q=norm(query); results.innerHTML='';
-        if(q.length<2){meta.textContent='Введите не менее двух символов.';return;}
-        if(typeof getQuestionsForSection!=='function'){meta.textContent='База вопросов пока не готова. Откройте поиск после загрузки приложения.';return;}
-        const found=[]; const seen=new Set();
-        sections.forEach(([sec,label])=>{
-          let list=[]; try{list=getQuestionsForSection(sec)||[]}catch(_){list=[]}
-          list.forEach((item,index)=>{
-            const hay=norm([item.question,item.category,item.explanation,item.id,item.opt1,item.opt2,item.opt3,item.opt4].join(' '));
-            if(!hay.includes(q))return;
-            const key=String(item.id||sec+'-'+index)+'|'+norm(item.question); if(seen.has(key))return; seen.add(key);
-            found.push({sec,label,item,index});
-          });
-        });
-        meta.textContent=found.length?`Найдено: ${found.length}. Показаны первые 40 результатов.`:'Ничего не найдено. Попробуйте другое слово или номер.';
-        found.slice(0,40).forEach(({sec,label,item})=>{
-          const row=document.createElement('button'); row.type='button';
-          row.className='w-full text-left py-3 px-2 hover:bg-amber-500/10 rounded-xl transition-colors';
-          const title=document.createElement('div'); title.className='text-xs font-semibold'; title.textContent=item.question||'Вопрос без текста';
-          const sub=document.createElement('div'); sub.className='text-[10px] text-neutral-500 mt-1'; sub.textContent=label+(item.category?' · '+item.category:'')+(item.id?' · '+item.id:'');
-          row.append(title,sub); row.addEventListener('click',()=>{
-            mtV3CloseSearch();
-            if(typeof openPteSection==='function')openPteSection(sec);
-            if(typeof showToast==='function')showToast('Открыт раздел '+label+'. Найдите вопрос в тренировке.','info');
-          }); results.appendChild(row);
-        });
-      };
-      document.addEventListener('keydown',e=>{
-        if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();mtV3OpenSearch();}
-        if(e.key==='Escape')mtV3CloseSearch();
-      });
-    })();
+  (function(){
+    const groups=[['pte','ПТЭ'],['isi','ИСИ'],['maneuvers','ИДП'],['lna','ЛНА'],['signals','Сигналы'],['eq-all','Оборудование'],['eq-elec','Электрика'],['eq-pneu','Пневматика'],['eq-mech','Механика']];
+    const norm=v=>String(v??'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+    let filter='all',allResults=[],shown=0,shiftItems=[],shiftIndex=0,shiftCorrect=0,shiftMistakes=[];
+    const esc=v=>typeof escapeHtml==='function'?escapeHtml(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    window.mtV4OpenSearch=()=>{const m=document.getElementById('mtV4SearchModal');m?.classList.remove('hidden');document.getElementById('mtV4SearchInput')?.focus();};
+    window.mtV4CloseSearch=()=>document.getElementById('mtV4SearchModal')?.classList.add('hidden');
+    window.mtV4SetFilter=f=>{filter=f;document.querySelectorAll('#mtV4SearchFilters button').forEach(b=>{const on=b.dataset.sec===f;b.className='px-3 py-1.5 rounded-lg text-xs '+(on?'font-semibold bg-amber-500 text-black':'surface-inset');});mtV4RunSearch();};
+    window.mtV4RunSearch=()=>{
+      const q=norm(document.getElementById('mtV4SearchInput')?.value),box=document.getElementById('mtV4SearchResults'),meta=document.getElementById('mtV4SearchMeta'),more=document.getElementById('mtV4More');if(!box||!meta)return;box.innerHTML='';
+      if(q.length<2){meta.textContent='Введите не менее двух символов.';more.classList.add('hidden');return;}
+      if(typeof getQuestionsForSection!=='function'){meta.textContent='База вопросов ещё не загружена.';return;}
+      const seen=new Set(),found=[];groups.forEach(([sec,label])=>{if(filter!=='all'&&!(filter==='equipment'?sec.startsWith('eq-'):sec===filter))return;let arr=[];try{arr=getQuestionsForSection(sec)||[]}catch(_){}arr.forEach((item,index)=>{const fields=[item.question,item.category,item.explanation,item.id,item.opt1,item.opt2,item.opt3,item.opt4],hay=norm(fields.join(' '));if(!hay.includes(q))return;const key=String(item.id||sec+'-'+index)+'|'+norm(item.question);if(seen.has(key))return;seen.add(key);let score=0;if(norm(item.id)===q)score+=100;if(norm(item.category)===q)score+=80;if(norm(item.question).startsWith(q))score+=60;else if(norm(item.question).includes(q))score+=30;if(norm(item.id).includes(q))score+=40;if(norm(item.category).includes(q))score+=20;found.push({sec,label,item,index,score});});});
+      found.sort((a,b)=>b.score-a.score);allResults=found;shown=Math.min(40,found.length);meta.textContent=`Найдено: ${found.length}. Сначала показаны наиболее точные совпадения.`;renderResults(q);more.classList.toggle('hidden',shown>=found.length);
+    };
+    function renderResults(q){const box=document.getElementById('mtV4SearchResults'),more=document.getElementById('mtV4More');box.innerHTML='';allResults.slice(0,shown).forEach(({sec,label,item,index})=>{const row=document.createElement('button');row.type='button';row.className='w-full text-left py-3 px-3 rounded-xl hover:bg-amber-500/10 transition-colors';const title=document.createElement('div');title.className='text-sm font-semibold';title.textContent=item.question||'Вопрос без текста';const sub=document.createElement('div');sub.className='text-xs text-neutral-500 mt-1';sub.textContent=label+(item.category?' · '+item.category:'')+(item.id?' · '+item.id:'');row.append(title,sub);row.addEventListener('click',()=>{mtV4CloseSearch();if(typeof openPteSection==='function'){openPteSection(sec);setTimeout(()=>{if(typeof pteList!=='undefined'&&Array.isArray(pteList)){const target=String(item.id||'');let ix=pteList.findIndex(x=>(target&&String(x.id||'')===target)||norm(x.question)===norm(item.question));if(ix>=0){pteIndex=ix;pteSelected=null;pteAnswered=false; if(typeof pteHistory!=='undefined')pteHistory[ix]=undefined;if(typeof renderPte==='function')renderPte();}}},180);}if(typeof showToast==='function')showToast('Открыт найденный вопрос.','info');});box.appendChild(row);});more.classList.toggle('hidden',shown>=allResults.length);}
+    window.mtV4ShowMore=()=>{shown=Math.min(shown+40,allResults.length);renderResults(norm(document.getElementById('mtV4SearchInput')?.value));};
+    window.mtV4OpenShift=()=>document.getElementById('mtV4ShiftModal')?.classList.remove('hidden');window.mtV4CloseShift=()=>document.getElementById('mtV4ShiftModal')?.classList.add('hidden');
+    window.mtV4StartShift=()=>{if(typeof getQuestionsForSection!=='function'){document.getElementById('mtV4ShiftBody').textContent='База вопросов ещё не загружена. Обновите базу и попробуйте снова.';return;}const pool=[],seen=new Set();groups.forEach(([sec,label])=>{if(sec==='lna')return;let arr=[];try{arr=getQuestionsForSection(sec)||[]}catch(_){}arr.forEach((item,i)=>{const opts=[item.opt1,item.opt2,item.opt3,item.opt4].filter(Boolean);if(!item.question||opts.length<2||!Number.isInteger(Number(item.correctIdx)))return;const k=norm(item.question);if(seen.has(k))return;seen.add(k);pool.push({item,sec,label});});});for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}shiftItems=pool.slice(0,15);shiftIndex=0;shiftCorrect=0;shiftMistakes=[];if(!shiftItems.length){document.getElementById('mtV4ShiftBody').textContent='В базе пока нет подходящих вопросов для смешанной тренировки.';return;}renderShiftQuestion();};
+    function renderShiftQuestion(){const body=document.getElementById('mtV4ShiftBody');if(shiftIndex>=shiftItems.length){body.innerHTML=`<div class="text-center py-4"><div class="text-xs text-neutral-500">ТРЕНИРОВКА ЗАВЕРШЕНА</div><div class="text-3xl font-bold mt-2">${shiftCorrect} / ${shiftItems.length}</div><div class="text-sm text-neutral-500 mt-1">Правильных ответов: ${Math.round(shiftCorrect/shiftItems.length*100)}%</div></div>`+(shiftMistakes.length?'<h3 class="font-bold mt-4 mb-2">Вопросы для повторения</h3>'+shiftMistakes.map(x=>`<div class="rounded-xl surface-inset p-3 mb-2"><div class="text-sm font-semibold">${esc(x.question)}</div><div class="text-xs text-red-600 mt-1">Ваш ответ: ${esc(x.chosen)}</div><div class="text-xs text-green-600">Правильно: ${esc(x.correct)}</div>${x.explanation?`<div class="text-xs text-neutral-500 mt-2">${esc(x.explanation)}</div>`:''}</div>`).join(''):'<p class="text-sm text-green-600 mt-4">Ошибок нет. Отличная работа!</p>')+'<button class="w-full rounded-xl bg-emerald-600 text-white py-3 font-bold mt-4" onclick="mtV4StartShift()">Пройти ещё раз</button>';return;}
+      const {item,label}=shiftItems[shiftIndex],opts=[item.opt1,item.opt2,item.opt3,item.opt4].filter(Boolean);body.innerHTML=`<div class="flex justify-between text-xs text-neutral-500 mb-3"><span>${esc(label)}</span><span>${shiftIndex+1} / ${shiftItems.length}</span></div><div class="h-1.5 rounded-full bg-neutral-500/20 mb-4"><div class="h-full rounded-full bg-emerald-500" style="width:${(shiftIndex+1)/shiftItems.length*100}%"></div></div><h3 class="font-bold text-base mb-4">${esc(item.question)}</h3><div id="mtV4ShiftOptions" class="space-y-2">${opts.map((o,i)=>`<button type="button" data-i="${i}" class="w-full text-left rounded-xl border border-[var(--border-main)] surface-inset p-3 text-sm hover:border-emerald-500">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}</div><div id="mtV4ShiftFeedback" class="hidden mt-3 rounded-xl p-3 text-sm"></div><button id="mtV4ShiftNext" type="button" disabled class="w-full rounded-xl bg-emerald-600 disabled:opacity-40 text-white py-3 font-bold mt-4">Ответить</button>`;
+      let chosen=null,answered=false;const fb=document.getElementById('mtV4ShiftFeedback'),next=document.getElementById('mtV4ShiftNext');body.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(answered)return;chosen=Number(b.dataset.i);body.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('border-emerald-500',x===b));next.disabled=false;});next.onclick=()=>{if(chosen===null)return;if(!answered){answered=true;const ok=chosen===Number(item.correctIdx);if(ok)shiftCorrect++;else shiftMistakes.push({question:item.question,chosen:opts[chosen]||'—',correct:opts[Number(item.correctIdx)]||'—',explanation:item.explanation||''});fb.classList.remove('hidden');fb.className='mt-3 rounded-xl p-3 text-sm '+(ok?'bg-green-500/10 text-green-700':'bg-red-500/10 text-red-700');fb.textContent=ok?'Верно.':`Неверно. Правильный ответ: ${opts[Number(item.correctIdx)]||'—'}. ${item.explanation||''}`;next.textContent=shiftIndex===shiftItems.length-1?'Завершить':'Следующий вопрос';}else{shiftIndex++;renderShiftQuestion();}};
+    }
+    document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();mtV4OpenSearch();}if(e.key==='Escape'){mtV4CloseSearch();mtV4CloseShift();}});
+  })();
   </script>
-
 </body>
 </html>
