@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-22-v6.11-no-auto-lightbox -->
+<!-- build: 2026-12-21-v6.10-equipment-guide-images-fix -->
 <html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -2459,7 +2459,7 @@
     }
 
     // ==================== ИНИЦИАЛИЗАЦИЯ ====================
-    const APP_BUILD = '2026-12-22-v6.11-no-auto-lightbox';
+    const APP_BUILD = '2026-12-21-v6.10-equipment-guide-images-fix';
     const DEFAULT_SHEET_ID = '1-7-s5rpQ04WNQCSC_d3sCIzhHS8zh07MxaE_vBdVpKQ';
     const LEGACY_SHEET_ID = '137Zj2z5FfZ44agYvc-K_MSjLoPBO3SUjHegzy7arecs';
 
@@ -3689,6 +3689,12 @@
           if (q.signalType === 'sound' || pteSection === 'signals' && q.soundPattern) {
             playSignalSound(q.soundPattern || 'long-short-short');
             if (q.soundLabel) showToast(`🔊 ${q.soundLabel}`, 'success');
+          } else if (!isEquipmentSection(pteSection) && q.image) {
+            const qImg = document.getElementById('pteQuestionImage');
+            const qWrap = document.getElementById('pteQuestionImageWrap');
+            if (qImg && qWrap && !qWrap.classList.contains('hidden') && qImg.complete && qImg.naturalWidth > 0) {
+              setTimeout(() => openQuestionLightbox(), 160);
+            }
           }
           if (pteMode === 'mistakes') mistakeIds.delete(qKey);
         } else {
@@ -5137,7 +5143,24 @@
         showToast('Подробная инструкция для этого вопроса ещё не добавлена', 'info');
         return;
       }
-      openInstructionModalWithObj(guide, 'equipment');
+
+      // Если в EquipmentGuides для инструкции не указаны изображения,
+      // используем изображение из текущего вопроса EquipmentTests.
+      // Так иллюстрация остаётся внутри «Изучить инструкцию» и не
+      // появляется в карточке вопроса отдельно.
+      const guideImages = Array.isArray(guide.images) ? guide.images.filter(im => im && im.src) : [];
+      const questionImage = String(q && q.image || '').trim();
+      const instructionToOpen = guideImages.length || !questionImage
+        ? guide
+        : {
+            ...guide,
+            images: [{
+              src: questionImage,
+              caption: `Иллюстрация к вопросу: ${q.question || guide.title || 'Оборудование'}`
+            }]
+          };
+
+      openInstructionModalWithObj(instructionToOpen, 'equipment');
     }
 
     function getInstructionForScenario(scenarioId, title) {
