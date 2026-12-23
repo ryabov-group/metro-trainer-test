@@ -5128,12 +5128,31 @@
         const byId = guides.find(g => Array.isArray(g.questionIds) && g.questionIds.some(x => String(x).trim().toUpperCase() === qid));
         if (byId) return byId;
       }
-      const qImg = String(q.image || '').trim().toLowerCase();
+      const qImgRaw = String(q.image || '').trim();
+      const qImg = qImgRaw.toLowerCase();
       if (qImg) {
         const byImg = guides.find(g => Array.isArray(g.images) && g.images.some(im => String(im.src || '').trim().toLowerCase() === qImg));
         if (byImg) return byImg;
       }
-      return null;
+
+      // If the guide is linked by question ID but has no illustration of its own,
+      // show the question's equipment image inside the guide instead of below the test question.
+      const byId = qid
+        ? guides.find(g => Array.isArray(g.questionIds) && g.questionIds.some(x => String(x).trim().toUpperCase() === qid))
+        : null;
+      if (byId && qImgRaw) {
+        const existingImages = Array.isArray(byId.images) ? byId.images : [];
+        const alreadyIncluded = existingImages.some(im =>
+          String(im && im.src || '').trim().toLowerCase() === qImg
+        );
+        if (!alreadyIncluded) {
+          return {
+            ...byId,
+            images: [...existingImages, { src: qImgRaw, caption: 'Иллюстрация к вопросу по этому оборудованию' }]
+          };
+        }
+      }
+      return byId || null;
     }
 
     function openEquipmentGuideModal() {
