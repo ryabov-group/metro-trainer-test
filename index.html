@@ -486,6 +486,90 @@ html.dark #scenarioRunnerView #scenarioCompletedSteps > div {
 }
 </style>
 
+
+<style id="metro-trainer-navigation-ux-v1">
+  /* Главная навигация: заметное активное состояние и удобные зоны нажатия */
+  #appNav {
+    border-top-color: var(--border-main);
+    box-shadow: 0 -8px 28px rgba(0,0,0,.12);
+    padding-top: 5px;
+  }
+  #appNav .app-nav-inner { gap: 3px; }
+  #appNav .nav-item {
+    position: relative;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    padding: 6px 2px 5px;
+    border-radius: 12px;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+    touch-action: manipulation;
+  }
+  #appNav .nav-item svg { width: 21px; height: 21px; transition: transform .18s ease; }
+  #appNav .nav-item span { line-height: 1.15; letter-spacing: -.01em; }
+  #appNav .nav-item:hover { background: rgba(127,127,127,.09); }
+  #appNav .nav-item:active { transform: scale(.96); }
+  #appNav .nav-item.nav-item-active {
+    background: rgba(127,127,127,.12);
+    font-weight: 800;
+  }
+  #appNav .nav-item.nav-item-active::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 22px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: currentColor;
+    transform: translateX(-50%);
+  }
+  #appNav .nav-item.nav-item-active svg { transform: translateY(-1px); }
+  #appNav .nav-item:focus-visible,
+  .tab-content button:focus-visible {
+    outline: 2px solid #22c55e;
+    outline-offset: 3px;
+  }
+  /* Карточки разделов: единый интерактивный отклик без изменения содержания */
+  #pteSectionSelectView > button,
+  #equipmentSectionSelectView > button {
+    position: relative;
+    min-height: 116px;
+    overflow: hidden;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  #pteSectionSelectView > button:hover,
+  #equipmentSectionSelectView > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(0,0,0,.10);
+  }
+  #pteSectionSelectView > button:active,
+  #equipmentSectionSelectView > button:active { transform: scale(.99); }
+  #pteSectionSelectView > button > div,
+  #equipmentSectionSelectView > button > div { min-width: 0; }
+  #pteSectionSelectView > button h3,
+  #equipmentSectionSelectView > button h3 { line-height: 1.35; }
+  #pteSectionSelectView > button p,
+  #equipmentSectionSelectView > button p { max-width: 58ch; }
+  /* На узких экранах счётчики не сжимают названия разделов */
+  @media (max-width: 390px) {
+    #pteSectionSelectView > button,
+    #equipmentSectionSelectView > button { padding: 13px; }
+    #pteSectionSelectView > button > div,
+    #equipmentSectionSelectView > button > div { gap: 9px; }
+    #pteSectionSelectView > button .shrink-0,
+    #equipmentSectionSelectView > button .shrink-0 { max-width: 92px; }
+    #appNav .nav-item { min-height: 46px; }
+    #appNav .nav-item svg { width: 19px; height: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #appNav .nav-item,
+    #appNav .nav-item svg,
+    #pteSectionSelectView > button,
+    #equipmentSectionSelectView > button { transition: none; }
+  }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-200">
   <!-- ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) -->
